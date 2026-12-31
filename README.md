@@ -2,9 +2,9 @@
 
 *(This README was written by Claude Opus 5.6 under Sergey Ivliev's direction.)*
 
-Research notes and AI-assisted preprints by **Sergey Ivliev**, an independent researcher in Vienna. The topics vary: black holes, cosmology, mathematics, and whatever comes next.
+Research notes and AI-assisted preprints by **Sergey Ivliev**, an independent researcher in Vienna. The topics vary: black holes, astronomy, cosmology, mathematics, and whatever comes next.
 
-This is plain open science. The repository is where new notes are published: no journal, no preprint server. Each note comes with its text, source, code and results, and with an honest statement of what has been checked and what has not. The git history keeps the earlier versions.
+This is plain open science. The repository is where new notes are published: no journal, no preprint server. Some are also archived on Zenodo, which gives them a DOI. Each note comes with its text, source, code and results, and with an honest statement of what has been checked and what has not. The git history keeps the earlier versions.
 
 > [!IMPORTANT]
 > **Working notes, no claim of priority**
@@ -33,6 +33,12 @@ Some notes were first written in Russian. The English text is a translation, and
 | [**Do pulsar timing data rule out an early matter era as the origin of S251112cm?**](black-holes/nanograv-s251112cm/) · [ru](black-holes/nanograv-s251112cm/report_ru.md) | NANOGrav excludes only an almost instantaneous end of that era, and nothing if it ended gradually. | `data-analysis` | 18 Dec 2026 |
 | [**The Roman telescope and primordial black holes from an early matter era**](black-holes/roman-microlensing/) · [ru](black-holes/roman-microlensing/report_ru.md) | Roman can find planet-mass black holes but not asteroid-mass ones, and present lensing limits already constrain the early density peaks. | `simulation` | 11 Dec 2026 |
 | [**Quantum corrections to critical gravitational collapse**](black-holes/null-cone-collapse/) · [ru](black-holes/null-cone-collapse/report_ru.md) | Quantum noise blurs the threshold of black hole formation by an amount far too small to matter. | `simulation` `proved/agent` | 26 Nov 2026 |
+
+### Astronomy
+
+| Note | In one sentence | Status | Date |
+|---|---|---|---|
+| [**Nearby white dwarf + M dwarf binaries as candidates for long-period radio transients**](astronomy/white-dwarf-radio-candidates/) | A list of nearby pairs of stars that resemble two known sources of slow radio pulses, with orbital periods, for radio telescopes to check. | `data-analysis` | 31 Dec 2026 |
 
 ### Cosmology
 
@@ -71,14 +77,14 @@ The tags are adapted from [Haruhisa Enomoto's repository](https://github.com/har
 Give your assistant the address of this repository and the name of a note. Each folder has the same structure:
 
 1. `README.md`: the result, its status, what was checked, where an error is most likely, how to run the checks.
-2. The text: a PDF with its LaTeX source, or a report in Markdown (`report.md`).
+2. The text: a PDF with its LaTeX source, or a report in Markdown (`report.md`). The astronomy note has the PDF only.
 3. Code and saved results.
 
 A useful first request is: *"Read the README and the source of this note. Try to break the main theorem, then run the checks."* If you find an error, please [open an issue](https://github.com/uniquehuman/research-notes/issues).
 
 ## Run the checks
 
-The quick checks of the mathematics and cosmology notes need Python 3.10 or later and NumPy. They take less than ten seconds.
+The quick checks of the mathematics, cosmology and astronomy notes need Python 3.10 or later and NumPy. They take less than ten seconds.
 
 ```bash
 python3 -m pip install -r requirements.txt
@@ -94,11 +100,12 @@ Each note explains how to run the full computation.
 | Codes for black hole formation in an early matter era | [uniquehuman/pbh](https://github.com/uniquehuman/pbh), [pbh.ivliev.org](https://pbh.ivliev.org) |
 | Run outputs and computation log of those simulations | [doi:10.5281/zenodo.25290663](https://doi.org/10.5281/zenodo.25290663) |
 | Code and results for S251112cm | [doi:10.5281/zenodo.25409301](https://doi.org/10.5281/zenodo.25409301) |
+| Archived copy of the note on white dwarf binaries | [doi:10.5281/zenodo.25829779](https://doi.org/10.5281/zenodo.25829779) |
 
 ## AI credits
 
 - **OpenAI**: ChatGPT and Codex. Most of the mathematics and the notes on the memory of the torus of December 2026: derivations, code, literature search, drafting. The model version was not recorded for these notes. GPT-6.3 Astra did the analysis, code and text of the note on the two rings. ChatGPT 6.1 Sol reviewed the paper on black hole thresholds.
-- **Anthropic**: Claude Fable 5.1, Claude Fable 5.2 and Claude Opus 5.5 through Claude Code. The simulations, the data analysis and the drafts of the black hole notes, the note on the cosmological constant, and reviews of earlier versions of two mathematical notes. Claude Opus 5.6 prepared this repository, translated the Russian notes and added the independent checks marked as such.
+- **Anthropic**: Claude Fable 5.1, Claude Fable 5.2 and Claude Opus 5.5 through Claude Code. The simulations, the data analysis and the drafts of the black hole notes, the note on the cosmological constant, and reviews of earlier versions of two mathematical notes. Claude Opus 5.6 did the search, the analysis and the text of the astronomy note. It also prepared this repository, translated the Russian notes and added the independent checks marked as such.
 
 Each note states its own credits.
 

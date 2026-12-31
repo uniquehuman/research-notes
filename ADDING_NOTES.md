@@ -2,7 +2,7 @@
 
 For me and for the AI assistants that work with me.
 
-1. Copy `_template/` to `<topic>/<short-name>/`. Topics are plain folders: `black-holes`, `cosmology`, `mathematics`. Create a new one when a note needs it.
+1. Copy `_template/` to `<topic>/<short-name>/`. Topics are plain folders: `black-holes`, `astronomy`, `cosmology`, `mathematics`. Create a new one when a note needs it.
 2. Put in the PDF, its source, the code and the saved results. Every number in the text must come from a file in the folder or from a cited source.
 3. Fill in `README.md`. State the status tag honestly. Say what was not checked and where an error is most likely.
 4. Name the AI models and what each of them did.

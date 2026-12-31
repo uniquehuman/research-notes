@@ -9,6 +9,7 @@ CHECKS = [
     ("mathematics/localized-shift-perturbation", ["check_v3.py"]),
     ("mathematics/quantum-walk-geometry", ["check_geometry.py"]),
     ("cosmology/cycle-memory", ["relic.py", "--out", "{tmp}"]),
+    ("astronomy/white-dwarf-radio-candidates", ["check.py"]),
     ("cosmology/torus-memory", ["torus_memory.py", "--out", "{tmp}"]),
 ]
 

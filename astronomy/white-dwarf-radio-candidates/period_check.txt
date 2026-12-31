@@ -1,0 +1,83 @@
+ok   candidate pairs: 1206
+ok   pairs with a period search: 475
+ok   periodic systems: 68
+ok   all of them among the candidate pairs: True
+ok   periods of 2.0-3.3 h: 38
+ok   the flag agrees with the period: True
+ok   no earlier period found and no strong alias: 15
+ok   orbital period in the literature: 13
+ok     of these the published value agrees: 11
+ok     of these the published value is half: 2
+ok   light curve points: 108806
+     J1210+3347  P = 2.9878 h   strongest signal 1.49388 h = half the period   margin 10^70.1
+     J2114-0729  P = 2.9421 h   strongest signal 1.47104 h = half the period   margin 10^7.4
+     J1435-1747  P = 2.3342 h   strongest signal 1.16709 h = half the period   margin 10^24.6
+     J1028+7310  P = 2.0942 h   strongest signal 2.09422 h = the period   margin 10^5.5
+     J1642+0135  P = 2.3110 h   strongest signal 1.15549 h = half the period   margin 10^81.6
+     J1755-0359  P = 2.6771 h   strongest signal 1.33856 h = half the period   margin 10^79.2
+     J0308+6219  P = 2.4479 h   strongest signal 1.22398 h = half the period   margin 10^163.5
+     J0303+0054  P = 3.2265 h   strongest signal 1.61325 h = half the period   margin 10^5.1   [marked as ambiguous]
+     J1526-1113  P = 2.2511 h   strongest signal 2.25113 h = the period   margin 10^1.6   [marked as ambiguous]
+     J1516+7408  P = 2.3164 h   strongest signal 1.15818 h = half the period   margin 10^269.7
+     J1452+2045  P = 2.5504 h   strongest signal 1.27518 h = half the period   margin 10^46.2
+     J1709+6754  P = 2.2913 h   strongest signal 1.14564 h = half the period   margin 10^88.2
+     J0354+1245  P = 3.1486 h   strongest signal 1.57430 h = half the period   margin 10^8.3
+     J0148+4826  P = 2.3882 h   strongest signal 1.19412 h = half the period   margin 10^89.3
+     J2250-1004  P = 2.7757 h   strongest signal 1.38783 h = half the period   margin 10^8.8
+     J1919+7128  P = 2.9330 h   strongest signal 1.46651 h = half the period   margin 10^30.9
+     J1921+6501  P = 3.0937 h   strongest signal 1.54686 h = half the period   margin 10^148.0
+     J1627-1303  P = 2.5537 h   strongest signal 1.27683 h = half the period   margin 10^3.8   [marked as ambiguous]
+     J0724-2004  P = 2.6025 h   strongest signal 1.30122 h = half the period   margin 10^1.1   [marked as ambiguous]
+     J1140-1645  P = 2.4781 h   strongest signal 2.47806 h = the period   margin 10^7.8
+     J0136+8249  P = 2.1338 h   strongest signal 1.06689 h = half the period   margin 10^54.3
+     J2232-2248  P = 2.3220 h   strongest signal 1.22021 h = another frequency   margin 10^0.0, adopted one lower by 10^0.0   [marked as ambiguous]
+     J0526+2117  P = 2.3745 h   strongest signal 1.18723 h = half the period   margin 10^13.5
+     J0350+2250  P = 2.1002 h   strongest signal 1.05009 h = half the period   margin 10^51.0
+     J1351+4051  P = 2.6139 h   strongest signal 1.30696 h = half the period   margin 10^103.9
+     J1518+0648  P = 2.3813 h   strongest signal 1.19063 h = half the period   margin 10^24.5
+     J1745+6624  P = 2.9387 h   strongest signal 1.46933 h = half the period   margin 10^17.1
+     J1104+7200  P = 3.1286 h   strongest signal 1.56428 h = half the period   margin 10^1.5   [marked as ambiguous]
+     J2259+4924  P = 3.2878 h   strongest signal 1.64390 h = half the period   margin 10^4.0   [marked as ambiguous]
+     J0625+5221  P = 2.8906 h   strongest signal 1.44531 h = half the period   margin 10^37.2
+     J0001+0557  P = 2.8419 h   strongest signal 1.42095 h = half the period   margin 10^26.7
+     J0823+6135  P = 3.1853 h   strongest signal 1.59264 h = half the period   margin 10^4.8
+     J0050+5205  P = 2.4210 h   strongest signal 1.21048 h = half the period   margin 10^57.3
+     J0158+2823  P = 2.1315 h   strongest signal 1.06573 h = half the period   margin 10^60.3
+     J2114+1447  P = 2.4116 h   strongest signal 1.20582 h = half the period   margin 10^117.3
+     J1737+3021  P = 2.0357 h   strongest signal 1.01784 h = half the period   margin 10^6.6
+     J2211+5114  P = 2.9648 h   strongest signal 1.48241 h = half the period   margin 10^11.7
+     J0226-0957  P = 2.8048 h   strongest signal 1.40239 h = half the period   margin 10^5.5
+     J1539+3735  P = 19.6780 h   strongest signal 9.83928 h = half the period   margin 10^2.2   [marked as ambiguous]
+     J1734+1828  P = 5.2607 h   strongest signal 2.63035 h = half the period   margin 10^10.1
+     J1307+2156  P = 5.1918 h   strongest signal 2.59585 h = half the period   margin 10^9.7
+     J2245+3825  P = 17.7746 h   strongest signal 8.88565 h = half the period   margin 10^14.5
+     J0116+7413  P = 1.8986 h   strongest signal 0.94928 h = half the period   margin 10^1.5   [marked as ambiguous]
+     J1621+3450  P = 11.2396 h   strongest signal 5.61968 h = half the period   margin 10^2.4   [marked as ambiguous]
+     J2128+2724  P = 1.9296 h   strongest signal 0.96481 h = half the period   margin 10^255.2
+     J0047+4202  P = 1.9638 h   strongest signal 0.98192 h = half the period   margin 10^9.4
+     J1553+2809  P = 3.8864 h   strongest signal 1.94321 h = half the period   margin 10^19.2
+     J2348+1418  P = 3.3470 h   strongest signal 1.67350 h = half the period   margin 10^6.4   [marked as ambiguous]
+     J0056-0446  P = 10.0557 h   strongest signal 5.02795 h = half the period   margin 10^0.6   [marked as ambiguous]
+     J1713+4847  P = 5.4056 h   strongest signal 5.40565 h = the period   margin 10^7.3
+     J0216+5109  P = 19.1189 h   strongest signal 9.55944 h = half the period   margin 10^27.3
+     J1239+7041  P = 7.5093 h   strongest signal 3.75458 h = half the period   margin 10^787.5
+     J2348+2638  P = 10.2238 h   strongest signal 5.11181 h = half the period   margin 10^4.2
+     J1807+0042  P = 8.1198 h   strongest signal 9.60044 h = another frequency   margin 10^0.7, adopted one lower by 10^1.1   [marked as ambiguous]
+     J2017-1112  P = 1.7715 h   strongest signal 0.88574 h = half the period   margin 10^2.4   [marked as ambiguous]
+     J0329+0704  P = 3.7181 h   strongest signal 1.85904 h = half the period   margin 10^1.2   [marked as ambiguous]
+     J2352+1823  P = 3.3375 h   strongest signal 1.93873 h = another frequency   margin 10^0.2, adopted one lower by 10^0.2   [marked as ambiguous]
+     J0719+2844  P = 12.3273 h   strongest signal 6.10788 h = another frequency   margin 10^0.8, adopted one lower by 10^4.5   [marked as ambiguous]
+     J0824+6552  P = 11.3663 h   strongest signal 6.09956 h = another frequency   margin 10^1.6, adopted one lower by 10^4.5   [marked as ambiguous]
+     J0539+6540  P = 4.0888 h   strongest signal 2.04441 h = half the period   margin 10^3.7   [marked as ambiguous]
+     J0713+1226  P = 1.9629 h   strongest signal 0.98143 h = half the period   margin 10^15.7
+     J0516+0354  P = 3.4175 h   strongest signal 1.70877 h = half the period   margin 10^11.2
+     J2249+5252  P = 20.4456 h   strongest signal 10.20574 h = another frequency   margin 10^1.9, adopted one lower by 10^0.9   [marked as ambiguous]
+     J1942+1417  P = 16.7256 h   strongest signal 10.43087 h = another frequency   margin 10^0.3, adopted one lower by 10^0.3   [marked as ambiguous]
+     J2355+0355  P = 1.9857 h   strongest signal 1.83357 h = another frequency   margin 10^0.0, adopted one lower by 10^0.0   [marked as ambiguous]
+     J0835+7210  P = 5.4425 h   strongest signal 5.44251 h = the period   margin 10^1.4   [marked as ambiguous]
+     J1601+1519  P = 3.3876 h   strongest signal 1.69378 h = half the period   margin 10^8.5
+     J0542+0518  P = 5.1068 h   strongest signal 2.55343 h = half the period   margin 10^26.2
+
+strongest signal at the adopted period or half of it: 60 of 68
+among the systems without a competing alias: 45 of 45
+elsewhere: J2232-2248, J1807+0042, J2352+1823, J0719+2844, J0824+6552, J2249+5252, J1942+1417, J2355+0355
