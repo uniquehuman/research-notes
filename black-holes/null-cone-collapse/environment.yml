@@ -1,0 +1,15 @@
+# Environment used for the results in results/ (Linux x86_64, CPython 3.12.3, 26 Nov 2026).
+# No GPU, no compiled extensions; everything runs on a 4-core CPU.
+name: null-cone-collapse
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy=2.5.3
+  - scipy=1.18.1
+  - matplotlib=3.11.1
+  - sympy=1.14.0
+  - pytest=9.1.1
+  # optional, only to rebuild derivations.pdf:
+  # - texlive-core
+# Without conda:  python3 -m venv .venv && .venv/bin/pip install numpy scipy matplotlib sympy pytest

@@ -1,0 +1,21 @@
+# C1: background-only posterior (median, 5-95%) on KDE free spectra; published 2306.16213 (HD, 14 freqs):
+#   B1: A = 6.4 (+4.2 -2.7) e-15, gamma = 3.2 +- 0.6 ;  B2 (gamma=13/3): A = 2.4 (+0.7 -0.6) e-15
+v2_hd             nf= 5 B1  A = 8.32 [2.95, 21.38] e-15  gamma = 2.98 [1.99, 3.99]  MAP log10A=-14.040 gamma=2.88  logZ=-1.31
+v2_hd             nf=10 B1  A = 7.94 [3.89, 14.79] e-15  gamma = 3.02 [2.33, 3.77]  MAP log10A=-14.070 gamma=2.95  logZ=-4.20
+v2_hd             nf=14 B1  A = 6.31 [3.47, 10.72] e-15  gamma = 3.25 [2.65, 3.89]  MAP log10A=-14.190 gamma=3.23  logZ=-5.54
+v2_hd             nf=20 B1  A = 7.24 [3.89, 12.02] e-15  gamma = 3.12 [2.53, 3.77]  MAP log10A=-14.120 gamma=3.06  logZ=-10.16
+v2_hd             nf=30 B1  A = 7.76 [4.27, 12.30] e-15  gamma = 3.04 [2.49, 3.69]  MAP log10A=-14.080 gamma=2.96  logZ=-12.74
+v2_hd             nf= 5 B2  A = 2.14 [1.66, 2.75] e-15  MAP log10A=-14.670 gamma=4.33  logZ=-1.65
+v2_hd             nf=10 B2  A = 2.29 [1.82, 2.88] e-15  MAP log10A=-14.650 gamma=4.33  logZ=-5.89
+v2_hd             nf=14 B2  A = 2.29 [1.82, 2.95] e-15  MAP log10A=-14.650 gamma=4.33  logZ=-6.74
+v2_hd             nf=20 B2  A = 2.34 [1.82, 2.95] e-15  MAP log10A=-14.650 gamma=4.33  logZ=-11.98
+v2_hd             nf=30 B2  A = 2.34 [1.82, 2.95] e-15  MAP log10A=-14.650 gamma=4.33  logZ=-14.98
+v11_hd            nf=14 B1  A = 7.59 [4.17, 12.30] e-15  gamma = 3.08 [2.52, 3.71]  MAP log10A=-14.150 gamma=3.12  logZ=-18.24
+v11_hd            nf=14 B2  A = 2.51 [1.91, 3.09] e-15  MAP log10A=-14.570 gamma=4.33  logZ=-20.71
+v2_cp             nf=14 B1  A = 7.08 [3.80, 11.48] e-15  gamma = 3.28 [2.71, 3.91]  MAP log10A=-14.150 gamma=3.30  logZ=-4.95
+v2_cp             nf=14 B2  A = 2.57 [2.04, 3.16] e-15  MAP log10A=-14.590 gamma=4.33  logZ=-6.03
+v11_cp            nf=14 B1  A = 7.41 [4.37, 12.88] e-15  gamma = 3.23 [2.62, 3.81]  MAP log10A=-14.100 gamma=3.21  logZ=-18.10
+v11_cp            nf=14 B2  A = 2.69 [2.14, 3.16] e-15  MAP log10A=-14.560 gamma=4.33  logZ=-20.16
+v2_hd(step0.005)  nf=14 B1  A = 6.31 [3.47, 10.84] e-15  gamma = 3.25 [2.65, 3.89]  MAP log10A=-14.185 gamma=3.23  logZ=-5.54
+v2_hd: medians inside published 5-95%: A True, gamma True, A(13/3) True; width ratios (ours/published) A 1.07 gamma 1.03 A(13/3) 0.89 -> PASS
+v11_hd: medians inside published 5-95%: A True, gamma True, A(13/3) True; width ratios (ours/published) A 1.03 gamma 0.99 A(13/3) 0.89 -> PASS

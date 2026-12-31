@@ -1,0 +1,103 @@
+{
+ "grids": [
+  400
+ ],
+ "reference": {
+  "gamma": 0.374,
+  "Delta": 3.4453
+ },
+ "p_star": {
+  "400": 0.022899331580651053
+ },
+ "scaling": {
+  "400": {
+   "mass": {
+    "gamma": 0.3737047780093589,
+    "err": 0.0048308423326651195,
+    "gamma_with_wiggle": 0.37446586191708325,
+    "wiggle_period": 4.725
+   },
+   "max_h1": {
+    "gamma": 0.37450455407254934,
+    "err": 0.00637672162305301,
+    "gamma_with_wiggle": 0.374740107456159,
+    "wiggle_period": 4.59
+   },
+   "w_int": {
+    "gamma": 0.3860591930250171,
+    "err": 0.0021631728223454627,
+    "gamma_with_wiggle": 0.3859904686179627,
+    "wiggle_period": 4.23
+   },
+   "max_2m_r_subcritical": 0.5327077404409656
+  }
+ },
+ "expected_wiggle_period": 4.606016042780749,
+ "N_width_table": [
+  {
+   "n": 400,
+   "s": 0.2,
+   "N_width": 0.9058928529498494,
+   "N_width_fourier_uncut": 0.9062791995463102,
+   "N_width_affine_state": 0.9060996842472616,
+   "N_width_advanced_time_state": 0.9061243701830762,
+   "K_vertex": 2.786056424870387e-06,
+   "max_abs_K": 0.09377221939648663,
+   "k_half": 2.45,
+   "k_99": 4.37,
+   "I": 0.06795462278362552,
+   "max_2m_r_initial_cone": 0.06827327217648305
+  }
+ ],
+ "family": {
+  "config": "choptuik_calibration_r10.json",
+  "r0": 10.0,
+  "sigma": 1.0,
+  "r_max": 16.0
+ },
+ "identities": [
+  {
+   "n": 400,
+   "s": 0.2,
+   "amplitude": -1.0000992297564364,
+   "dilation": -0.0002910773397266711,
+   "dilation_scale": 12.288468627111996,
+   "time_translation": -2.6700822363747193e-08,
+   "time_translation_scale": 0.013990392956170921,
+   "K_vertex_linear_extrapolation": -4.034501892030718e-06,
+   "K_slope_near_vertex": 0.00010288184596057985
+  }
+ ],
+ "shot_noise": {
+  "J": 315.7292501405985,
+  "N_bound": 0.6144121480432164,
+  "quanta_coefficient": 0.6622476423854812,
+  "note": "Nbar = quanta_coefficient * (sigma/l_P)^2; sigma_p/p_* >= 1/(2 sqrt(Nbar))"
+ },
+ "method_check": {},
+ "ensemble": {},
+ "threshold_ensemble": {},
+ "ray_map": null,
+ "edge": {},
+ "edge_systematic": {},
+ "headline": {
+  "N_width": 0.9058928529498494,
+  "from": {
+   "n": 400,
+   "s": 0.2
+  },
+  "K_vertex_upper_estimate": 4.034501892030718e-06,
+  "K_vertex_over_max_abs_K": 4.302448974756675e-05,
+  "spread_between_resolutions": 0.0,
+  "change_from_finer_basis": null,
+  "N_width_affine_state": 0.9060996842472616,
+  "N_width_advanced_time_state": 0.9061243701830762,
+  "state_variation_rel": 0.00025556800947579283,
+  "shot_noise_bound": 0.6144121480432164,
+  "geometric_factor_over_shot_noise": 1.4744058297592952,
+  "edge_systematic_rel": null,
+  "vertex_log_term_rel_at_planck_cutoff": 1.916244087602721e-08,
+  "ensemble_ratio_at_largest_kmax": null,
+  "width_10_90_in_units_lP_over_sigma": 2.321896807836871
+ }
+}

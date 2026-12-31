@@ -1,0 +1,49 @@
+{
+  "sha256": "c833156aadfd7566a4122d1d9f5ec975fd1f41711c8ecddd380e6963dbfb49eb",
+  "rows": 159524,
+  "candidate_rows": 1798,
+  "unique_matches": 51,
+  "max_initial_offset_mpc": 1.7426337246267687,
+  "max_sky_offset_deg": 0.03721008671275909,
+  "IDs_with_multiple_spectra_before_EW": [
+    14,
+    20,
+    21,
+    25,
+    26,
+    29,
+    30,
+    36,
+    37,
+    38,
+    40,
+    42,
+    45,
+    50,
+    51
+  ],
+  "max_rows_per_system": 71,
+  "distinct_sightlines": 48,
+  "n_zbins_rounded": 50,
+  "ids_outside_nominal_BR_z_range": [
+    3,
+    41
+  ],
+  "zrange": [
+    0.7403104832537086,
+    0.8647133933319913
+  ],
+  "depth_radial_mpc": 350.5305416540218,
+  "mean_GR_uvw_mpc": [
+    72.84145524257087,
+    179.44243865144873,
+    2839.0303120387503
+  ],
+  "norm_centroid_mpc": 2845.6279762235044,
+  "max_abs_final_marker_residual_mpc": 1.3191749807238082,
+  "rms_final_marker_per_coordinate_mpc": 0.36610333909023546,
+  "median_z_err": 3.0120772862574086e-05,
+  "ids_below_4_2_4": [
+    32
+  ]
+}

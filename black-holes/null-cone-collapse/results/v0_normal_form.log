@@ -1,0 +1,9 @@
+coherent hbar=0.16 max|PQ-PTWA| = 6.64e-03 max|PQ-Plin| = 6.78e-03 width ratio 0.9733
+coherent hbar=0.08 max|PQ-PTWA| = 3.37e-03 max|PQ-Plin| = 3.52e-03 width ratio 0.9864
+coherent hbar=0.04 max|PQ-PTWA| = 1.69e-03 max|PQ-Plin| = 1.81e-03 width ratio 0.9932
+coherent hbar=0.02 max|PQ-PTWA| = 8.43e-04 max|PQ-Plin| = 9.30e-04 width ratio 0.9966
+coherent hbar=0.01 max|PQ-PTWA| = 4.21e-04 max|PQ-Plin| = 4.83e-04 width ratio 0.9983
+squeezed r=0.5 hbar=0.02 max|PQ-PTWA| = 2.88e-03 max|PQ-Plin| = 4.94e-03 width ratio 1.0024
+squeezed r=1.0 hbar=0.02 max|PQ-PTWA| = 1.30e-02 max|PQ-Plin| = 4.58e-02 width ratio 1.1750
+squeezed r=1.5 hbar=0.02 max|PQ-PTWA| = 4.13e-02 max|PQ-Plin| = 1.77e-01 width ratio 2.1363
+written; runtime 2265 s

@@ -4,6 +4,10 @@
 
 Sergey Ivliev · 30 December 2026, working draft · [PDF, 9 pages](cycle_memory.pdf) · [source](cycle_memory.tex)
 
+A popular version of 5 pages, *What do waves remember after the Big Bang?*: [PDF](relics.pdf) · [source](relics.tex)
+
+**На русском** (популярная версия, оригинал): [PDF](relics_ru.pdf) · [исходник](relics_ru.tex)
+
 **Status:** `proved/agent` `verified-computationally`
 
 ## What it says
@@ -64,4 +68,9 @@ The torus has unit volume. Integer triples `i,j,h` give a dual vector `(i, j, h-
 
 ## AI credits
 
-OpenAI ChatGPT: derivation, implementation and writing. Claude Opus 5.6 repeated the full computation on 31 December 2026.
+OpenAI ChatGPT: derivation, implementation and writing, including the popular version in Russian. Claude Opus 5.6 repeated the full computation and translated the popular version on 31 December 2026.
+
+## Versions
+
+- 31 December 2026: the popular version was added in Russian and English. Dashes and apostrophes in the PDF were corrected, with no change to the content.
+- 30 December 2026: working draft.

@@ -1,0 +1,14 @@
+source class giants W149<18: N = 2.60e+06, R = 10.0 Rsun, sigma = 0.0040, fs = 1.0
+source class turnoff/subgiants 18-21: N = 3.04e+07, R = 1.5 Rsun, sigma = 0.0049, fs = 1.0
+source class upper MS 21-23: N = 6.24e+07, R = 0.8 Rsun, sigma = 0.0181, fs = 0.8
+source class lower MS 23-25: N = 1.13e+08, R = 0.5 Rsun, sigma = 0.0716, fs = 0.6
+
+[1] stellar lenses: u0 < 1 events over the survey = 8.93e+03 (Penny+2019 ~27,000 for 1.96 deg^2, ROTAC renormalised ~ 1.67e+04 for 1.7 deg^2); detected = 1.43e+04   [15 s]
+[2] one FFP of 0.1 Earth masses per star: N_det = 11.8
+[2] one FFP of 1 Earth masses per star: N_det = 50.2
+[2] one FFP of 10 Earth masses per star: N_det = 182
+[2] one FFP of 300 Earth masses per star: N_det = 1.05e+03
+    (ROTAC adopted design: 8.7 at 0.1 and 38.4 at 1 Earth mass; Johnson+2020: 17.9 and 88.3)
+[3] halo NFW done [349 s]
+[3] halo cored done [742 s]
+written roman_forecast.csv and roman_forecast_events.npz [1148 s]

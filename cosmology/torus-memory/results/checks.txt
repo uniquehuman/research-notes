@@ -1,0 +1,18 @@
+sigma 1.19393656647463  K 1.13951048332986, six lower bound checks and radial example passed
+max change 6 to 9: 2.1583e-08
+max change 9 to 12: 4.51509e-11
+S4 77.5304786275
+S45 66.15271112703
+L 5.756558613748
+K 122.9090529671
+A 1.93475924188
+deltaQ 1.163738365494e-06
+deltaB 4.191659086409e-06
+Qabs 2.327478085151e-06
+Qratio 4.654964296289e-06
+Bratio 1.676677690657e-05
+TV 4.77873861953e-07
+computed packet overlap at D/C=10: 0.330578512397
+two-class success ceiling at C=2e11: 0.50000047787386
+marked line trials 1000000
+test bases 20000, r<s 9049, errors at K* 0, errors at cutoff 1 2200

@@ -1,0 +1,599 @@
+{
+ "constants": {
+  "l_P_m": 1.61625502392855e-35,
+  "m_P_kg": 2.176434342051127e-08
+ },
+ "N_width": 0.8980634146660046,
+ "N_width_source": "Choptuik null-cone calibration, N = 800 grid points",
+ "assumptions": [
+  "L_0 is the Hubble radius at horizon entry of the region, R_H = 2 G M_H / c^2",
+  "PBH mass M = f M_H with f in {0.15, 1}",
+  "primordial rms amplitude sigma in {0.01, 0.03, 0.1}",
+  "one-loop shift coefficient c_shift = 1 (order of magnitude)",
+  "N_width from a massless-scalar type-II calibration; a massive oscillating field with m >> H is in the type-I regime"
+ ],
+ "pbh": {
+  "1e+19 g": {
+   "r_s_m": 1.485232053823733e-11,
+   "lP_over_rs": 1.0882171710255633e-24,
+   "eps_hor": 1.1842166113148801e-48,
+   "cases": [
+    {
+     "f": 0.15,
+     "M_H_g": 6.666666666666667e+19,
+     "H_per_s": 3.0277335170775204e+18,
+     "hbar_H_eV": 1992.8904021803637,
+     "R_H_m": 9.901547025491554e-11,
+     "eps0": 1.6323257565383449e-25,
+     "width_in_delta": 1.4659320427640953e-25,
+     "sigma": [
+      {
+       "sigma": 0.01,
+       "occupation_number": 2.326710386650318e+45,
+       "md_sigma5": {
+        "variance": 5.3723918850062836e-46,
+        "shift": 0.0
+       },
+       "md_sigma13_2": {
+        "variance": 6.9841094505081685e-46,
+        "shift": 0.0
+       },
+       "gaussian": {
+        "variance": 2.175818713427545e-43,
+        "shift": 1.1990193189563161e-46
+       }
+      },
+      {
+       "sigma": 0.03,
+       "occupation_number": 2.094039347985286e+46,
+       "md_sigma5": {
+        "variance": 5.969324316673649e-47,
+        "shift": 0.0
+       },
+       "md_sigma13_2": {
+        "variance": 7.760121611675744e-47,
+        "shift": 0.0
+       },
+       "gaussian": {
+        "variance": 2.686195942503143e-45,
+        "shift": 1.3322436877292404e-47
+       }
+      },
+      {
+       "sigma": 0.1,
+       "occupation_number": 2.3267103866503187e+47,
+       "md_sigma5": {
+        "variance": 5.372391885006282e-48,
+        "shift": 0.0
+       },
+       "md_sigma13_2": {
+        "variance": 6.984109450508168e-48,
+        "shift": 0.0
+       },
+       "gaussian": {
+        "variance": 2.1758187134275445e-47,
+        "shift": 1.1990193189563159e-48
+       }
+      }
+     ],
+     "typeII_radiation_like": {
+      "gamma": 0.36,
+      "M_q_over_M_H": 1.1476275929247896e-09,
+      "M_q_g": 76508506194.98598,
+      "fraction_of_collapsing_regions_in_layer_sigma0.03": 7.329660213820478e-23
+     }
+    },
+    {
+     "f": 1.0,
+     "M_H_g": 1e+19,
+     "H_per_s": 2.0184890113850135e+19,
+     "hbar_H_eV": 13285.936014535757,
+     "R_H_m": 1.485232053823733e-11,
+     "eps0": 1.0882171710255633e-24,
+     "width_in_delta": 9.77288028509397e-25,
+     "sigma": [
+      {
+       "sigma": 0.01,
+       "occupation_number": 5.235098369963214e+43,
+       "md_sigma5": {
+        "variance": 2.38772972666946e-44,
+        "shift": 0.0
+       },
+       "md_sigma13_2": {
+        "variance": 3.1040486446702977e-44,
+        "shift": 0.0
+       },
+       "gaussian": {
+        "variance": 9.670305393011311e-42,
+        "shift": 5.32897475091696e-45
+       }
+      },
+      {
+       "sigma": 0.03,
+       "occupation_number": 4.7115885329668925e+44,
+       "md_sigma5": {
+        "variance": 2.653033029632733e-45,
+        "shift": 0.0
+       },
+       "md_sigma13_2": {
+        "variance": 3.4489429385225535e-45,
+        "shift": 0.0
+       },
+       "gaussian": {
+        "variance": 1.1938648633347302e-43,
+        "shift": 5.921083056574402e-46
+       }
+      },
+      {
+       "sigma": 0.1,
+       "occupation_number": 5.235098369963215e+45,
+       "md_sigma5": {
+        "variance": 2.3877297266694593e-46,
+        "shift": 0.0
+       },
+       "md_sigma13_2": {
+        "variance": 3.104048644670297e-46,
+        "shift": 0.0
+       },
+       "gaussian": {
+        "variance": 9.67030539301131e-46,
+        "shift": 5.32897475091696e-47
+       }
+      }
+     ],
+     "typeII_radiation_like": {
+      "gamma": 0.36,
+      "M_q_over_M_H": 2.2719989607022676e-09,
+      "M_q_g": 22719989607.022675,
+      "fraction_of_collapsing_regions_in_layer_sigma0.03": 4.886440142546985e-22
+     }
+    }
+   ]
+  },
+  "1e+20 g": {
+   "r_s_m": 1.485232053823733e-10,
+   "lP_over_rs": 1.0882171710255634e-25,
+   "eps_hor": 1.1842166113148804e-50,
+   "cases": [
+    {
+     "f": 0.15,
+     "M_H_g": 6.666666666666668e+20,
+     "H_per_s": 3.02773351707752e+17,
+     "hbar_H_eV": 199.28904021803635,
+     "R_H_m": 9.901547025491556e-10,
+     "eps0": 1.6323257565383447e-26,
+     "width_in_delta": 1.4659320427640952e-26,
+     "sigma": [
+      {
+       "sigma": 0.01,
+       "occupation_number": 2.3267103866503187e+47,
+       "md_sigma5": {
+        "variance": 5.372391885006282e-48,
+        "shift": 0.0
+       },
+       "md_sigma13_2": {
+        "variance": 6.984109450508168e-48,
+        "shift": 0.0
+       },
+       "gaussian": {
+        "variance": 2.1758187134275443e-45,
+        "shift": 1.1990193189563157e-48
+       }
+      },
+      {
+       "sigma": 0.03,
+       "occupation_number": 2.094039347985286e+48,
+       "md_sigma5": {
+        "variance": 5.9693243166736476e-49,
+        "shift": 0.0
+       },
+       "md_sigma13_2": {
+        "variance": 7.760121611675742e-49,
+        "shift": 0.0
+       },
+       "gaussian": {
+        "variance": 2.686195942503142e-47,
+        "shift": 1.3322436877292402e-49
+       }
+      },
+      {
+       "sigma": 0.1,
+       "occupation_number": 2.3267103866503185e+49,
+       "md_sigma5": {
+        "variance": 5.372391885006281e-50,
+        "shift": 0.0
+       },
+       "md_sigma13_2": {
+        "variance": 6.984109450508166e-50,
+        "shift": 0.0
+       },
+       "gaussian": {
+        "variance": 2.175818713427544e-49,
+        "shift": 1.1990193189563158e-50
+       }
+      }
+     ],
+     "typeII_radiation_like": {
+      "gamma": 0.36,
+      "M_q_over_M_H": 5.00957613827343e-10,
+      "M_q_g": 333971742551.562,
+      "fraction_of_collapsing_regions_in_layer_sigma0.03": 7.329660213820476e-24
+     }
+    },
+    {
+     "f": 1.0,
+     "M_H_g": 1e+20,
+     "H_per_s": 2.0184890113850135e+18,
+     "hbar_H_eV": 1328.5936014535757,
+     "R_H_m": 1.485232053823733e-10,
+     "eps0": 1.0882171710255634e-25,
+     "width_in_delta": 9.77288028509397e-26,
+     "sigma": [
+      {
+       "sigma": 0.01,
+       "occupation_number": 5.235098369963215e+45,
+       "md_sigma5": {
+        "variance": 2.3877297266694597e-46,
+        "shift": 0.0
+       },
+       "md_sigma13_2": {
+        "variance": 3.1040486446702976e-46,
+        "shift": 0.0
+       },
+       "gaussian": {
+        "variance": 9.670305393011312e-44,
+        "shift": 5.328974750916962e-47
+       }
+      },
+      {
+       "sigma": 0.03,
+       "occupation_number": 4.711588532966893e+46,
+       "md_sigma5": {
+        "variance": 2.653033029632733e-47,
+        "shift": 0.0
+       },
+       "md_sigma13_2": {
+        "variance": 3.4489429385225533e-47,
+        "shift": 0.0
+       },
+       "gaussian": {
+        "variance": 1.1938648633347303e-45,
+        "shift": 5.921083056574403e-48
+       }
+      },
+      {
+       "sigma": 0.1,
+       "occupation_number": 5.235098369963215e+47,
+       "md_sigma5": {
+        "variance": 2.3877297266694593e-48,
+        "shift": 0.0
+       },
+       "md_sigma13_2": {
+        "variance": 3.104048644670297e-48,
+        "shift": 0.0
+       },
+       "gaussian": {
+        "variance": 9.67030539301131e-48,
+        "shift": 5.328974750916961e-49
+       }
+      }
+     ],
+     "typeII_radiation_like": {
+      "gamma": 0.36,
+      "M_q_over_M_H": 9.917635171797424e-10,
+      "M_q_g": 99176351717.97424,
+      "fraction_of_collapsing_regions_in_layer_sigma0.03": 4.8864401425469856e-23
+     }
+    }
+   ]
+  }
+ },
+ "fine_tuning_limit": [
+  {
+   "L0": "1 fm",
+   "L0_m": 1e-15,
+   "gamma": 0.374,
+   "system": "scalar field",
+   "eps": 1.61625502392855e-20,
+   "L_q_m": 3.806444638366725e-23,
+   "L_q_over_lP": 2355101504411.47,
+   "M_q_kg": 51257.23793217397,
+   "M_0_kg": 1346590921500.1091,
+   "curvature_at_Lq_in_planck_units": 1.8029377838201164e-25,
+   "prob_reach_planck_scale": 6.632853565388268e-34,
+   "tau_q": 17.083985156267012,
+   "tau_planck": 45.571590100396016,
+   "echoes_before_smearing_scalar": 4.958634997320121,
+   "echoes_to_planck_scalar": 13.227176182160049
+  },
+  {
+   "L0": "1 fm",
+   "L0_m": 1e-15,
+   "gamma": 0.3558,
+   "system": "radiation fluid",
+   "eps": 1.61625502392855e-20,
+   "L_q_m": 8.741268296459004e-23,
+   "L_q_over_lP": 5408347177298.816,
+   "M_q_kg": 117709.12530408418,
+   "M_0_kg": 1346590921500.1091,
+   "curvature_at_Lq_in_planck_units": 3.4187777995700435e-26,
+   "prob_reach_planck_scale": 1.3025657024290958e-36,
+   "tau_q": 16.252625450801613,
+   "tau_planck": 45.571590100396016,
+   "echoes_before_smearing_scalar": null,
+   "echoes_to_planck_scalar": null
+  },
+  {
+   "L0": "1 fm",
+   "L0_m": 1e-15,
+   "gamma": 0.25,
+   "system": "vacuum, Teukolsky/Nakamura families (family dependent)",
+   "eps": 1.61625502392855e-20,
+   "L_q_m": 1.0976255886530752e-20,
+   "L_q_over_lP": 679116582719187.2,
+   "M_q_kg": 14780526.52886444,
+   "M_0_kg": 1346590921500.1091,
+   "curvature_at_Lq_in_planck_units": 2.1682598577487162e-30,
+   "prob_reach_planck_scale": 3.751135226795099e-60,
+   "tau_q": 11.419776173975276,
+   "tau_planck": 45.571590100396016,
+   "echoes_before_smearing_scalar": null,
+   "echoes_to_planck_scalar": null
+  },
+  {
+   "L0": "1e-10 m (R_H for M_H ~ 1e20 g)",
+   "L0_m": 1.5e-10,
+   "gamma": 0.374,
+   "system": "scalar field",
+   "eps": 1.0775033492856999e-25,
+   "L_q_m": 6.618394430992371e-20,
+   "L_q_over_lP": 4094894885403277.5,
+   "M_q_kg": 89122698.55681206,
+   "M_0_kg": 2.0198863822501632e+17,
+   "curvature_at_Lq_in_planck_units": 5.963682086448908e-32,
+   "prob_reach_planck_scale": 1.438717306397604e-42,
+   "tau_q": 21.541463230598332,
+   "tau_planck": 57.489980673474406,
+   "echoes_before_smearing_scalar": 6.25242017548496,
+   "echoes_to_planck_scalar": 16.686494840354804
+  },
+  {
+   "L0": "1e-10 m (R_H for M_H ~ 1e20 g)",
+   "L0_m": 1.5e-10,
+   "gamma": 0.3558,
+   "system": "radiation fluid",
+   "eps": 1.0775033492856999e-25,
+   "L_q_m": 1.8880454270128443e-19,
+   "L_q_over_lP": 1.1681605928893988e+16,
+   "M_q_kg": 254242483.1395293,
+   "M_0_kg": 2.0198863822501632e+17,
+   "curvature_at_Lq_in_planck_units": 7.32815922369801e-33,
+   "prob_reach_planck_scale": 5.535231807986186e-46,
+   "tau_q": 20.493188816702908,
+   "tau_planck": 57.489980673474406,
+   "echoes_before_smearing_scalar": null,
+   "echoes_to_planck_scalar": null
+  },
+  {
+   "L0": "1e-10 m (R_H for M_H ~ 1e20 g)",
+   "L0_m": 1.5e-10,
+   "gamma": 0.25,
+   "system": "vacuum, Teukolsky/Nakamura families (family dependent)",
+   "eps": 1.0775033492856999e-25,
+   "L_q_m": 8.366092602106707e-17,
+   "L_q_over_lP": 5.176220632417071e+18,
+   "M_q_kg": 112657043464.26115,
+   "M_0_kg": 2.0198863822501632e+17,
+   "curvature_at_Lq_in_planck_units": 3.732281919693706e-38,
+   "prob_reach_planck_scale": 1.1114474746059548e-75,
+   "tau_q": 14.399373817244875,
+   "tau_planck": 57.489980673474406,
+   "echoes_before_smearing_scalar": null,
+   "echoes_to_planck_scalar": null
+  },
+  {
+   "L0": "1 mm",
+   "L0_m": 0.001,
+   "gamma": 0.374,
+   "system": "scalar field",
+   "eps": 1.6162550239285498e-32,
+   "L_q_m": 1.2374268001339155e-15,
+   "L_q_over_lP": 7.656135831374954e+19,
+   "M_q_kg": 1666307695081.2603,
+   "M_0_kg": 1.346590921500109e+24,
+   "curvature_at_Lq_in_planck_units": 1.7060067306810812e-40,
+   "prob_reach_planck_scale": 5.446768436293352e-54,
+   "tau_q": 27.417987053624287,
+   "tau_planck": 73.20261121632456,
+   "echoes_before_smearing_scalar": 7.95808407210527,
+   "echoes_to_planck_scalar": 21.247093494419804
+  },
+  {
+   "L0": "1 mm",
+   "L0_m": 0.001,
+   "gamma": 0.3558,
+   "system": "radiation fluid",
+   "eps": 1.6162550239285498e-32,
+   "L_q_m": 4.698664653541423e-15,
+   "L_q_over_lP": 2.9071307336886813e+20,
+   "M_q_kg": 6327179165632.334,
+   "M_0_kg": 1.346590921500109e+24,
+   "curvature_at_Lq_in_planck_units": 1.183234639148811e-41,
+   "prob_reach_planck_scale": 2.443356414407609e-58,
+   "tau_q": 26.08374276384899,
+   "tau_planck": 73.20261121632456,
+   "echoes_before_smearing_scalar": null,
+   "echoes_to_planck_scalar": null
+  },
+  {
+   "L0": "1 mm",
+   "L0_m": 0.001,
+   "gamma": 0.25,
+   "system": "vacuum, Teukolsky/Nakamura families (family dependent)",
+   "eps": 1.6162550239285498e-32,
+   "L_q_m": 1.097625588653075e-11,
+   "L_q_over_lP": 6.791165827191872e+23,
+   "M_q_kg": 1.478052652886444e+16,
+   "M_0_kg": 1.346590921500109e+24,
+   "curvature_at_Lq_in_planck_units": 2.1682598577487165e-48,
+   "prob_reach_planck_scale": 3.751135226795098e-96,
+   "tau_q": 18.327531452957412,
+   "tau_planck": 73.20261121632456,
+   "echoes_before_smearing_scalar": null,
+   "echoes_to_planck_scalar": null
+  },
+  {
+   "L0": "1 m",
+   "L0_m": 1.0,
+   "gamma": 0.374,
+   "system": "scalar field",
+   "eps": 1.61625502392855e-35,
+   "L_q_m": 9.343713590860279e-14,
+   "L_q_over_lP": 5.781088660222063e+21,
+   "M_q_kg": 125821598945496.34,
+   "M_0_kg": 1.346590921500109e+27,
+   "curvature_at_Lq_in_planck_units": 2.992131940952357e-44,
+   "prob_reach_planck_scale": 5.1849973379817e-59,
+   "tau_q": 30.001487527963608,
+   "tau_planck": 80.11036649530669,
+   "echoes_before_smearing_scalar": 8.707946340801557,
+   "echoes_to_planck_scalar": 23.252072822484745
+  },
+  {
+   "L0": "1 m",
+   "L0_m": 1.0,
+   "gamma": 0.3558,
+   "system": "radiation fluid",
+   "eps": 1.61625502392855e-35,
+   "L_q_m": 4.023226194883557e-13,
+   "L_q_over_lP": 2.489227340561951e+22,
+   "M_q_kg": 541763986917162.5,
+   "M_0_kg": 1.346590921500109e+27,
+   "curvature_at_Lq_in_planck_units": 1.613878645469482e-45,
+   "prob_reach_planck_scale": 9.04239799801421e-64,
+   "tau_q": 28.541522092110835,
+   "tau_planck": 80.11036649530669,
+   "echoes_before_smearing_scalar": null,
+   "echoes_to_planck_scalar": null
+  },
+  {
+   "L0": "1 m",
+   "L0_m": 1.0,
+   "gamma": 0.25,
+   "system": "vacuum, Teukolsky/Nakamura families (family dependent)",
+   "eps": 1.61625502392855e-35,
+   "L_q_m": 1.9518849842336158e-09,
+   "L_q_over_lP": 1.2076590360655256e+26,
+   "M_q_kg": 2.6283905995813704e+18,
+   "M_0_kg": 1.346590921500109e+27,
+   "curvature_at_Lq_in_planck_units": 6.856639709598634e-53,
+   "prob_reach_planck_scale": 3.751135226795099e-105,
+   "tau_q": 20.054470272702947,
+   "tau_planck": 80.11036649530669,
+   "echoes_before_smearing_scalar": null,
+   "echoes_to_planck_scalar": null
+  },
+  {
+   "L0": "3 km (r_s of the Sun)",
+   "L0_m": 2953.0,
+   "gamma": 0.374,
+   "system": "scalar field",
+   "eps": 5.473264557834575e-39,
+   "L_q_m": 1.3896468122406627e-11,
+   "L_q_over_lP": 8.597942723561768e+23,
+   "M_q_kg": 1.8712857814548428e+16,
+   "M_0_kg": 3.976482991189822e+30,
+   "curvature_at_Lq_in_planck_units": 1.3527293241100405e-48,
+   "prob_reach_planck_scale": 8.058101152874187e-65,
+   "tau_q": 32.98996328173583,
+   "tau_planck": 88.10094337705063,
+   "echoes_before_smearing_scalar": 9.575352881239901,
+   "echoes_to_planck_scalar": 25.571341647186202
+  },
+  {
+   "L0": "3 km (r_s of the Sun)",
+   "L0_m": 2953.0,
+   "gamma": 0.3558,
+   "system": "radiation fluid",
+   "eps": 5.473264557834575e-39,
+   "L_q_m": 6.920192298493408e-11,
+   "L_q_over_lP": 4.2816215238563303e+24,
+   "M_q_kg": 9.318668124186194e+16,
+   "M_0_kg": 3.976482991189822e+30,
+   "curvature_at_Lq_in_planck_units": 5.454858005943278e-50,
+   "prob_reach_planck_scale": 4.711254773793806e-70,
+   "tau_q": 31.38456934663532,
+   "tau_planck": 88.10094337705063,
+   "echoes_before_smearing_scalar": null,
+   "echoes_to_planck_scalar": null
+  },
+  {
+   "L0": "3 km (r_s of the Sun)",
+   "L0_m": 2953.0,
+   "gamma": 0.25,
+   "system": "vacuum, Teukolsky/Nakamura families (family dependent)",
+   "eps": 5.473264557834575e-39,
+   "L_q_m": 7.81901071532865e-07,
+   "L_q_over_lP": 4.837733278207156e+28,
+   "M_q_kg": 1.0529008844373633e+21,
+   "M_0_kg": 3.976482991189822e+30,
+   "curvature_at_Lq_in_planck_units": 4.272835360932597e-58,
+   "prob_reach_planck_scale": 1.4567075785757358e-115,
+   "tau_q": 22.052114493138927,
+   "tau_planck": 88.10094337705063,
+   "echoes_before_smearing_scalar": null,
+   "echoes_to_planck_scalar": null
+  },
+  {
+   "L0": "1 AU",
+   "L0_m": 149600000000.0,
+   "gamma": 0.374,
+   "system": "scalar field",
+   "eps": 1.08038437428379e-46,
+   "L_q_m": 9.247550151427373e-07,
+   "L_q_over_lP": 5.7215909708047295e+28,
+   "M_q_kg": 1.2452667080029058e+21,
+   "M_0_kg": 2.014500018564163e+38,
+   "curvature_at_Lq_in_planck_units": 3.054684668273201e-58,
+   "prob_reach_planck_scale": 1.0237263736564395e-77,
+   "tau_q": 39.62496788549367,
+   "tau_planck": 105.84159739779349,
+   "echoes_before_smearing_scalar": 11.50116619321791,
+   "echoes_to_planck_scalar": 30.720575101672857
+  },
+  {
+   "L0": "1 AU",
+   "L0_m": 149600000000.0,
+   "gamma": 0.3558,
+   "system": "radiation fluid",
+   "eps": 1.08038437428379e-46,
+   "L_q_m": 6.36012106937073e-06,
+   "L_q_over_lP": 3.935097478559728e+29,
+   "M_q_kg": 8.56448129165619e+21,
+   "M_0_kg": 2.014500018564163e+38,
+   "curvature_at_Lq_in_planck_units": 6.45786571471901e-60,
+   "prob_reach_planck_scale": 5.288262905381214e-84,
+   "tau_q": 37.69669404721563,
+   "tau_planck": 105.84159739779349,
+   "echoes_before_smearing_scalar": null,
+   "echoes_to_planck_scalar": null
+  },
+  {
+   "L0": "1 AU",
+   "L0_m": 149600000000.0,
+   "gamma": 0.25,
+   "system": "vacuum, Teukolsky/Nakamura families (family dependent)",
+   "eps": 1.08038437428379e-46,
+   "L_q_m": 0.46951872614429346,
+   "L_q_over_lP": 2.9049792216766503e+34,
+   "M_q_kg": 6.322496541002013e+26,
+   "M_0_kg": 2.014500018564163e+38,
+   "curvature_at_Lq_in_planck_units": 1.184987964092405e-69,
+   "prob_reach_planck_scale": 1.1203866877713046e-138,
+   "tau_q": 26.487277998324643,
+   "tau_planck": 105.84159739779349,
+   "echoes_before_smearing_scalar": null,
+   "echoes_to_planck_scalar": null
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+# (1) ln L ours vs ceffyl (v2_hd, 14 bins), 200 points, 98 within 50 of the max
+Tspan ceffyl 5.058613e+08 s, ours 5.058613e+08 s
+max |nearest - ceffyl| (all finite points)   = 1.71e-13
+max |linear  - ceffyl| (within 50 of max)    = 2.90e-02
+infinite in ceffyl: 7, in ours: 7
+# (2) ceffyl + PTMCMCSampler, 200000 steps, 15001 samples after burn-in
+A = 6.31 [3.41, 10.79] e-15   gamma = 3.25 [2.65, 3.91]
+chain dir: runs/ceffyl_c1_vvw0bykh

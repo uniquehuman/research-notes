@@ -1,0 +1,20 @@
+[A] N=800 p* = 0.0469409448512 (bracket 2.7e-14)
+[D] curve ok; leave-one-out inversion error 5.3e-07 (relative, in delta); dlnW for a 1e-6 change of delta: [-4.86e-07, -3.71e-07, -3.48e-07, -3.65e-07, -4.34e-07]
+[B] mass: slope +0.3737 +- 0.0050; with wiggle +0.3744, period 4.72, amplitude 0.100
+[B] max_h1: slope -0.3744 +- 0.0064; with wiggle -0.3748, period 4.59, amplitude 0.161
+[B] w_int: slope -0.3851 +- 0.0021; with wiggle -0.3851, period 4.24, amplitude 0.040
+[C] Delta = 3.336 +- 0.111; u_* = 11.57557382; label at u_*: 8.726325851883773
+[E] s=0.2: 48 bumps, failed: []
+[G] s=0.2: N_width = 0.89806 (Fourier/uncut 0.89831, affine state 0.89887); K(0) = 5.056e-05, max|K| = 1.937e-01; k_half = 2.51, k_99 = 4.49
+done in 1824 s
+[A] N=800 p* = 0.0469409448512 (bracket 2.7e-14)
+[D] curve ok; leave-one-out inversion error 5.3e-07 (relative, in delta); dlnW for a 1e-6 change of delta: [-4.86e-07, -3.71e-07, -3.48e-07, -3.65e-07, -4.34e-07]
+[E] s=0.2: 48 bumps, failed: []
+[F] centre 4.00: K bisection -1.348951e-02, method B -1.349119e-02, rel diff 0.000124228612637065
+[F] centre 6.00: K bisection +2.738561e-02, method B +2.739848e-02, rel diff 0.00046998177122320966
+[F] centre 7.00: K bisection -6.998404e-03, method B -7.085203e-03, rel diff 0.012402720914513922
+[M] kmax=12.0: std of p*/p* = 4.9614e-06 +- 2.8e-07, predicted 4.9202e-06, ratio 1.008; mean -9.31e-08 +- 3.9e-07; skew -0.02; Shapiro p = 0.87; 0 outside window
+[T] l_P/sigma=1e-03: collapsed 53/100 = 0.530 +- 0.050; <M> = 2.8709e-02 +- 3.0e-03, predicted 2.5499e-02, ratio 1.126
+[T] l_P/sigma=1e-05: collapsed 44/100 = 0.440 +- 0.050; <M> = 3.9464e-03 +- 4.9e-04, predicted 4.5474e-03, ratio 0.868
+[T] <M> ~ (l_P/sigma)^0.431 +- inf  (gamma of the mass law 0.374)
+done in 1482 s

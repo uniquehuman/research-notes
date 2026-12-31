@@ -1,0 +1,367 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathrsfs}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{hyperref}
+\newcommand{\lP}{\ell_{P}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\dd}{\mathrm{d}}
+\title{Zero-point smearing of a collapse threshold:\\ derivations for stage V0}
+\author{Sergey Ivliev (working notes, AI-assisted; see \texttt{README.md})}
+\date{26 November 2026}
+\begin{document}
+\maketitle
+
+\noindent
+These notes derive the formulas used in \texttt{src/ncc}. Each section states its assumptions.
+Statements about the source paper refer to V.~Chandrasekaran, arXiv:2611.34924v1; its equations
+are cited as (S\,x.y). Units: $c=1$ throughout, $G=1$ where stated, so that $\hbar=\lP^{2}$.
+
+\section{Setting and assumptions}\label{sec:setting}
+
+\begin{itemize}
+\item[A1] \emph{Smooth threshold.} In a neighbourhood of the reference data $\phi_{*}$ (the classically
+critical member of a one-parameter family $\phi(p)$, $\phi_*=\phi(p_*)$) the set of initial data that form a
+trapped surface is $\{G(\phi)>0\}$ with $G$ a $C^{2}$ function on the reduced phase space and
+$\delta G\neq0$. No self-similarity or universality is needed for Sections \ref{sec:width}--\ref{sec:second}.
+\item[A2] \emph{Single growing mode} (used only in Sections \ref{sec:uv}, \ref{sec:mass}, \ref{sec:regimes}).
+The threshold is the stable manifold of a self-similar solution with one growing mode of exponent
+$\kappa=1/\gamma$; then $G$ can be taken as $C_{0}=\lim_{\tau\to\infty}e^{-\kappa\tau}C(\tau)$ and
+\begin{equation}
+L_{*}=L_{0}\,|C_{0}|^{\gamma},\qquad M_{\rm BH}=M_{0}\,C_{0}^{\gamma}\ (C_0>0),
+\end{equation}
+up to a periodic modulation in $\ln|C_0|$ for a discretely self-similar solution.
+\item[A3] \emph{Gaussian state of the initial data.} The canonical data $\phi^{I}$ on the input cone are
+in a Gaussian (quasi-free) state with mean $\phi(p)$ and symmetrised covariance
+$\Sigma^{IJ}=\tfrac12\langle\{\Delta\hat\phi^{I},\Delta\hat\phi^{J}\}\rangle=O(\hbar)$, cf.\ (S\,4.7), (S\,6.6).
+Admissibility: $\Sigma+\tfrac{i\hbar}{2}J\succeq0$ with $J^{IJ}=\{\phi^{I},\phi^{J}\}$.
+\item[A4] \emph{Classical decision.} Once the growing mode has become nonlinear the outcome is fixed by
+the classical evolution; loop corrections during the evolution are of relative order $(\lP/L)^{2}$ at
+scale $L$ and are discussed separately (Section \ref{sec:regimes}).
+\end{itemize}
+Expand
+\begin{equation}\label{eq:G}
+G(\phi_{*}+x)=v_{I}x^{I}+\tfrac12 b_{IJ}x^{I}x^{J}+O(x^{3}),\qquad
+\bar G(p)\equiv G(\phi(p))=a\,(p-p_{*})+O((p-p_*)^{2}),
+\end{equation}
+with $v_{I}=\delta_{I}G$, $b_{IJ}=\delta_{I}\delta_{J}G$, $a=v_{I}\,\partial_{p}\phi^{I}$.
+
+\section{Normalisation of null data}\label{sec:norm}
+
+\paragraph{Gravity.} The radiative term of the reduced symplectic form of the source, (S\,A.14), is
+$\frac{\varrho_S^{2}}{16\pi G}\int v^{2}\,\mathsf g_{\alpha\beta}\nabla_v\delta z^{\alpha}\wedge\delta z^{\beta}\,\dd v$
+per unit solid angle, and the bracket along a generator, (S\,A.36), has the coefficient
+$-8\pi G\,\mathrm{sgn}(v-w)/(2\varrho(v)\varrho(w))$. For a minimally coupled scalar $\varphi$ with
+$S=-\tfrac12\int(\nabla\varphi)^{2}$ the null symplectic form is
+$\int\varrho^{2}\,\delta(\partial_\varrho\varphi)\wedge\delta\varphi\,\dd\varrho$ per unit solid angle, with bracket
+coefficient $-\mathrm{sgn}/(4\varrho\varrho')$. Hence, at linear order about a round cone,
+\begin{equation}
+z^{\alpha}=\sqrt{16\pi G}\times(\text{canonically normalised massless field on the cone}),
+\end{equation}
+and a wave packet of size $\lambda$ has zero-point amplitude $\delta z\sim\sqrt{16\pi}\,\lP/\lambda$,
+consistent with (S\,5.27), $h_{AB}=O(\lP/\Delta u)$, and with (S\,4.32), $(\Delta q_k)^2=1/(2sk)$,
+$s=\mathscr A/4G\hbar$.
+
+\paragraph{Spherical scalar ($G=1$).} With $\chi=r\varphi$, $h=\partial_r\chi$ and Bondi coordinates
+$\dd s^{2}=-g\bar g\,\dd u^{2}-2g\,\dd u\,\dd r+r^{2}\dd\Omega^{2}$ the $l=0$ action reduces to
+$4\pi\int\dd u\,\dd r\,[\partial_u\chi\,\partial_r\chi-\dots]$, so
+\begin{equation}\label{eq:omega}
+\Omega=4\pi\int\dd r\,\delta(\partial_r\chi)\wedge\delta\chi,\qquad
+[\hat\chi(r),\partial_{r'}\hat\chi(r')]=\frac{i\hbar}{8\pi}\,\delta(r-r').
+\end{equation}
+The form is written in the areal radius along the cone; it does not involve the affine parameter,
+which is the scalar counterpart of the simplification the source obtains with the coordinate
+$v=\varrho/\varrho_S$.
+
+\paragraph{In-vacuum on a weak-field cone.} In flat space the regular $l=0$ field is
+$\psi=\sqrt{4\pi}\,\chi=F(t+r)-F(t-r)$, $\psi=\int_0^\infty\dd\omega\sqrt{\hbar/\pi\omega}\,[a_\omega e^{-i\omega t}\sin\omega r+{\rm h.c.}]$.
+On the cone $t=r$: $\partial_r\psi=\int\dd\omega\sqrt{\hbar\omega/\pi}\,[a_\omega e^{-2i\omega r}+{\rm h.c.}]$, hence
+\begin{equation}\label{eq:vac}
+\tfrac12\langle\{\hat h(r),\hat h(r')\}\rangle=\frac{\hbar}{16\pi^{2}}\int_{0}^{\infty}k\cos k(r-r')\,\dd k
+=-\frac{\hbar}{16\pi^{2}}\,\partial_r\partial_{r'}\ln|r-r'| .
+\end{equation}
+Consistency of (\ref{eq:omega}) and (\ref{eq:vac}): for real test functions $f_i$ with
+$\tilde f(k)=\int f e^{ikr}\dd r$ one finds $J_{ij}=\frac{1}{8\pi}\int f_if_j'\,\dd r
+=\frac{1}{8\pi^{2}}\int_0^\infty k\,\mathrm{Im}[\tilde f_i^{*}\tilde f_j]\,\dd k$, so that
+$\Sigma_{ij}+\tfrac{i\hbar}{2}J_{ij}=\frac{\hbar}{16\pi^{2}}\int_0^\infty k\,\tilde f_i^{*}\tilde f_j\,\dd k$
+is a Gram matrix: the state is admissible and saturates the bound of A3 (checked numerically in
+\texttt{tests/test\_solvers.py}).
+This is the state used in the calibration (``positive frequency in areal radius on the initial cone'').
+It equals the Minkowski in-vacuum up to corrections of order $2m/r$ on the initial cone; a different
+positive-frequency coordinate $x(r)$ (e.g.\ the affine parameter) replaces $\ln|r-r'|$ by $\ln|x(r)-x(r')|$
+and is a different Gaussian state.
+
+\section{Width of the threshold at leading order}\label{sec:width}
+
+Under A1, A3 the operator $\hat G=\mathcal Q(G)$ is, to first order in the fluctuation, the single
+quadrature $\bar G+v_I\Delta\hat\phi^{I}$, whose statistics in a Gaussian state are exactly Gaussian.
+With the effect $E_{\rm trap}=\mathbf 1_{(0,\infty)}(\hat G)$ and the Born rule (S\,4.19b),
+\begin{equation}\label{eq:P}
+P_{\rm trap}(p)=\Phi\!\left(\frac{\bar G(p)}{\sigma_G}\right)
+=\frac12\,\mathrm{erfc}\!\left(-\frac{a\,(p-p_*)}{\sqrt2\,\sigma_G}\right),\qquad
+\sigma_G^{2}=v_I\Sigma^{IJ}v_J .
+\end{equation}
+The same expression follows from the Wigner average (S\,5.9) of the classical indicator function,
+i.e.\ from a classical ensemble with covariance $\Sigma$. Quantiles: $P=0.9$ at $\bar G=z_{0.9}\sigma_G$,
+$z_{0.9}=1.2815515655$, so
+\begin{equation}
+w_{10\text{--}90}=2z_{0.9}\,\frac{\sigma_G}{|a|}=2.5631031311\,\frac{\sigma_G}{|a|} .
+\end{equation}
+In terms of the response of the threshold itself, $\delta p_*=-v_I x^I/a\equiv K_I x^I$,
+$\sigma_p^{2}=K_I\Sigma^{IJ}K_J$ and $w_{10\text{--}90}=2.5631\,\sigma_p$.
+
+\paragraph{When is (\ref{eq:P}) the probability of forming a trapped surface?}
+(i) A1; (ii) A3 for the state actually prepared; (iii) A4; (iv) the event is the classical
+dichotomy of the maximal development (a trapped surface exists or not), not a property of a
+particular slice; (v) $\sigma_G<\infty$ when all modes are included (Section \ref{sec:uv}).
+Corrections: $O(\sigma_G)$ from the curvature $b$ (Section \ref{sec:second}); $O(\hbar)$ relative from the
+non-commutativity of $\hat G$ with the other directions when the outcome depends on them at
+$O(1)$; $O(\lP^{2}/L_*^{2})$ from loops at the exit scale.
+Two caveats. A4 is an assumption: it is argued by power counting (Section \ref{sec:q2c}) and supported by a
+one-degree-of-freedom model, not derived for gravity. And the Gaussian measure of the field is supported
+on distributions ($\langle\delta h^{2}\rangle=\infty$): only the \emph{linear} functional $K\!\cdot\!\delta h$
+extends to it ($K\in H^{1/2}$); every higher term is ultraviolet divergent before renormalisation, so the
+size of the corrections quoted here is a statement about the renormalised theory.
+
+\paragraph{No universal lower bound.} $\Sigma+\frac{i\hbar}2J\succeq0$ bounds products
+$\sigma_G\sigma_U\ge\frac\hbar2|\{G,U\}|$ only; $\sigma_G$ alone can be made arbitrarily small at
+linear order (Section \ref{sec:state}).
+
+\section{Ultraviolet convergence}\label{sec:uv}
+
+For the spherical scalar, $\delta p_*=\int_0^\infty K(r)\,\delta h(r)\,\dd r$ and by (\ref{eq:vac})
+\begin{equation}\label{eq:I}
+\sigma_p^{2}=\frac{\hbar}{16\pi^{2}}\,I[K],\qquad
+I[K]=\int_0^\infty k\,|\tilde K(k)|^{2}\,\dd k=-\!\int\!\!\int K'(r)K'(r')\ln|r-r'|\,\dd r\,\dd r' ,
+\end{equation}
+the $H^{1/2}$ norm of the response kernel. It is finite iff $K$ has no jump. Two places need care.
+
+\emph{Past light cone of the accumulation point, $r\to r_{\rm lc}$.} Under A2 a perturbation carried by
+the ray labelled $r$ reaches the centre when the core has size $L(\tau_{\rm arr})$, and the growing mode
+it excites is rescaled by $e^{-\kappa\tau_{\rm arr}}$ when referred to the initial cone. Three facts fix the
+edge behaviour in Bondi coordinates.
+(i) In self-similar variables $x=r/(u_*-u)$, $\tau=-\ln(u_*-u)$ an ingoing ray obeys
+$\dd x/\dd\tau=x-\bar g(\tau,x)/2$. The past light cone of the accumulation point is the periodic
+orbit $x_{\rm lc}(\tau)$ of this equation, and neighbouring rays peel off it at the Floquet rate
+(using $\partial_r\bar g=(g-\bar g)/r$)
+\begin{equation}\label{eq:lambdax}
+\lambda_x=1-\Big\langle\frac{g-\bar g}{2x}\Big\rangle_{x=x_{\rm lc}(\tau)},\qquad
+L(\tau_{\rm arr})\propto(r_{\rm lc}-r)^{1/\lambda_x},
+\end{equation}
+the average being over one period of the metric ($\Delta/2$ for the scalar field). For a continuously
+self-similar solution $x_{\rm lc}=\bar g/2$ and $\lambda_x=2-g/\bar g=2-(1-2m/r)^{-1}$ on the light cone;
+$\lambda_x=1$ only without redshift between the light cone and the centre. Operationally, three rays that
+reach the centre one metric period apart have labels with $r_{\rm lc}-l$ in geometric progression of ratio
+$e^{-\lambda_x\Delta/2}$, which measures $\lambda_x$ without knowing $r_{\rm lc}$.
+(ii) For a pulse much narrower than $L$ the nonlocal terms of the linearised equation are negligible and
+$\dd\,\delta h/\dd u=\frac{g-\bar g}{2r}\delta h$ along the ray, while the separation of neighbouring rays obeys
+$\dd\,\delta r/\dd u=-\frac{g-\bar g}{2r}\delta r$: the blueshift of the amplitude compensates the squeezing
+of the width and $\int\delta h\,\dd r$ is conserved.
+(iii) On arrival $\delta C=k(x)\int\delta h\,\dd r/L(\tau_{\rm arr})$. Hence
+\begin{equation}\label{eq:edge}
+K(r)\propto(r_{\rm lc}-r)_{+}^{\,q}\times(\text{periodic in }\ln(r_{\rm lc}-r)),\qquad q=\frac{\kappa-1}{\lambda_x},
+\end{equation}
+with period $\lambda_x\Delta$ in $\ln(r_{\rm lc}-r)$ for a discretely self-similar solution.
+$I<\infty$ iff $q>0$, i.e.\ iff $\kappa>1$ ($\gamma<1$), whatever the redshift. Equivalently, a zero-point
+packet that arrives when the core has size $\lambda\ll L_0$ and is matched to it contributes
+$(\lP/\lambda)(\lambda/L_0)^{\kappa}$ to $\sigma_C$, and
+$\sigma_C^{2}\sim(\lP/L_0)^{2}\int\dd\ln\lambda\,(\lambda/L_0)^{2\kappa-2}$ converges at small $\lambda$
+iff $\kappa>1$ (here $\lambda$ is the size at arrival, not the wavelength on the initial cone). All known four-dimensional type-II solutions satisfy this
+(scalar $0.374$, radiation fluid $0.356$, perfect fluids up to $\simeq0.94$--$1$ in the stiff limit, where the
+criterion becomes marginal). Hence
+\begin{equation}\label{eq:N}
+\sigma_p=N\,\frac{\lP}{L_0}\,p_* ,
+\end{equation}
+with a finite, state- and family-dependent number $N$ dominated by wavelengths $\sim L_0$.
+In terms of the wavenumber on the initial cone the spectral density $k|\tilde K|^{2}$ falls as $k^{-1-2q}$.
+
+\paragraph{Exact identities and the shot-noise bound.} The kernel obeys three identities that do not depend
+on the calculation: $\int K\,h_{\rm unit}\,\dd r=-1$ (a perturbation along the family
+$h=p\,h_{\rm unit}$ is a change of $p$), $\int K\,r\,h_{\rm unit}'\,\dd r=0$ (scale invariance of the
+Einstein--massless-scalar system) and $\int K\,\partial_uh\,\dd r=0$ (the threshold surface is invariant
+under the flow). The first one and the Cauchy--Schwarz inequality in the $H^{1/2}$ pairing give
+\begin{equation}\label{eq:shot}
+I[K]\ \ge\ \frac{\pi^{2}}{J},\quad J=\int_0^\infty\frac{|\tilde h_{\rm unit}(k)|^{2}}{k}\,\dd k
+\qquad\Longrightarrow\qquad \frac{\sigma_p}{p_*}\ \ge\ \frac{\lP}{4p_*\sqrt J}=\frac{1}{2\sqrt{\bar N}},
+\end{equation}
+where $\bar N=4p_*^{2}J/\lP^{2}$ is the mean number of quanta of the coherent state that carries the
+classical pulse (from $h=\int\dd k\,\sqrt{\hbar k/16\pi^{2}}\,(a_ke^{-ikr}+{\rm h.c.})$,
+$\alpha_k=p\,\tilde h_{\rm unit}(k)/(2\pi\sqrt{\hbar k/16\pi^{2}})$). The bound is the amplitude uncertainty of a
+coherent state; it holds for any family of the form $h=p\,h_{\rm unit}$ (for a general one-parameter family
+$h_{\rm unit}$ is replaced by $\partial_ph$) and is saturated only if $K\propto$ the dual of $h_{\rm unit}$.
+The zero-point width of the threshold is thus coherent-state shot noise times a geometric factor
+$\ge1$ fixed by the direction of the normal to the threshold surface. (The identities and the bound were
+pointed out by the independent review, \texttt{results/review/independent\_review.md}.)
+
+\emph{Vertex, $r\to0$.} The cone data stop at the vertex. If $K(0^+)\neq0$, then
+$\tilde K=(i/k)[K(0)+\widetilde{K'}]$ and, with a cutoff $k_{\max}$,
+\begin{equation}
+\int_0^{k_{\max}}\!k|\tilde K|^{2}\dd k=-\!\int\!\!\int K'K'\ln|r-r'|-2K(0)\!\int\!K'(r)\ln r\,\dd r
++K(0)^{2}\big(\ln k_{\max}+\gamma_E\big).
+\end{equation}
+The logarithm is an artefact of describing the state by cone data alone: rays with $v<0$ also interact
+with the pulse, and on a complete surface the response is continuous across $v=0$. In the calibration
+the responses decrease towards the vertex and a linear extrapolation of the first ones gives
+$|K(0)|\lesssim10^{-3}\max|K|$ (the value of the fitted spline at $r=0$ is not a measurement, since
+no basis function is centred there). With this upper estimate the term is below $10^{-5}$ of the
+variance even for a Planckian cutoff, $\ln(\sigma/\ell_P)\approx80$; in the source the vertex is
+replaced by the cap $\Sigma_0$ with its own data.
+
+\section{Second order: mean shift versus median shift}\label{sec:second}
+
+Write $x=\Sigma v\,g/\sigma_G^{2}+x_\perp$ with $g=v\!\cdot\!x\sim\mathcal N(0,\sigma_G^2)$ and $x_\perp$
+independent of $g$ with covariance $\Sigma_\perp=\Sigma-\Sigma vv^{T}\Sigma/\sigma_G^{2}$. To first order in
+$b$ the event $G>0$ is $g>-\bar G-\tfrac12x_\perp bx_\perp-\tfrac12\beta\bar G^{2}$ with
+$\beta=v\Sigma b\Sigma v/\sigma_G^{4}$, so
+\begin{equation}\label{eq:median}
+P_{\rm trap}=\Phi\!\left(\frac{\bar G+\tfrac12\mathrm{Tr}(b\Sigma_\perp)+\tfrac12\beta\,\bar G^{2}}{\sigma_G}\right),
+\qquad
+\Delta p_{50}=-\frac{\mathrm{Tr}(b\,\Sigma_\perp)}{2a},\qquad
+\Delta p_{\langle G\rangle=0}=-\frac{\mathrm{Tr}(b\,\Sigma)}{2a}.
+\end{equation}
+The term $\tfrac12\beta\bar G^{2}$ is of the same order as the shift at $\bar G\sim\sigma_G$; it leaves the
+median and, at this order, the 10--90\,\% width unchanged and skews the curve (it was missing in the
+first version of these notes and was supplied by the independent review; the Monte-Carlo test in
+\texttt{results/v0\_normal\_form.json} distinguishes the two forms).
+The point where the probability is one half is shifted by the curvature of the threshold traced
+with the covariance \emph{conditioned on the growing mode}; the point where $\langle G\rangle=0$ is
+shifted by the full trace, which is the analogue of (S\,6.9a) applied to $G$. They coincide iff
+$v\Sigma b\Sigma v=0$ (their difference is $\tfrac12v\Sigma b\Sigma v/\sigma_G^{2}$). Both are $O(\hbar)$, i.e.\ $O(\lP^{2}/L_0^{2})$, and both mode sums require the same
+renormalisation as $\langle E^{(2)}[h,h]\rangle$ in (S\,6.13)--(S\,6.14). Third cumulant:
+$\kappa_3=3\,v\Sigma b\Sigma v+\mathrm{Tr}(b\Sigma)^{3}$.
+
+\section{Mass and scale statistics (A2)}\label{sec:mass}
+
+With $C_0\sim\mathcal N(\bar C,\sigma_C^{2})$ and $m=M_{\rm BH}/M_0=C_0^{\gamma}$:
+\begin{align}
+\frac{\dd P}{\dd m}&=\frac{m^{1/\gamma-1}}{\gamma}\,\frac{1}{\sqrt{2\pi}\sigma_C}
+\exp\!\left[-\frac{(m^{1/\gamma}-\bar C)^{2}}{2\sigma_C^{2}}\right],\qquad \frac{\dd P}{\dd\ln m}\propto m^{1/\gamma}\ (m\to0),\\
+\langle m\rangle_{\bar C=0}&=\sigma_C^{\gamma}\,\frac{2^{\gamma/2}\,\Gamma\!\big(\tfrac{\gamma+1}{2}\big)}{2\sqrt\pi}
+\ \propto\ \hbar^{\gamma/2},\label{eq:nonanalytic}\\
+P(L_*<\ell)&=P\big(|C_0|<(\ell/L_0)^{1/\gamma}\big)\simeq\sqrt{\tfrac{2}{\pi}}\,\frac{(\ell/L_0)^{1/\gamma}}{\sigma_C}\quad(\bar C=0).
+\end{align}
+The mass distribution has the form of the Niemeyer--Jedamzik function with the classical spread
+replaced by $\sigma_C$. Equation (\ref{eq:nonanalytic}) is non-analytic in $\hbar$: no finite order of the
+expansion (S\,6.9a) reproduces it. Typical exit scale and the probability of reaching Planckian
+curvature when $p=p_*$ exactly:
+\begin{equation}\label{eq:Lq}
+L_q=L_0\,(N\lP/L_0)^{\gamma},\qquad
+P(L_*<\lP)\simeq\sqrt{\tfrac2\pi}\,\frac{1}{N}\Big(\frac{\lP}{L_0}\Big)^{\frac1\gamma-1}.
+\end{equation}
+
+\paragraph{Type I.} If the threshold solution is stationary or periodic with one growing mode of rate
+$\lambda_{\rm I}$, the black-hole mass has a gap and the scaling quantity is the lifetime
+$T=-\lambda_{\rm I}^{-1}\ln|C_0|+{\rm const}$. With a Gaussian $C_0$,
+$P(T>t)=P(|C_0|<e^{-\lambda_{\rm I}t})\simeq\sqrt{2/\pi}\,e^{-\lambda_{\rm I}t}/\sigma_C$ at $\bar C=0$:
+the lifetime of the intermediate state cannot be tuned beyond
+$T_q\simeq\lambda_{\rm I}^{-1}\ln(1/\sigma_C)=\lambda_{\rm I}^{-1}\ln\big(L_0/N\lP\big)$, and the width of the
+threshold is again (\ref{eq:P}). No small masses are produced, so there is no analogue of $L_q$.
+
+\section{Regimes and non-commuting limits}\label{sec:regimes}
+
+Let $\ee=\lP/L_0$ and $\delta=|p-p_*|/p_*$ (with $a\,p_*$ of order one).
+
+\emph{Fluctuation.} The Lyapunov factor $e^{\kappa\tau}$ multiplies offset and fluctuation alike, so their
+ratio $\bar C/\sigma_C$ is conserved: the critical dynamics does not amplify the quantum effect relative to the
+offset. What it does is convert an $O(\ee)$ uncertainty of $C_0$ into an $O(1)$ uncertainty of the
+geometry at scale $L_q\gg\lP$. Expansion parameter of (S\,6.9a) for an observable $O=F(C_0)$ with
+$F\sim C_0^{\gamma}$: $\tfrac12F''\sigma_C^{2}/F=\tfrac12\gamma(\gamma-1)(\sigma_C/\bar C)^{2}$; it is
+$(N\ee/\delta)^{2}$, not $(\lP/L)^{2}$.
+
+\emph{Mean field (dimensional estimate, not a calculation).} A renormalised one-loop source is of relative
+size $\ee^{2}e^{2\tau}$ (quantum Lyapunov exponent $2$; Brady--Ottewill, Zahn). If its projection on the
+growing mode is modelled as $\dot C=\kappa C+\ee^{2}s\,e^{2\tau}$ with a constant $s$,
+\begin{equation}
+C(\tau)=\Big[C_0+\frac{\ee^{2}s}{\kappa-2}\Big]e^{\kappa\tau}-\frac{\ee^{2}s}{\kappa-2}\,e^{2\tau}\qquad(\kappa\ne2).
+\end{equation}
+For $\kappa>2$ ($\gamma<\tfrac12$) this model gives a shift $\Delta p_*=-\ee^{2}s/((\kappa-2)a)$ and nothing
+else before $L\sim\lP$; for $\kappa\le2$ the quantum term wins at late times whatever $C_0$ is
+(mass gap at the Planck scale, $M_{\rm gap}\propto\sqrt\hbar$). Limits of this estimate: $s$ is not
+computed and is scheme dependent in Einstein--scalar theory (the $R^{2}$ counterterms do not vanish on
+shell; logarithms would give $\tau e^{2\tau}$); Brady and Ottewill themselves call the case
+$\gamma<\tfrac12$ inconclusive; and inside the layer $\delta<N\ee$ the mean-field equation about a single
+geometry is not valid, so a shift of order $\ee^{2}$ of a threshold of width $\ee$ moves the centre of
+the layer by a fraction $\ee$ of its width and is not separately observable. The quantity
+$-\mathrm{Tr}(b\Sigma_\perp)/2a$ of Section \ref{sec:second} is the same one-loop effect in the ensemble language.
+
+\emph{Boundaries.} In the plane $(\delta,\ee)$:
+$\delta\simeq N\ee$ (fluctuation equals offset), $\delta\simeq c_s\ee^{2}$ (one-loop shift equals offset),
+$\delta\simeq\ee^{1/\gamma}$ (exit at the Planck scale). For $\gamma<\tfrac12$:
+$\ee^{1/\gamma}\ll\ee^{2}\ll\ee$. The prepared offset $\delta$ controls the outcome only above the first
+line; below it the realised $C_0$ is random with spread $N\ee$, and the two lower lines are reached
+with probabilities $\sim\ee$ and $\sim\ee^{1/\gamma-1}$.
+
+\emph{Limits.} $\lim_{\hbar\to0}P_{\rm trap}=\theta(p-p_*)$ at fixed $p\neq p_*$, but
+$\lim_{p\to p_*}P_{\rm trap}=\Phi(\mathrm{Tr}(b\Sigma_\perp)/2\sigma_G)\to\tfrac12$ at fixed $\hbar$;
+$\lim_{p\to p_*}\langle M\rangle\propto\hbar^{\gamma/2}$ whereas $\lim_{\hbar\to0}\langle M\rangle=M_0(a(p-p_*))^{\gamma}\theta$.
+
+\section{State dependence}\label{sec:state}
+
+\emph{Squeezing.} Let $U$ be a linear function with $\{G,U\}=1$ and take a pure state with
+$\sigma_G=\sigma_0e^{-r}$, $\sigma_U=\sigma_0e^{r}$ ($\hbar=2\sigma_0^{2}$). At linear order $w\propto e^{-r}$.
+The curvature folds the anti-squeezed quadrature back: $G\supset\tfrac12b_{UU}U^{2}$ has standard
+deviation $b_{UU}\sigma_0^{2}e^{2r}/\sqrt2$, so
+\begin{equation}
+\mathrm{Var}\,G=\sigma_0^{2}e^{-2r}+\tfrac12b_{UU}^{2}\sigma_0^{4}e^{4r},\qquad
+\sigma_{G,\min}=\sqrt{\tfrac32}\,|b_{UU}|^{1/3}\sigma_0^{4/3}\ \text{at}\ e^{6r}=(b_{UU}\sigma_0)^{-2}.
+\end{equation}
+With $\sigma_0\sim\ee$ this one-parameter family of Gaussian states sharpens the threshold at best to
+$w\sim\ee^{4/3}$. This is the optimum of the family, \emph{not} a bound: $U$ is defined only up to
+$U\to U+w$ with $\{G,w\}=0$, so $b_{UU}$ can generically be tuned to zero, after which cross terms
+limit a Gaussian state at $\sigma_0^{3/2}$; and the non-Gaussian state
+$e^{ib\hat U^{3}/6\hbar}|{\rm squeezed}\rangle$ makes $\hat G$ exactly Gaussian with arbitrarily small width
+(both remarks are due to the independent review). Hence there is no state-independent lower bound on
+the width even with the curvature included; $N$ characterises the pair (family, state), and the
+vacuum value is the natural reference for coherent states.
+The energy of the squeezed mode, $\hbar\omega\sinh^{2}r$, stays below the energy of the pulse as long as
+$e^{r}\ll1/\ee$.
+
+\emph{Excited states.} A thermal or otherwise mixed Gaussian state multiplies the relevant
+variances by $2\bar n+1$; an inflationary squeezed state has $\bar n\sim(\sigma_{\rm prim}/N\ee)^{2}/2$ and
+its covariance \emph{is} the primordial perturbation spectrum --- adding a zero-point term to it would
+count the same modes twice.
+
+\section{Quantum evolution versus a classical ensemble}\label{sec:q2c}
+
+\emph{Linear stage.} Near the critical solution the Hamiltonian is quadratic in the perturbation, the
+Moyal bracket equals the Poisson bracket, and the Wigner function is transported by the classical
+flow exactly. In the Heisenberg picture $\hat C(\tau)=e^{\kappa\tau}\hat C_0$.
+
+\emph{Dual of the growing mode.} The response covector is the dual (left eigenvector) of the growing
+mode; in self-similar variables it scales as $e^{-\kappa\tau}$ and is non-analytic at the past light cone,
+which is the edge behaviour (\ref{eq:edge}). (An earlier version of these notes claimed a pairing rule
+$\lambda_1+\lambda_2=2$ from conservation of the symplectic form. That is wrong for regular modes: the
+form on an outgoing cone is not conserved, because radiation leaves through the centre to
+$\mathscr I^{+}$; the statement survives only for the non-analytic dual. Pointed out by the review.)
+
+\emph{Nonlinear stage.} When the growing mode reaches $O(1)$, everything else is small \emph{relative to
+it}: stable discrete modes by their decay, and the continuum of late-arriving rays --- whose amplitude at
+the core scale is $\lP/L(\tau)\propto e^{\tau}$ and grows --- by $e^{-(\kappa-1)\tau}$ at first order and
+$e^{-(\kappa-2)\tau}$ at second order. The outcome is a function $F(\hat C,\dots)$ whose dependence on the
+other operators is evaluated at small arguments; the residual effect of non-commutativity is
+$O(\hbar)$ relative, i.e.\ $O(\ee^{2})$ with an $O(1)$ coefficient (for second-order effects this needs
+$\kappa>2$). Therefore, \emph{at leading order}, models B (classical ensemble with covariance $\Sigma$),
+C (one-loop effective theory) and D (the source at the order of (S\,6.9)) give the same
+$P_{\rm trap}$ and the same distributions of commuting late-time observables: at this order all three are
+one Gaussian integral. Beyond it they differ in general --- an unrenormalised classical ensemble
+gravitates its zero-point energy, and a one-loop theory about a single mean geometry does not define
+$P_{\rm trap}$ inside the layer --- and nothing here tests that. What distinguishes a quantum
+state from the classical ensemble are non-commuting observables: interference between the two
+branches, Wigner negativity after the nonlinear stage, and sub-vacuum variances (squeezing), none of
+which enters $P_{\rm trap}$ at this order.
+
+\section{Abundance integrals}\label{sec:abund}
+
+For a sharp threshold $x_c$ smeared by a Gaussian of width $w$ and a density $f(x)$ of initial
+configurations,
+\begin{equation}
+\int f(x)\,\Phi\!\Big(\frac{x-x_c}{w}\Big)\dd x-\int_{x_c}^{\infty}f\,\dd x=-\frac{w^{2}}{2}f'(x_c)+O(w^{4}),
+\end{equation}
+because $\Phi(y)-\theta(y)$ is odd and $\int y[\Phi-\theta]\dd y=-\tfrac12$. For a Gaussian $f$ of rms
+$\sigma$ and $\nu=x_c/\sigma\gg1$: $\Delta F/F=\tfrac12\nu^{2}(w/\sigma)^{2}$, the same as adding $w^{2}$ to the
+variance. For a power-law collapse fraction $\beta\propto\sigma^{n}$ (matter era, $n=5$ or $13/2$):
+$\Delta\beta/\beta=\tfrac n2(w/\sigma)^{2}$. A shift $\Delta x_c$ gives $\Delta F/F\simeq-\nu^{2}\Delta x_c/x_c$.
+With $w=N\ee$ and $\Delta x_c\sim\ee^{2}$ these are of order $\ee^{2}$ times moderate numbers.
+
+\end{document}

@@ -1,0 +1,18 @@
+# C2 injections, w = 0.1, B1; bg best fit log10A = -14.20 gamma = 3.24; powers in Omega_line h^2
+fc= 2.5 nHz  injected 0 (0.0 x UL_real=8.22e-10) | recovered median 5.38e-10, 90% [3.08e-10, 8.22e-10], UL95 8.22e-10 | max shift 0.000 dex | PASS
+fc= 2.5 nHz  injected 2.47e-10 (0.3 x UL_real=8.22e-10) | recovered median 8.21e-10, 90% [4.87e-10, 1.27e-09], UL95 1.27e-09 | max shift 0.179 dex | PASS
+fc= 2.5 nHz  injected 8.22e-10 (1.0 x UL_real=8.22e-10) | recovered median 1.45e-09, 90% [8.82e-10, 2.26e-09], UL95 2.26e-09 | max shift 0.361 dex | report
+fc= 2.5 nHz  injected 2.47e-09 (3.0 x UL_real=8.22e-10) | recovered median 3.25e-09, 90% [1.99e-09, 5.03e-09], UL95 5.03e-09 | max shift 0.570 dex | PASS
+fc= 5.0 nHz  injected 0 (0.0 x UL_real=2.06e-09) | recovered median 9.82e-10, 90% [1.36e-10, 2.06e-09], UL95 2.06e-09 | max shift 0.000 dex | PASS
+fc= 5.0 nHz  injected 6.18e-10 (0.3 x UL_real=2.06e-09) | recovered median 2.08e-09, 90% [6.59e-10, 3.56e-09], UL95 3.56e-09 | max shift 0.161 dex | PASS
+fc= 5.0 nHz  injected 2.06e-09 (1.0 x UL_real=2.06e-09) | recovered median 4.04e-09, 90% [2.01e-09, 6.51e-09], UL95 6.51e-09 | max shift 0.335 dex | report
+fc= 5.0 nHz  injected 6.18e-09 (3.0 x UL_real=2.06e-09) | recovered median 9.35e-09, 90% [5.35e-09, 1.5e-08], UL95 1.5e-08 | max shift 0.540 dex | PASS
+fc=10.0 nHz  injected 0 (0.0 x UL_real=5.36e-09) | recovered median 1.7e-09, 90% [1.8e-10, 5.36e-09], UL95 5.36e-09 | max shift 0.000 dex | PASS
+fc=10.0 nHz  injected 1.61e-09 (0.3 x UL_real=5.36e-09) | recovered median 4.3e-09, 90% [6.12e-10, 1.2e-08], UL95 1.2e-08 | max shift 0.200 dex | PASS
+fc=10.0 nHz  injected 5.36e-09 (1.0 x UL_real=5.36e-09) | recovered median 9.64e-09, 90% [1.83e-09, 2.45e-08], UL95 2.45e-08 | max shift 0.391 dex | report
+fc=10.0 nHz  injected 1.61e-08 (3.0 x UL_real=5.36e-09) | recovered median 2.33e-08, 90% [5.95e-09, 5.41e-08], UL95 5.41e-08 | max shift 0.604 dex | PASS
+fc=15.0 nHz  injected 0 (0.0 x UL_real=1.88e-08) | recovered median 6.59e-09, 90% [9.69e-10, 1.88e-08], UL95 1.88e-08 | max shift 0.000 dex | PASS
+fc=15.0 nHz  injected 5.65e-09 (0.3 x UL_real=1.88e-08) | recovered median 2.03e-08, 90% [4.4e-09, 5.29e-08], UL95 5.29e-08 | max shift 0.271 dex | PASS
+fc=15.0 nHz  injected 1.88e-08 (1.0 x UL_real=1.88e-08) | recovered median 4.61e-08, 90% [1.19e-08, 1.14e-07], UL95 1.14e-07 | max shift 0.484 dex | report
+fc=15.0 nHz  injected 5.65e-08 (3.0 x UL_real=1.88e-08) | recovered median 1.07e-07, 90% [3.1e-08, 2.55e-07], UL95 2.55e-07 | max shift 0.706 dex | PASS
+C2 overall: PASS

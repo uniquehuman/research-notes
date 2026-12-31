@@ -1,0 +1,41 @@
+# Recovering the 51 Big Ring member positions
+
+Source — A. M. Lopez, R. G. Clowes & G. M. Williger, [A Big Ring on the Sky](https://arxiv.org/pdf/2402.07591), §§1.1, 4.2, figs. 2 and 20–23. The 51 IDs refer to the visually selected **Big Ring only** (table 3). The 8 extra members of the inner filament and 3 other interior systems are excluded. This sample belongs to the smaller Big Ring, not to the 2026 Giant Ring. The original paper's table 5 gives equivalent widths.
+
+Run `python measure.py` and then `python inner_sky.py` with NumPy installed. Both scripts include the pixel measurements. The original figures are needed only to make a new measurement.
+
+The first two steps produce a measurement of the figures. Use `inner_matched.csv` for catalogue measurements. Run `python crossmatch.py PATH` with the full path to the original FITS file as PATH to reproduce the association. Run `python inner_geometry.py` to reproduce the fits and conditional resampling using only `inner_matched.csv`.
+
+## Relative coordinates
+
+In `inner.csv`, `id` is the published absorber ID. Columns `u_mpc`, `v_mpc` and `los_mpc` are relative coordinates along the paper's orthonormal axes, in Mpc at the present epoch. The origin is at the mean three-dimensional position. The third coordinate is positive away from the observer, with sign reversed from the horizontal scale of fig. 21. It is the projection along a common axis, so it differs slightly from the difference in radial distances.
+
+The first two coordinates come from fig. 20 and the last from fig. 21. Figures 22 and 23 help separate IDs 26 and 36 and check the whole reconstruction. After rotating each projection to place ID 1 on the positive horizontal axis, the root mean square discrepancies per plotted coordinate are 0.37 and 0.36 Mpc. The maximum absolute discrepancy is 1.08 Mpc. These figures describe consistency across drawings. They do not measure astrophysical uncertainties or selection effects.
+
+## Sky coordinates and redshift bins
+
+In `inner_sky.csv`, `ra_deg_approx` and `dec_deg_approx` are approximate degrees read from fig. 2. Pairs 5/6, 11/12 and 23/24 share sightlines, leaving 48 distinct sky positions. The last two columns give the printed endpoints of the redshift colour interval for each system, open on the left and closed on the right. They cannot replace individual spectroscopic redshifts.
+
+Fitting the angular projection gives a centre near RA 216.23°, Dec 49.80°. The positive u-axis points 16.8° north of east. The fit has an RMS of about 0.01° in each tangent component. The free angular fit gives a radial scale of about 2840 Mpc. Matching the colour bins to the local distances in the paper's flat cosmology (Ωm = 0.27, H₀ = 70 km/s/Mpc) gives a centre about 2846 Mpc away, assuming rounding of the displayed limits to 0.001. The interval printed for the survey slice, 0.742–0.862, is slightly too narrow for the full reconstructed range. The nominal comoving depth is about 338 Mpc and the reconstructed radial span about 350 Mpc. The catalogue check below resolves this discrepancy for the visually selected sample.
+
+## Catalogue cross-match
+
+The [Anand, Nelson and Kauffmann survey](https://arxiv.org/abs/2103.15842) reports 159,524 systems. The [data page](https://wwwmpa.mpa-garching.mpg.de/SDSS/MgII/) lists the SDSS DR16 quasar-based Mg II catalogue. We used the file named `SDSS_DR16_QSO_based_MgII_Absorber_Catalog.fits`. Its binary-table layout and row count agree with the publication and the [data dictionary](https://wwwmpa.mpa-garching.mpg.de/SDSS/MgII/readme_files/mg_desc.html). The local SHA-256 digest in `inner_match_audit.json` identifies this exact copy. We did not have a publisher-signed checksum.
+
+The broad comparison window is RA 208–224°, Dec 44–56° and absorption redshift 0.702–0.902. All 1,798 catalogue rows in this window were considered. Fifteen of the 51 published systems have multiple nearby observations, with as many as 71 catalogue rows within 4 Mpc. To identify the exact observation, we compared rest equivalent width and its reported uncertainty for the 2796 Å component against the numbers in table 5, transcribed in `ew5.csv`. Both values must agree to within 0.005 Å. For every system, exactly one row meets both conditions and falls within 4 Mpc of its digitized position. The most distant of these matches lies at 1.74 Mpc. The same 51 rows are obtained by using only the two table values and sky positions within 0.05° of the digitized markers in the same broad window.
+
+The catalogue provides 51 systems on 48 distinct parent quasars. Recomputing the local basis from these systems gives an RMS discrepancy of 0.37 Mpc per coordinate compared to the digitized positions. Fifty systems agree with the displayed colour bins allowing 0.0005 for rounding. System 40 is at z = 0.82349541, just outside that tolerance for a printed lower bound of 0.824. IDs 3 and 41 have z = 0.740310 and 0.864713, outside the nominal BR redshift interval. ID 32 has catalogue SNR_2796 = 3.58. These observations refer to the visually selected list and its chosen spectra. The paper also discusses algorithms applied to separately filtered samples.
+
+## Interpreting positions and fits
+
+The catalogue row numbers in `inner_matched.csv` start at 1. Upper-case fields use catalogue names. The fields `chi_mpc` and `gr_u_mpc`, `gr_v_mpc`, `gr_w_mpc` give radial distance and Cartesian positions in the adopted, untilted Giant Ring frame. Its origin is the observer. The central line of sight has RA 214.57383° and Dec 46.06251°. Positive u is 6.3935° north of east. The w component is the dot product with this central line of sight, not the radial distance. The three fields prefixed `br_` are relative coordinates in the reconstructed original Big Ring frame. The final fields record the number of nearby rows and two diagnostics of the initial positional association.
+
+In `inner_geometry.json` the circle and sphere minimize squared radial errors in two and three dimensions respectively. The 2D ellipse also uses radial errors, with its angle measured counterclockwise from u. Each PCA fit uses the least-squares plane through the centre of mass and reports the total RMS distance to the fitted circle in that plane. Distances are in Mpc and angles in degrees. The bootstrap draws 48 parent quasars with replacement 4,000 times and includes all systems belonging to a selected quasar. Jackknife ranges omit one parent at a time. These are stability checks conditional on membership. Neither corrects for selecting a ring visually, the survey window, spatial clustering or changes in continuum quality.
+
+The line-only sensitivity test for the Giant Ring uses the 2026 redshift interval and the 6, 3 thresholds on the two catalogue lines. The public file's median continuum signal-to-noise cannot implement the authors' local continuum cut of 12 or the full high-confidence catalogue. This sensitivity test therefore does not reproduce the 2026 membership.
+
+## Conditional shell check
+
+Run `python inner_depth.py` with `inner_matched.csv` in the same folder to produce `inner_depth.json`. This exploratory check asks whether the radial distances reinforce a spherical shell once the visual pattern on the sky has already been selected. It fixes all 48 sky directions and the 51 measured distances. Single-system sightlines exchange their distances and the three double-system sightlines exchange distance pairs. Each permutation reprojects the three-dimensional positions and refits the sphere. The score is the RMS radial residual, smaller for a thinner shell.
+
+In 17,666 of 20,000 permutations the shell was at least as thin as observed. The lower-tail probability with a plus-one correction is 0.883. The observed RMS is 30.96 Mpc, compared to a median of 28.73 Mpc across permutations. Restricting to the 49 systems within the nominal redshift interval gives 0.833 with 10,000 permutations. The test assumes distances exchangeable among sightlines of the same multiplicity. Variations in survey sensitivity, spatial clustering and the original selection procedure can violate this assumption. It gives no global detection probability and does not model the abundance of rings in ΛCDM.

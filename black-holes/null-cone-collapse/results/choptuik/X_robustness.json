@@ -1,0 +1,56 @@
+{
+ "reference": {
+  "400": 0.04694163557533558,
+  "800": 0.04694094485118058
+ },
+ "checks": [
+  {
+   "label": "horizon criterion 2m/r > 0.80",
+   "n": 400,
+   "r_max": 10.0,
+   "options": {
+    "mu_bh": 0.8
+   },
+   "p_star": 0.046941635575475475,
+   "bracket": 2.7979007999334726e-13,
+   "seconds": 59.638198137283325,
+   "reference_p_star": 0.04694163557533558,
+   "rel_diff": 2.9802826873037702e-12
+  },
+  {
+   "label": "horizon criterion 2m/r > 0.95",
+   "n": 400,
+   "r_max": 10.0,
+   "options": {
+    "mu_bh": 0.95
+   },
+   "p_star": 0.046941635575475475,
+   "bracket": 2.7979007999334726e-13,
+   "seconds": 64.4113085269928,
+   "reference_p_star": 0.04694163557533558,
+   "rel_diff": 2.9802826873037702e-12
+  },
+  {
+   "label": "outer boundary r_max = 12, same spacing as 400 points",
+   "n": 480,
+   "r_max": 12.0,
+   "options": {},
+   "p_star": 0.04694151305342438,
+   "bracket": 2.7979701888725117e-13,
+   "seconds": 118.83561754226685,
+   "reference_p_star": 0.04694163557533558,
+   "rel_diff": -2.610090374943752e-06
+  },
+  {
+   "label": "outer boundary r_max = 12, same spacing as 800 points",
+   "n": 960,
+   "r_max": 12.0,
+   "options": {},
+   "p_star": 0.04694091613257272,
+   "bracket": 2.7979007999334726e-13,
+   "seconds": 251.1490867137909,
+   "reference_p_star": 0.04694094485118058,
+   "rel_diff": -6.118029356461108e-07
+  }
+ ]
+}

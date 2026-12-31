@@ -1,0 +1,10 @@
+all,directions SDSS,same z 300,100,147,90 30 25.0 24 24 24.0 23.0
+tilted descriptive count all 26
+tilted descriptive count base 3
+tilted descriptive count overlap 20
+null threshold, size 6 0.022751137556877847
+approx tilt factor,mean,probability above cut 1.25 3.003 0.0495
+approx tilt factor,mean,probability above cut 1.5 3.406 0.0876
+approx tilt factor,mean,probability above cut 2.0 4.109 0.1894
+approx tilt factor,mean,probability above cut 2.5 4.701 0.3076
+approx tilt factor,mean,probability above cut 3.0 5.202 0.4242

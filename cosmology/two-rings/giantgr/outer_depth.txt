@@ -1,0 +1,40 @@
+Conditional geometry check, all distances in Mpc at the present epoch.
+Input gr_annulus_sdss.csv. The 90 rows with dual_filter=1 form a subset of the 147.
+Smaller residuals are favorable. Each simulation repeats the spiral cut and sphere depth scans.
+Observed Big Ring centroid in the refined Giant Ring frame [  69.925  178.939 2839.135]
+Systems 90 sightlines 89 seed 91732 draws 19999
+u v w centroid [ -17.024   48.448 2769.483] depth SD 113.99
+Median/max formal depth errors [0.0962 0.5453]
+Plane unit normal [0.048347 0.026687 0.998474] inclination deg 3.166
+Spiral first phase deg and fitted Mpc per turn [286.752 113.04 ]
+Sphere center w and radius [2720.     526.568]
+Big Ring centroid minus outer sample centroid [ 86.949 130.491  69.652]
+Big Ring centroid distance to outer fitted plane 77.232
+Big Ring centroid distance to sphere center 185.623
+plane observed RMS 111.998 null 2.5/50/97.5% [108.752 112.984 113.951] count <= observed 5047 p 0.2524
+spiral observed RMS 109.344 null 2.5/50/97.5% [106.561 111.036 112.831] count <= observed 3595 p 0.1798
+sphere observed RMS 52.471 null 2.5/50/97.5% [50.854 53.236 55.326] count <= observed 5075 p 0.2538
+Systems 147 sightlines 144 seed 91733 draws 19999
+u v w centroid [  32.812   64.223 2749.079] depth SD 115.516
+Median/max formal depth errors [0.1254 0.6317]
+Plane unit normal [0.036547 0.015463 0.999212] inclination deg 2.274
+Spiral first phase deg and fitted Mpc per turn [286.752  93.617]
+Sphere center w and radius [2720.     523.347]
+Big Ring centroid minus outer sample centroid [ 37.113 114.716  90.057]
+Big Ring centroid distance to outer fitted plane 93.116
+Big Ring centroid distance to sphere center 185.623
+plane observed RMS 114.548 null 2.5/50/97.5% [111.73  114.798 115.488] count <= observed 7878 p 0.39395
+spiral observed RMS 112.245 null 2.5/50/97.5% [110.284 113.432 114.708] count <= observed 3650 p 0.18255
+sphere observed RMS 51.603 null 2.5/50/97.5% [50.626 52.576 54.365] count <= observed 3181 p 0.1591
+Holm correction for six nominal p values, including the two overlapping samples.
+Order for each sample is plane, spiral, sphere.
+90 rows [0.9546 0.9546 0.9546]
+147 rows [0.9546 0.9546 0.9546]
+Conditioned on projected positions, the depth distribution and redshift limits.
+Swaps retain the number of systems on each sightline and require reconstructed z_abs < z_QSO.
+Actual angular sightlines change when u and v are fixed and w changes. The test assumes
+exchangeable depths within these bounds. It does not reproduce target selection, velocity
+cuts, exposure variations, clustering, the original discovery process or the map filters.
+All p values are exploratory diagnostics of 3D ordering conditional on the projected pattern.
+The two samples overlap. The 90-row sample is selected using maps derived from these spectra.
+Centroid offsets and formal redshift errors are descriptive. No null test for a common origin.

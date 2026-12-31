@@ -22,18 +22,26 @@ This is plain open science. The repository is where new notes are published: no 
 
 ## Notes
 
+Some notes were first written in Russian. The English text is a translation, and the original is next to it, marked **ru**.
+
 ### Black holes
 
 | Note | In one sentence | Status | Date |
 |---|---|---|---|
 | [**Thresholds for primordial black holes in an early matter era**](black-holes/early-matter-era-thresholds/) | How large a density peak must be to collapse into a black hole before reheating, from general-relativistic simulations in one and three dimensions. | `simulation` | 16 Dec 2026 |
 | [**The subsolar-mass candidate S251112cm at low frequencies**](black-holes/s251112cm-low-frequency/) | Open LIGO data below 45 Hz do not continue the signal as an ordinary circular binary would. | `data-analysis` | 19 Dec 2026, v2 |
+| [**Do pulsar timing data rule out an early matter era as the origin of S251112cm?**](black-holes/nanograv-s251112cm/) · [ru](black-holes/nanograv-s251112cm/report_ru.md) | NANOGrav excludes only an almost instantaneous end of that era, and nothing if it ended gradually. | `data-analysis` | 18 Dec 2026 |
+| [**The Roman telescope and primordial black holes from an early matter era**](black-holes/roman-microlensing/) · [ru](black-holes/roman-microlensing/report_ru.md) | Roman can find planet-mass black holes but not asteroid-mass ones, and present lensing limits already constrain the early density peaks. | `simulation` | 11 Dec 2026 |
+| [**Quantum corrections to critical gravitational collapse**](black-holes/null-cone-collapse/) · [ru](black-holes/null-cone-collapse/report_ru.md) | Quantum noise blurs the threshold of black hole formation by an amount far too small to matter. | `simulation` `proved/agent` | 26 Nov 2026 |
 
 ### Cosmology
 
 | Note | In one sentence | Status | Date |
 |---|---|---|---|
-| [**Can a field remember which cycle closed?**](cosmology/cycle-memory/) | In a universe shaped like a three-torus, the statistics of a field record which circle shrank to a point at the beginning, but a single sky cannot reveal it with certainty. | `proved/agent` `verified-computationally` | 30 Dec 2026 |
+| [**Can a field remember which cycle closed?**](cosmology/cycle-memory/) · [ru](cosmology/cycle-memory/relics_ru.pdf) | In a universe shaped like a three-torus, the statistics of a field record which circle shrank to a point at the beginning, but a single sky cannot reveal it with certainty. | `proved/agent` `verified-computationally` | 30 Dec 2026 |
+| [**What can the shape of the Universe remember about its quantum birth?**](cosmology/torus-memory/) · [ru](cosmology/torus-memory/torus_memory_ru.pdf) | The final shape of a toroidal universe can identify its origin in an artificial regime, and almost not at all at the physical scale. | `proved/agent` `verified-computationally` | 30 Dec 2026 |
+| [**Two rings on the sky**](cosmology/two-rings/) · [ru](cosmology/two-rings/two_rings_ru.pdf) | The Big Ring and the Giant Ring show no common center and no order in depth, and DESI data are too sparse to confirm or exclude the outer one. | `data-analysis` | 30 Dec 2026 |
+| [**The cosmological constant in an M-theory de Sitter model**](cosmology/cosmological-constant-ds-model/) · [ru](cosmology/cosmological-constant-ds-model/report_ru.md) | The model of De Luca, Silverstein and Torroba cannot come close to the observed value. | `verified-computationally` `unverified` | 21 Dec 2026 |
 
 ### Mathematics
 
@@ -63,7 +71,7 @@ The tags are adapted from [Haruhisa Enomoto's repository](https://github.com/har
 Give your assistant the address of this repository and the name of a note. Each folder has the same structure:
 
 1. `README.md`: the result, its status, what was checked, where an error is most likely, how to run the checks.
-2. The PDF, and the LaTeX source next to it or in `source/`.
+2. The text: a PDF with its LaTeX source, or a report in Markdown (`report.md`).
 3. Code and saved results.
 
 A useful first request is: *"Read the README and the source of this note. Try to break the main theorem, then run the checks."* If you find an error, please [open an issue](https://github.com/uniquehuman/research-notes/issues).
@@ -89,8 +97,8 @@ Each note explains how to run the full computation.
 
 ## AI credits
 
-- **OpenAI**: ChatGPT and Codex. Most of the mathematics and the cosmology note of December 2026: derivations, code, literature search, drafting. The model version was not recorded for these notes. ChatGPT 6.1 Sol reviewed the paper on black hole thresholds.
-- **Anthropic**: Claude Fable 5.1, Claude Fable 5.2 and Claude Opus 5.5 through Claude Code. The simulations, the data analysis and the drafts of the black hole notes, and reviews of earlier versions of two mathematical notes. Claude Opus 5.6 prepared this repository and added the independent checks marked as such.
+- **OpenAI**: ChatGPT and Codex. Most of the mathematics and the notes on the memory of the torus of December 2026: derivations, code, literature search, drafting. The model version was not recorded for these notes. ChatGPT 6.1 Sol reviewed the paper on black hole thresholds.
+- **Anthropic**: Claude Fable 5.1, Claude Fable 5.2 and Claude Opus 5.5 through Claude Code. The simulations, the data analysis and the drafts of the black hole notes, the note on the cosmological constant, and reviews of earlier versions of two mathematical notes. Claude Opus 5.6 prepared this repository, translated the Russian notes and added the independent checks marked as such.
 
 Each note states its own credits.
 

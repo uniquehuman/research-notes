@@ -1,0 +1,11 @@
+.venv/
+.venv-ceffyl/
+data/raw/
+data/unpacked/
+__pycache__/
+*.pyc
+runs/ceffyl_c1_*/
+results/emd_parts/
+results/window_quad_*.npz
+runs/
+results/templates/

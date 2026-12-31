@@ -1,0 +1,167 @@
+# kind	identifier	topic	relevance
+arxiv	2611.34924	formalism	Main source: algebraic null-cone quantization of vacuum GR (v1, 25 Nov 2026)
+arxiv	2309.03871	formalism	Classical phase space on intersecting null surfaces; half-sided boosts (ref. [17] of the main source)
+arxiv	2601.07915	formalism	Subregion algebras; perturbative regime; caustics limit the affine range (ref. [18])
+arxiv	1807.11499	formalism	Symmetries and charges at null boundaries; limited to smooth horizons
+arxiv	2206.10780	formalism	Type II_1 algebra for de Sitter; perturbative matter
+arxiv	2209.10454	formalism	Type II_infinity algebra and generalized entropy
+arxiv	0712.2541	formalism	Poisson bracket on free null initial data (source of the nonlocal bracket A.36)
+arxiv	1211.3880	formalism	Symplectic 2-form in terms of free null data
+arxiv	1804.10284	formalism	Poisson brackets of free null data; sheets truncated before caustics
+arxiv	1704.06992	formalism	Quantization attempt for free null data; no Hilbert-space representation found
+arxiv	1611.03096	formalism	Gravity degrees of freedom on a null surface
+arxiv	1802.06135	formalism	Null conservation laws; Raychaudhuri and Damour constraints
+arxiv	2309.03932	formalism	Null Raychaudhuri, dressing time; valid without creases and caustics; matter allowed
+arxiv	2407.11132	formalism	Quantum null geometry; perturbative radiative sector
+arxiv	2607.07785	formalism	Operator-algebraic quantization on null hypersurfaces up to the first caustic
+arxiv	2401.17491	formalism	Non-perturbative quantization of impulsive null data; pure gravity
+arxiv	1706.00479	formalism	Null boundary modes and discrete area spectrum
+arxiv	1205.0971	formalism	Logarithmic correction to Schwarzschild entropy (coefficient reproduced in eq. 5.69)
+doi	10.1007/s00220-020-03700-9	formalism	C*-algebraic construction used for the algebra of sources (eqs. 4.2)
+arxiv	1006.4467	formalism	Cauchy problem on a characteristic cone
+arxiv	1209.1971	formalism	Existence theorem for the Cauchy problem on the light cone
+arxiv	0805.3880	trapped	Formation of trapped surfaces from characteristic data (short pulse, energy per unit solid angle)
+arxiv	0912.5097	trapped	Simplified proof and extension of Christodoulou's theorem
+arxiv	1302.5951	trapped	Anisotropic trapped-surface criterion
+arxiv	1409.6270	trapped	Scale-critical trapped-surface criterion
+arxiv	1903.02967	trapped	Scale-critical criterion, new proof
+arxiv	1107.0898	trapped	Local existence for the characteristic initial value problem
+arxiv	1207.3164	trapped	Cauchy data version of trapped-surface formation
+arxiv	2610.21124	trapped	Trapped surfaces for Einstein-Euler without symmetry (matter flux criterion)
+arxiv	0810.1903	trapped	Characteristic evolution and matching; caustics as the main drawback
+doi	10.1063/1.1724305	trapped	Characteristic initial value problem (Sachs 1962)
+doi	10.1098/rspa.1983.0018	trapped	Characteristic data and wavefront singularities (caustics)
+doi	10.1002/cpa.3160440305	trapped	Sharp trapped-surface criterion in spherical scalar collapse (Christodoulou 1991)
+arxiv	2402.10190	trapped	Rigorous threshold result (extremal critical collapse, Einstein-Maxwell-Vlasov)
+arxiv	1203.3766	trapped	Existence of the Choptuik solution
+arxiv	2401.02003	trapped	Naked singularity censoring with anisotropic apparent horizon
+arxiv	gr-qc/9412008	null-numerics	Choptuik scaling in null coordinates (algorithm used in src/ncc/choptuik_null.py)
+arxiv	gr-qc/9506044	null-numerics	Double-null scalar collapse
+arxiv	gr-qc/0411078	null-numerics	Compactified Bondi critical collapse
+arxiv	2404.15105	null-numerics	Null-coordinate collapse I: formulation in generalised Bondi gauges
+arxiv	2404.15839	null-numerics	Null-coordinate collapse II: axisymmetric scalar; coordinates break down when generators refocus
+arxiv	2404.16720	null-numerics	Null-coordinate collapse III: weak hyperbolicity
+arxiv	2511.14874	null-numerics	Null-coordinate collapse IV: through the horizon (spherical)
+doi	10.1103/PhysRevLett.70.9	critical	Discovery of critical phenomena (Choptuik 1993)
+arxiv	gr-qc/9507054	critical	Choptuik solution as an eigenvalue problem
+arxiv	gr-qc/9604019	critical	One growing mode, gamma = 0.374 from perturbation theory
+arxiv	gr-qc/9809059	critical	All non-spherical perturbations of the Choptuik solution decay
+arxiv	gr-qc/0304070	critical	Global structure of the Choptuik spacetime (Cauchy horizon)
+arxiv	0711.4620	critical	Living Review (2007 version)
+arxiv	2507.07636	critical	Living Review, 2025 major update: no universal vacuum threshold solution
+arxiv	2602.10185	critical	High-precision Delta and gamma
+doi	10.1103/PhysRevLett.70.2980	critical	Vacuum axisymmetric critical collapse (Abrahams-Evans 1993)
+doi	10.1103/PhysRevD.49.3998	critical	Universality claim in vacuum (Abrahams-Evans 1994), not reproduced
+arxiv	gr-qc/9904013	critical	Brill waves in 3D (Cactus), threshold bracket
+arxiv	1309.5008	critical	Brill and Teukolsky waves with moving-puncture gauge: gauge fails near threshold
+arxiv	1706.01829	critical	Brill waves with bamps; disjoint horizons
+arxiv	2102.09579	critical	Universality of curvature invariants in vacuum collapse (Prague code), tuning 3e-7
+arxiv	1908.06034	critical	Quasi-maximal slicing for near-critical vacuum collapse
+arxiv	2111.04752	critical	Brill versus Teukolsky wave data
+arxiv	2205.04379	critical	Six Brill families with bamps and AMR
+arxiv	2303.05530	critical	Teukolsky l=2, l=4 threshold solutions (sphGR)
+arxiv	2305.17171	critical	Three codes agree; no universality in vacuum collapse
+arxiv	2606.27431	critical	Nakamura wave data: no unique critical solution
+arxiv	2607.10843	critical	Three-code comparison 2026; direct evidence of non-universality
+arxiv	1909.00850	critical	Critical collapse of electromagnetic waves
+arxiv	2104.03980	critical	Electromagnetic quadrupole waves
+arxiv	2308.03943	critical	Electromagnetic critical collapse, universal across families
+arxiv	gr-qc/9402041	critical	Radiation-fluid critical collapse
+arxiv	gr-qc/9503007	critical	Critical exponent from linear perturbations (radiation fluid)
+arxiv	gr-qc/9504008	critical	gamma(k) for perfect fluids p = k rho
+arxiv	gr-qc/9812053	critical	Ultrarelativistic fluid collapse up to the stiff limit
+arxiv	gr-qc/0207096	critical	Stiff fluid: gamma ~ 0.94
+arxiv	gr-qc/9906124	critical	Non-spherical perturbations of fluid critical solutions
+arxiv	1805.10442	critical	Aspherical fluid critical collapse (nonlinear)
+arxiv	gr-qc/0508062	critical	gamma -> 0.10567 as w -> 0
+arxiv	gr-qc/9709014	critical	Massive scalar: type I versus type II depending on pulse width times mass
+arxiv	hep-th/9312017	quantum-critical	2D quantum black-hole threshold, exponent 1/2
+arxiv	hep-th/9606152	quantum-critical	Semiclassical 2D collapse near criticality: fluctuations large, approximation breaks down
+arxiv	gr-qc/9608040	quantum-critical	CGHS critical collapse, semiclassical mass gap
+arxiv	gr-qc/9704027	quantum-critical	4D collapse with model quantum stress tensor
+doi	10.1142/S0217732397000741	quantum-critical	Disappearance of criticality in semiclassical GR
+arxiv	gr-qc/9804058	quantum-critical	Quantum mode grows as exp(2 tau): mass gap iff gamma >= 1/2; inconclusive otherwise
+arxiv	gr-qc/0410125	quantum-critical	Quantum-gravity-inspired resolution of collapse singularity
+arxiv	0808.0949	quantum-critical	Critical behaviour with polymer corrections: mass gap
+arxiv	0902.3224	quantum-critical	Loop-motivated corrections: scaling plus mass gap
+arxiv	1011.2381	quantum-critical	Anomaly-free deformation of scalar collapse
+arxiv	2002.04044	quantum-critical	Critical collapse in semiclassical loop quantum gravity: scaling survives
+arxiv	2106.00674	quantum-critical	Follow-up to the above
+arxiv	2601.18191	quantum-critical	Massive scalar in polymerised model
+arxiv	2010.10142	quantum-critical	Collapse with quantum fields (coherent state plus mode functions)
+arxiv	2111.11400	quantum-critical	Choptuik scaling survives semiclassically; deviation shrinks toward threshold
+arxiv	2010.13215	quantum-critical	Semiclassical collapse of an l=0 quantum scalar
+arxiv	2509.10360	quantum-critical	Quantum fields on self-similar spacetimes: Lyapunov exponent 2
+arxiv	2509.03584	quantum-critical	One-loop critical collapse: growing quantum mode, mass gap, type II -> type I
+arxiv	2509.03587	quantum-critical	One-loop critical collapse (letter); claims PBH relevance qualitatively
+arxiv	2606.17135	quantum-critical	Exterior of the Choptuik naked singularity at one loop
+arxiv	0802.0658	quantum-critical	Stochastic gravity: Einstein-Langevin equation, noise kernel
+arxiv	2611.33264	prior-art	Quantum-smeared extremal threshold of a charged shell: "critical layer"
+arxiv	2609.26875	prior-art	Probability distribution replaces the classical extremal endpoint
+arxiv	gr-qc/9907032	prior-art	Minisuperspace wave functions: probability of black-hole formation near threshold
+arxiv	gr-qc/9901028	prior-art	Quantum tunnelling in subcritical self-similar scalar collapse
+arxiv	gr-qc/0108071	prior-art	Minisuperspace: probability 1/2 at the classical threshold
+arxiv	2003.11394	prior-art	Fine tuning to threshold is "a moderate power law" in the data (no quantum limit assumed)
+arxiv	gr-qc/0210101	prior-art	Fine tuning discussed without a quantum limit
+arxiv	gr-qc/9405057	eft	GR as an effective field theory
+arxiv	gr-qc/0311082	eft	EFT of gravity, review
+arxiv	hep-th/0211072	eft	One-loop corrections to the Newtonian potential
+arxiv	hep-th/0211071	eft	Quantum corrections to the Schwarzschild and Kerr metrics
+inspire	95368	eft	One-loop divergences: pure gravity finite on shell, gravity plus scalar not
+doi	10.1016/0550-3213(86)90193-8	eft	Two-loop divergence of pure gravity
+arxiv	hep-th/0512200	eft	Relational observables in effective gravity
+arxiv	1507.07921	eft	Diffeomorphism-invariant dressed observables
+arxiv	1306.1058	eft	Perturbative quantum gravity as locally covariant QFT
+arxiv	1710.00839	eft	Gauge-invariant graviton loop corrections
+arxiv	2108.11960	eft	Invariant observables in geodesic light-cone coordinates
+arxiv	2209.14282	eft	Size of quantum metric fluctuations, delta g ~ l_P/L
+arxiv	gr-qc/9704050	eft	Horizon fluctuations from graviton vacuum
+arxiv	gr-qc/9504030	q2c	Squeezed vacuum is equivalent to a classical stochastic ensemble once the decaying mode is dropped
+arxiv	gr-qc/9802003	q2c	Quantum-to-classical transition for fluctuations in the early universe
+arxiv	0810.0087	q2c	Review of the quantum-to-classical transition
+arxiv	1510.04038	q2c	Quantum discord of cosmic inflation: what distinguishes quantum from classical
+arxiv	2211.11046	q2c	Minimal decoherence from gravity alone
+arxiv	hep-ph/0012142	q2c	Tachyonic preheating: classical-statistical treatment of an unstable mode
+arxiv	hep-ph/0208228	q2c	Quantum-to-classical transition in tachyonic preheating
+arxiv	hep-ph/0409177	q2c	Tachyonic quench: classical approximation tested against quantum
+arxiv	hep-ph/0107129	q2c	Classical aspects of quantum fields far from equilibrium
+arxiv	0905.3384	q2c	Truncated Wigner approximation; exact for quadratic Hamiltonians
+arxiv	astro-ph/9709072	pbh	PBH mass function from critical collapse
+arxiv	astro-ph/9901292	pbh	Dynamics of PBH formation, scaling down to 0.1 M_H
+arxiv	gr-qc/9804041	pbh	Mass spectrum with critical scaling
+arxiv	astro-ph/9901268	pbh	Excursion-set check of the critical mass function
+arxiv	0811.1452	pbh	Scaling followed to delta - delta_c ~ 1e-11
+arxiv	1201.2379	pbh	Critical scaling for general equation of state
+arxiv	1512.00488	pbh	Effect of critical collapse on PBH mass spectra
+arxiv	2111.12693	pbh	PBH formation review
+arxiv	2211.05767	pbh	PBH review (Escriva, Kuhnel, Tada)
+doi	10.1016/0370-2693(80)90624-3	pbh	PBH formation in a dust-like stage (Khlopov-Polnarev 1980)
+arxiv	0801.0116	pbh	Review restating the dust-stage probability W ~ delta^(13/2)
+arxiv	1609.01588	pbh	Matter-dominated formation: beta ~ 0.05556 sigma^5
+arxiv	1707.03595	pbh	Spin and angular-momentum barrier in matter domination
+arxiv	1810.03490	pbh	Inhomogeneity effect in matter domination
+arxiv	2211.13950	pbh	Velocity-dispersion threshold in matter domination
+arxiv	2109.04896	pbh	Numerical relativity PBH formation with a massive scalar in matter domination
+arxiv	2306.11810	pbh	Spinning PBH formation in matter domination
+arxiv	2110.14584	pbh	Scalar-field dark matter analogy for PBHs in reheating
+arxiv	2208.09462	pbh	PBHs from a long reheating stage
+arxiv	1002.3039	pbh	Collapse of small-scale perturbations during preheating; unstable band k < a sqrt(3 H m)
+arxiv	1003.3011	pbh	Delayed reheating and breakdown of coherent oscillations
+arxiv	1907.04236	pbh	PBHs from the preheating instability; status of never-exited modes unclear
+arxiv	2002.01820	pbh	Perfect-fluid criteria do not apply to an oscillating scalar
+arxiv	1909.11678	pbh	Schroedinger-Poisson description of the post-inflationary era
+arxiv	2110.15109	pbh	Gravitational collapse in the post-inflationary universe (inflaton halos)
+arxiv	1804.08639	pbh	PBH formation during slow reheating
+arxiv	2609.14218	pbh	3D numerical relativity in an early matter era: dust versus particles
+arxiv	astro-ph/0003365	pbh	Fuzzy dark matter Jeans scale
+doi	10.1103/PhysRevD.28.1243	pbh	Coherent scalar oscillations: w = 0 for a quadratic potential
+arxiv	2504.02600	pbh	Spherical collapse of an oscillating scalar with fluid (phi^2, phi^4)
+arxiv	0912.5297	pbh	Constraints review; horizon-mass formulae
+arxiv	2002.12778	pbh	Constraints on PBHs (review)
+arxiv	1801.05235	pbh	PBH review; M_H = 1/(2 G H)
+arxiv	2301.11439	pbh	Loop-quantum-cosmology change of the PBH threshold near the bounce
+arxiv	astro-ph/0510647	pbh	PBHs from scales that never become classical
+arxiv	1707.00537	pbh	Quantum diffusion and PBH abundance
+arxiv	1912.05399	pbh	Exponential tails of inflationary fluctuations
+arxiv	2012.06551	pbh	Non-Gaussian tails from stochastic ultra-slow-roll
+arxiv	2109.00791	pbh	Peak theory with critical behaviour and exponential tail

@@ -1,0 +1,354 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=14pt,headsep=13pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tikz}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea]{hyperref}
+\hypersetup{pdftitle={What can the shape of the Universe remember about its quantum birth?},pdfauthor={Sergey Ivliev}}
+\definecolor{sea}{HTML}{106F70}
+\definecolor{ink}{HTML}{152F47}
+\definecolor{brick}{HTML}{B54524}
+\definecolor{dim}{HTML}{465E71}
+\definecolor{lite}{HTML}{EAF5F2}
+\DeclareFontFamily{TU}{ruser}{}
+\DeclareFontShape{TU}{ruser}{m}{n}{<-> "Times\space New\space Roman:mapping=tex-text"}{}
+\DeclareFontShape{TU}{ruser}{b}{n}{<-> "Times\space New\space Roman\space Bold:mapping=tex-text"}{}
+\DeclareFontShape{TU}{ruser}{bx}{n}{<-> "Times\space New\space Roman\space Bold:mapping=tex-text"}{}
+\DeclareFontShape{TU}{ruser}{m}{it}{<-> "Times\space New\space Roman\space Italic:mapping=tex-text"}{}
+\DeclareFontFamily{TU}{rusan}{}
+\DeclareFontShape{TU}{rusan}{m}{n}{<-> "Arial:mapping=tex-text"}{}
+\DeclareFontShape{TU}{rusan}{b}{n}{<-> "Arial\space Bold:mapping=tex-text"}{}
+\DeclareFontShape{TU}{rusan}{bx}{n}{<-> "Arial\space Bold:mapping=tex-text"}{}
+\renewcommand{\rmdefault}{ruser}
+\renewcommand{\sfdefault}{rusan}
+\setlength{\parskip}{5.2pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\baselinestretch}{1.08}
+\renewcommand{\arraystretch}{1.19}
+\setlength{\emergencystretch}{2em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\dd}{\,d}
+\newcommand{\Lv}{\Lambda^\vee}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\head}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{19}{23}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{2pt}{\sffamily\bfseries\color{sea}\fontsize{12}{15}\selectfont #1\par}\vspace{-2pt}}
+\newcommand{\key}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{lite}{\parbox{\dimexpr\linewidth-18pt\relax}{\raggedright\color{ink}#1}}\par\endgroup}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\sffamily\color{sea}QUANTUM BIRTH\hspace{7pt}/\hspace{7pt}III\hfil\color{dim}Geometry of the three-torus}\let\@evenhead\@oddhead
+\def\@oddfoot{\small\sffamily\color{dim}Research note\hfil 30 December 2026\hspace{14pt}\textbf{\thepage}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\begin{document}
+\color{ink}
+\raggedright
+\raggedbottom
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\head{What can the shape of the Universe remember\\about its quantum birth?}
+{\sffamily\color{dim}Sergey Ivliev \quad / \quad Research note \quad / \quad 30 December 2026}
+
+Imagine a space in which one can return to the starting point in three directions. There is a shortest path around such a world, and there is a longest wave that fits in it. Can we use them to find out how the shape of the space was chosen?
+
+\key{\textbf{One answer turned out to be exact.} Two different models of the birth give exactly the same statistics for the ratio of the path length to the wavelength. However, from the lengths and directions of long waves these models can, in a certain regime, be told apart almost without error.}
+
+\sub{What information is lost}
+Take the cube root of the volume of the space as the unit of length. Let $r$ denote the length of the shortest noncontractible loop, and $1/s$ the greatest wavelength. When we pass from the lattice of periods to the dual lattice, $r$ and $s$ change places. The value $\rho=rs$ stays the same. The sign of $s-r$ changes.
+
+Compare two hypotheses with equal prior odds. In the first, certain lengths of the periods have more weight. In the second, the same weight is applied to the dual lattice. The exact definition is given on p.~3. Shown below is the probability of choosing the right hypothesis from one shape at $C=10^{-6}$, an artificially small parameter used to test the effect.
+
+\begin{center}
+\begin{tikzpicture}[x=8.4cm,y=0.73cm]
+\foreach \x/\lab in {0/0,.5/50,1/100}{
+ \draw[ink!17] (\x,-.45)--(\x,1.42);
+ \node[below,text=dim,font=\small] at (\x,-.43) {\lab\%};}
+\fill[dim!62] (0,.745) rectangle (.5,1.3);
+\fill[sea] (0,-.25) rectangle (.989117,.30);
+\node[left,font=\small] at (-.01,1.02) {Only $\rho$};
+\node[left,font=\small] at (-.01,.02) {Sign of $s-r$};
+\node[right,font=\sffamily\bfseries\small] at (.51,1.02) {50\%};
+\node[left,font=\sffamily\bfseries\small,text=white] at (.98,.02) {98.91\%};
+\end{tikzpicture}
+\end{center}
+
+{\small\color{dim}The first number follows from symmetry. The second is derived from two analytic bounds on p.~4. Both estimates refer to a model with a known volume and no measurement errors.}
+
+\sub{What happens at the physically interesting scale}
+In the inflationary example of Victor Godet [2] the parameter $C_*$ is of order $2\cdot10^{11}$ or higher. If such a parameter is put into the response model studied here, even ideal knowledge of the whole shape gives an accuracy of at most \textbf{50.000048\%}. As the parameter grows, the choice of the shape depends less and less on the hypothesis.
+
+This limit applies to data that depend on the history only through the final shape. If two histories leave different perturbations at the same final shape, there is another way to test them. It is described on p.~10.
+
+{\small\color{dim}The conclusions below are obtained for a flat three-torus. No observational data are used. The work has not been externally peer reviewed. Scientific priority has not been established.}
+\clearpage
+\head{1. What the jump of the density measures}
+The shape is given by a lattice $\Lambda=g\Z^3$, $\det g=1$, up to rotation. Its dual lattice is $\Lv=g^{-T}\Z^3$. We write $\mu_d$ for the invariant Haar probability measure on lattices of covolume one in dimension $d$. The quantities $r$ and $s$ are the minimal nonzero lengths in $\Lambda$ and $\Lv$.
+
+Along the shortest loop $v$ a wave with a vector $w$ from the dual lattice makes $|v\cdot w|$ turns of the phase. For the shortest vectors this integer is at most $\rho\le\sqrt{3/2}$. Below one only zero is possible. Above one a single turn is added [1].
+
+\sub{A formula for an arbitrary weight}
+Let $dP=W\,d\mu_3/Z$, where $W\ge0$, $Z=\int W\,d\mu_3\in(0,\infty)$. It is enough that the weight is continuous in a neighbourhood of $\rho=1$. Denote by $L_W$ the left limit of the density of $\rho$, and by $J_W$ the difference of its right and left limits.
+
+Take a plane lattice $M$ of area one. Let $V=\lambda_1(M)^2$ be the square of the length of its shortest vector. Construct a torus in which one axis is perpendicular to the other two directions,
+\[
+ S(a,M)=e^{a/3}\Z\ \oplus\ e^{-a/6}M .
+\]
+\key{\[
+ J_W=\frac{4\pi^2}{3\zeta(3)\,Z}
+ \int_{V>1}\int_{-\log V}^{\log V}
+ W\big(S(a,M)\big)\dd a\dd\mu_2(M).
+\]
+The jump measures the mean weight on a distinguished family of shapes. The family itself has zero probability in the full space of shapes.}
+
+\sub{Why this is true}
+Repeat the count of pairs from Theorem 9.1 in [1] with the factor $W/Z$. In the case of one turn we fix $t=rs$ and $a=3\log r$. For a dual vector with scalar product one the transverse coordinate $\xi$ has length $\sqrt{(t^2-1)e^{-a}}$. The polar angle is uniform. The intensity of pairs is $4\pi^2 t\dd t\dd a/(3\zeta(3))$ before the minimality test.
+
+As $t\downarrow1$ the shift $\xi$ vanishes. Minimality of the axial vectors requires $V\ge e^a$ and $V\ge e^{-a}$. This gives exactly the limits of integration. The case of zero turns is continuous when passing through one. The additional inequalities (9.3) in [1] fail in the limit only on a set of measure zero. The boundaries of the minimality tests also have measure zero.
+
+In a neighbourhood of the threshold both minimal lengths are bounded away from zero by the estimates (9.1) and their planar analogues. Mahler's compactness criterion shows that $W$ is bounded there. Passing to the limit is justified by dominated convergence. For $W=1$ we get $L_1=0.3010090284$ and $J_1=0.0425844166$.
+
+If $W=|\Psi|^2$, the jump vanishes exactly when the continuous amplitude is zero on the whole admissible family $S$.
+\clearpage
+\head{2. How to define a normalizable state}
+In Godet's model each way to fill the torus is linked to a primitive cycle. We use units in which the height factor for such a cycle of length $\ell$ is $\ell^{-3}$ [2, 3]. The sum below runs over primitive vectors with opposite signs identified. Fix $C>0$. Up to an overall sign, after subtracting the first term of the seed [3] we get
+\[
+ B_C(\Lambda)=\sum_{v\ {\rm prim}/\pm}\ell^{-3/2}
+                  (1-e^{-C/\ell^3}),\qquad \ell=|v|.
+\]
+The sum converges for every lattice. Its square has no finite Haar integral. Already the diagonal of the square gives the divergent integral $\int_0 \ell^{-1}(1-e^{-C/\ell^3})^2\dd\ell$. The contour regularization in [3] and an ordinary positive probability need different justifications.
+
+\sub{A concrete model for the experiment}
+We measure how much the amplitude changes under a small relative change of the parameter. The derivative with respect to the logarithm of the parameter removes the subtraction that does not depend on $C$. Consider as a separate amplitude
+\[
+ Q_C=C\,\partial_C B_C=
+     \sum_{v\ {\rm prim}/\pm} C\ell^{-9/2}e^{-C/\ell^3}.
+\]
+\textbf{This is a hypothesis about the choice of the state.} So far physics does not prescribe squaring this response. It makes it possible to set up a rigorous experiment without cutting off elongated tori.
+
+\sub{Exact normalization}
+Put $D=2\pi/(3\zeta(3))$. In the variable $u=\ell^3$ the mean measure of primitive lines is $D\dd u$. By the Siegel formula and the second moment formula for primitive vectors [4], different lines give the product of the means. Coinciding lines give the integral of the product of the kernels. The formulas apply by monotone approximation. Hence
+\[
+ \E Q_C=D\sqrt{\pi C},\qquad
+ {\rm Cov}(Q_C,Q_H)=D\int_0^\infty CHu^{-3}e^{-(C+H)/u}\dd u
+ =D\frac{CH}{(C+H)^2}.
+\]
+In particular, the variance is $D/4$ for every $C$. The correlation of two centered responses is $4CH/(C+H)^2$. It depends only on the ratio of the parameters. This is a correlation of functions under Haar measure, with no interpretation of $C$ as time.
+
+\key{The two hypotheses for the calculations below have the same normalization $N_C$.
+\[
+ dP_C=\frac{Q_C(\Lambda)^2}{N_C}\dd\mu_3,\qquad
+ dP_C^\vee=\frac{Q_C(\Lv)^2}{N_C}\dd\mu_3,\qquad
+ N_C=D/4+\pi D^2 C .
+\]
+The second hypothesis serves as a control of the symmetry. It is not derived as a second way of quantum birth in Godet's theory.}
+\clearpage
+\head{3. When the two histories can be told apart}
+Duality preserves Haar measure and maps $(r,s)$ to $(s,r)$. The hypotheses $P_C$ and $P_C^\vee$ therefore have one and the same law of $\rho$. Both one-sided derivatives of the distribution function at one are the same, and so is even the joint law of $\rho$ and the number of turns. This holds for every $C$.
+
+\sub{How to tell them apart by one bit}
+We choose $P_C$ if $r<s$, and $P_C^\vee$ otherwise. With equal prior odds the fraction of correct decisions is $p_C=P_C(r<s)$. A tie has probability zero. Put
+\[
+ u=2C,\quad A=4\pi DC,\quad b_0=\frac{3}{\pi}\Gamma(5/3)\,u^{1/3}.
+\]
+\key{\[
+ 1-\frac{b_0+A}{1+A}\ \le\ p_C\ \le\
+ 1-\frac{\max(0,b_0-9u^2/(5\pi))+A\,{\rm erfc}(\sqrt C)^2}{1+A}.
+\]
+As $C\to0$ the success probability tends to one. This is a property of a distribution that is strongly shifted towards elongated tori.}
+
+\textbf{Proof.} In the square of the sum $Q_C$ equal lines give the part $1/(1+A)$ of the whole probability. Mark such a line of length $R$. After the substitution $X=u/R^3$ its density is $xe^{-x}$ for $x>0$. The plane lattice of the projection, scaled to unit area, has the independent law $\mu_2$ [1, Lemma 3.2].
+
+For $R<1$ the error $r\ge s$ is equivalent to $V\le R$. Indeed, if there is an error, then $s\le r\le R$ and the dual minimum is perpendicular to the line, since otherwise $s\ge1/R$. Hence $s=\sqrt{RV}$. Conversely, for $V\le R$ any direct vector off the axis has length at least $\sqrt{V/R}>s$, and on the axis the minimum is $R\ge s$.
+
+For $0<v\le1$ we have $\Pp(V\le v)=3v/\pi$ by the planar Siegel formula. Two independent lines with lengths less than one are impossible. The contribution of $R<1$ to the conditional error is $b=(3/\pi)u^{1/3}\int_u^\infty x^{2/3}e^{-x}\dd x$. Therefore $0\le b_0-b\le9u^2/(5\pi)$. Moreover, $b_0-b\ge\Pp(X\le u)$. Indeed, for $X\le u$ the mean of $(u/X)^{1/3}$ is at least $6/5$, by comparison with a density proportional to $x$ on $[0,u]$. This also covers the case $R\ge1$.
+
+For two different marked lines the fraction of pairs in which both lengths are less than one is $\operatorname{erfc}(\sqrt C)^2$ by [4], since the $C/R_i^3$ are independent with law $\Gamma(1/2,1)$. One of them is linearly independent of the shortest direct vector. The cross product of this line and the shortest vector has length less than $r$ and lies in $\Lv$. On these pairs an error is unavoidable. This proves both bounds.
+
+\textbf{Dependence on the phase.} For $a=Q_C/\sqrt{N_C}$ and $b=Q_C(\Lv)/\sqrt{N_C}$ define $\Psi_\phi=((a+b)+e^{i\phi}(a-b))/2$. Then $\E_\phi\,{\rm sign}(s-r)=(2p_C-1)\cos\phi$. The law of $\rho$ does not depend on $\phi$. But $|\Psi_\phi|^2=a^2\cos^2(\phi/2)+b^2\sin^2(\phi/2)$ is reproduced exactly by a classical mixture. Such a test does not by itself prove coherence.
+\clearpage
+\head{4. How many waves are enough?}
+To measure the sign of $s-r$ a finite set of long waves with their directions is enough. The number of waves depends on the geometry, but the maximal necessary frequency is universal. Let the volume be one. We use the waves $e^{2\pi i w\cdot x}$, $w\in\Lv$.
+
+\key{\textbf{The exact threshold.} Let $\sigma$ be the unique root of $\sigma^3-4\sigma^2+4=0$ on $(1,4/3)$. It is enough to know all nonzero vectors $w$ with
+\[
+ |w|\le K_*=\sqrt{1+\sigma/4}=1.13951048332986\ldots
+\]
+Any smaller universal cutoff allows two different answers for completely identical input data. The proof is given in the note \href{https://github.com/uniquehuman/research-notes/tree/main/mathematics/lattice-dual-cutoff}{sharp\_mode\_cutoff} of the same repository.}
+
+\sub{What to measure}
+In the visible set find the shortest length $s$. Go through all noncollinear pairs. For each one compute the area of the parallelogram $|w_1||w_2|\sin\theta$. If at least one area is less than $s$, we get $r<s$. If there are no such pairs, we get $r\ge s$. An empty list also means that $r<s$ is false.
+
+The cross product of any independent pair belongs to the direct lattice. The smallest possible area is $r$. It is given by a basis of the plane perpendicular to the shortest direct vector. In a reduced basis the angle lies between $60^\circ$ and $120^\circ$, and the short side has length at least $s$. If $r<s$, the long side is shorter than $2/\sqrt3$. This is a simple proof of the slightly weaker bound $1.154701$. For the exact threshold the constraints from the third direction matter.
+
+\sub{Same frequencies, different answers}
+\begin{center}
+\begin{tikzpicture}[x=3.1cm,y=3.1cm]
+\foreach \x/\p/\h/\lab in {0/0/1.00389865/{$r>s$},2.07/0.125/0.99608609/{$r<s$}}{
+ \begin{scope}[shift={(\x,0)}]
+ \fill[sea!10] (0,0)--(.8,0)--({.8+\p},\h)--(\p,\h)--cycle;
+ \draw[thin,dashed,dim] (0,0)--(0,1.08) (.8,0)--({.8+\p},\h)--(\p,\h);
+ \draw[very thick,->,sea] (0,0)--(.8,0) node[midway,below] {$a$};
+ \draw[very thick,->,brick] (0,0)--(\p,\h) node[midway,left=5pt] {$b$};
+ \node at ({.43+.4*\p},.47) {\lab};
+ \end{scope}}
+\end{tikzpicture}
+\end{center}
+The dual basis is given by $a=(4/5,0,0)$, $b=(p,h,0)$ and $c=(0,0,5/(4h))$. On the left $(p,h)=(0,\sqrt{129/128})$, on the right $(1/8,\sqrt{127/128})$. Up to $K_*$ only $\pm a,\pm b$ are visible in both cases, with lengths $0.8$ and $\sqrt{129/128}$. But $r=0.8h$ falls on different sides of $s=0.8$.
+
+For a physical volume $\mathcal V$ and wave number $k$ the cutoff is $k\mathcal V^{1/3}/(2\pi)\le K_*$. An ideal list of three-dimensional modes is needed. A map of the cosmic microwave background does not give it directly.
+\clearpage
+\head{5. How much the jump changes}
+The quantity $J$ is the difference of two limits of the density. The relative change $J/L$ compares two short intervals of equal width on different sides of one. It is important to distinguish these quantities. For small $C$ both probabilities can be microscopic while the relative change is noticeable.
+
+\begin{center}
+\begin{tikzpicture}[x=3.68cm,y=92cm]
+  \foreach \y/\l in {0/0,.015/{0.015},.03/{0.030},.045/{0.045},.06/{0.060}}{
+  \draw[ink!14] (0,\y)--(3,\y); \node[left,dim,font=\small] at (0,\y) {$\l$};}
+  \foreach \x/\l in {0/{0.01},1/{0.1},2/1,3/10}{
+  \draw[ink!15] (\x,0)--(\x,.06); \node[below=2pt,dim,font=\small] at (\x,0) {$\l$};}
+  \draw[brick,densely dashed,thick] (0,.0425844)--(3,.0425844);
+  \node[anchor=south west,text=brick,font=\small] at (.03,.0429) {Haar measure};
+  \draw[very thick,sea] plot coordinates {(0.000000,0.00026304) (0.477121,0.00170299) (0.698970,0.00365890) (1.000000,0.00909418) (1.301030,0.01934942) (1.477121,0.02783685) (1.698970,0.03999274) (1.875061,0.04867781) (2.000000,0.05287377) (2.176091,0.05460857) (2.301030,0.05297361) (2.477121,0.04862900) (2.602060,0.04574378) (2.778151,0.04330616) (2.903090,0.04258010) (3.000000,0.04235869)};
+  \foreach \x/\y in {0.000000/0.00026304,0.477121/0.00170299,0.698970/0.00365890,1.000000/0.00909418,1.301030/0.01934942,1.477121/0.02783685,1.698970/0.03999274,1.875061/0.04867781,2.000000/0.05287377,2.176091/0.05460857,2.301030/0.05297361,2.477121/0.04862900,2.602060/0.04574378,2.778151/0.04330616,2.903090/0.04258010,3.000000/0.04235869}{\fill[sea] (\x,\y) circle[radius=1.55pt];}
+  \node[anchor=south east,text=sea,font=\small] at (2.12,.055) {State $Q_C$};
+  \node[anchor=south,font=\small] at (0,.0615) {$J$};
+  \node[anchor=north west,font=\small] at (3.06,0) {$C$};
+\end{tikzpicture}
+\end{center}
+{\small\color{dim}The horizontal scale is logarithmic. The points are calculated by integration. The segments between them help to follow the changes. No extremum over continuous $C$ was sought.}
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$C$ & $L$ for $Q_C^2$ & $J$ for $Q_C^2$ & $J/L$ for $Q_C^2$ & $J/L$ for $B_C^2$\\
+\midrule
+$0.01$ & 0.001823 & 0.000263 & 14.4255\% & 14.4281\%\\
+$0.1$ & 0.063238 & 0.009094 & 14.3810\% & 14.4058\%\\
+$0.5$ & 0.281363 & 0.039993 & 14.2139\% & 14.3203\%\\
+$1$ & 0.375612 & 0.052874 & 14.0767\% & 14.2415\%\\
+$1.5$ & 0.389735 & 0.054609 & 14.0117\% & 14.1883\%\\
+$2$ & 0.378304 & 0.052974 & 14.0029\% & 14.1548\%\\
+$10$ & 0.299540 & 0.042359 & 14.1412\% & 14.1570\%\\
+\midrule
+Haar & 0.301009 & 0.042584 & 14.1472\% & 14.1472\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $B_C$ the last column uses only the ratio of local integrals. Both sides can be restricted to one and the same neighbourhood of the threshold. The overall normalization cancels. The size of the absolute jump for the full unnormalized $B_C^2$ is not defined as a probabilistic result.
+
+\sub{A check at a small parameter}
+On a compact neighbourhood of the threshold, as $C\downarrow0$, both amplitudes divided by $C$ tend to one and the same sum $\sum_{\rm prim/\pm}|v|^{-9/2}$. The last two columns therefore approach each other. For $Q_C$ the absolute jump then decreases as $C^2$, since $N_C\to D/4$. The numerical coefficient of $C^2$ is close to $3.243$.
+\clearpage
+\head{6. What limits observability}
+For large $C$ the constant part dominates in $Q_C$. For the normalized nonnegative amplitude $\psi=Q_C/\sqrt{N_C}$ the total variation distance satisfies
+\[
+ d_{\rm TV}(P_C,\mu_3)=\tfrac12\int|\psi-1||\psi+1|\dd\mu_3
+ \le\sqrt{1-(\E\psi)^2}=(1+4\pi D C)^{-1/2}.
+\]
+This uses the Cauchy inequality and the exact second moment from p.~3. The bound for the dual state is the same. By the triangle inequality the optimal accuracy of a choice between the two hypotheses from one shape is at most
+\[
+ \tfrac12+\tfrac12 d_{\rm TV}(P_C,P_C^\vee)
+ \le\tfrac12+(1+4\pi DC)^{-1/2}.
+\]
+For $C\ge2\cdot10^{11}$ the last term is less than $4.78\cdot10^{-7}$. This is a limit for the normalized response. It does not carry over automatically to the full Hartle–Hawking amplitude.
+
+\sub{A separate check near the threshold}
+A small total variation does not by itself bound the density at one point. We derive a local estimate. At $\rho=1$ both minimal lengths are at least $m=(2/\sqrt3)^{-1/3}$. For both lattices and $p>3$, packing of balls of radius $m/2$ and integration over the radius give
+\[
+ \sum_{v\ne0}|v|^{-p}\le S_p=m^{-p}p
+ \left(\frac8{p-3}+\frac{12}{p-2}+\frac6{p-1}\right).
+\]
+Put $T=C^{1/3}$, $f(x)=|x|^{-9/2} e^{-|x|^{-3}}$, $f(0)=0$, $I=\int f=4\pi^{3/2}/3$. Möbius inversion selects the primitive vectors,
+\[
+ Q_C=\frac1{2T^{3/2}}\sum_{j\ge1}\mu_{\rm M}(j)\sum_{v\ne0} f(jv/T).
+\]
+For the radial Fourier transform with phase $2\pi$ we have $|\widehat f(\xi)|\le H|\xi|^{-4}$, where $H=\|(xf(x))'''\|_{L^1(0,\infty)}/(4\pi^3)<5.757$. Three integrations of the sine integral by parts are enough. In the code the norm is bounded by the sum of the integrals of the absolute values of the separate terms.
+
+For $j\le T$, by Poisson summation, the error after subtracting $I(T/j)^3$ is at most $HS_4 j/T$. For $j>T$ the bound $S_{9/2}(T/j)^{9/2}+I(T/j)^3$ is enough. Summing both estimates, we get
+\[
+ |Q_C-D\sqrt{\pi C}|\le K C^{-1/6},\qquad
+ 2K=HS_4(1+1/T)/2+S_{9/2}(2/7+1/T)+I(1/2+1/T).
+\]
+For the stated $C$ one can take $K=123$. Substitution into the formula on p.~2 gives $|J_{Q_C^2}/J_1-1|<2.34\cdot10^{-6}$. Even the jump itself almost coincides with the Haar jump.
+\clearpage
+\head{7. Where arithmetic appears in the calculation}
+The vector $v$ can describe several passes along one cycle. To count different fillings exactly one pass is needed. The selection of primitive vectors leads to division by the zeta function. Put $E_\Lambda(p)=\sum_{v\ne0}|v|^{-2p}$ for $\Re p>3/2$ and continue the Epstein function analytically. Then
+\[
+ B_C=\frac1{2\pi i}\int_{\Re z=c}
+ -\Gamma(-z) C^z
+ \frac{E_\Lambda(3/4+3z/2)}{2\zeta(3/2+3z)}\dd z,
+ \qquad 1/2<c<1 .
+\]
+This is the Mellin formula for $1-e^{-x}$ with the multiple vectors separated out. When the contour is shifted to $\Re z=-1/6+\delta$ with $0<\delta<1/6$, the denominator stays in the region of absolute convergence. Polynomial growth of the Epstein function in the strip follows from the functional equation and the Phragmén–Lindelöf principle. The gamma function gives exponential decay. The residues at $1/2$ and $0$ give the first two terms. The estimate on p.~7, after integrating the derivative of the remainder from $C$ to infinity, makes it possible to remove $\delta$,
+\[
+ B_C=b\sqrt C+A(\Lambda)+O(C^{-1/6}),\quad
+ b=2D\sqrt\pi,\qquad A(\Lambda)=\frac{E_\Lambda(3/4)}{2\zeta(3/2)}.
+\]
+The required limit is considered on the compact slice $\rho=1$. The formula depends on which finite term is left after the subtraction in $B_C$.
+
+\sub{Why the relative jump changes so little}
+Denote by $\langle A\rangle_J$ the mean over the shapes from p.~2, normalized by $J_1$, and by $\langle A\rangle_L$ the mean on approaching the threshold from the left. For $R_B=J_{B_C^2}/L_{B_C^2}$ the normalization cancels, and
+\[
+ R_B=\frac{J_1}{L_1}\left[
+ 1+\frac{2(\langle A\rangle_J-\langle A\rangle_L)}{b\sqrt C}
+ +O(C^{-2/3})\right].
+\]
+Numerical integration gives $-0.929976588$ and $-0.933256291$ respectively. Hence $R_B\simeq0.141472224+0.000150244/\sqrt C$ in the first two orders. The coefficient is small because the two means are close. This is an asymptotic formula, not a rigorous bound on the remainder at a specific point.
+
+For a rough guarantee one can use the heat formula on p.~9. It gives $|A|\le\pi^{3/4}(8/3+2 S_4 m^2e^{-\pi m^2}/\pi)/(2\Gamma(3/4)\zeta(3/2))<1.94$. The remainder does not exceed $6K C^{-1/6}$. For $C\ge2\cdot10^{11}$ the relative deviation of $B_C$ from $b\sqrt C$ is less than $4.21\cdot10^{-6}$. Comparing the squares of the upper and lower bounds gives $|R_B/(J_1/L_1)-1|<1.69\cdot10^{-5}$.
+
+\key{None of the estimates requires the Riemann hypothesis or any new results on the Langlands correspondence. The link to automorphic analysis here goes through primitive cycles and Eisenstein series.}
+\clearpage
+\head{8. How to reproduce the result}
+The code and the tables are in the same folder as this text. The command \texttt{python3 torus\_memory.py --full} requires Python and NumPy. The input parameters, results and checks are given in the directory \texttt{results}. In all three runs the parameters are fixed in advance.
+
+\sub{Two integrals instead of counting in narrow intervals}
+With $I=[-1/2,1/2)$ and $k(u)=-\log(1-u^2)/2$ the limit formula [1, Lemma 3.3] for zero turns has the form
+\[
+ L_W=\frac{4}{\zeta(3)Z}\int_{I^3}\int_{-k(q)}^{k(u)}
+ W\left(\begin{pmatrix}r&ru&rz\\0&r^{-2}&qr^{-2}\\0&0&r\end{pmatrix}\Z^3\right)
+ \dd a\dd u\dd q\dd z,\qquad r=e^{a/3}.
+\]
+The limit in the formula for $J_W$ on p.~2 uses the reduced basis of $M$ with vectors $(\sqrt V,0),(q\sqrt V,1/\sqrt V)$, $q\in I$, $1<V\le(1-q^2)^{-1/2}$ and the measure $3\dd q\dd V/\pi$. In the computation of $B_C,Q_C$ symmetry allows the coordinates to be reflected. In the general case, for rotations, one takes a weight on the shape of the torus that does not depend on the choice of basis.
+
+For $\Theta_\Lambda(t)=\sum_{v\in\Lambda}e^{-\pi t|v|^2}$, transforming small $t$ by Poisson summation, we get
+\[
+\begin{aligned}
+ \pi^{-p}\Gamma(p)E_\Lambda(p)
+ &=\frac1{p-3/2}-\frac1p\\
+ &+\int_1^\infty \left[t^{p-1}(\Theta_\Lambda(t)-1)
+ +t^{1/2-p}(\Theta_{\Lv}(t)-1)\right]\dd t .
+\end{aligned}
+\]
+Inside a given radius we sum the kernels directly over primitive vectors without sign. For the tail we expand the exponential, use the formula above with $p=9/4+3k/2$ and subtract the contribution of the vectors already counted. The range of the heat integral in the code is $[1,24]$, the radius for the theta sums is $3.9$.
+
+\sub{Checks}
+\textbf{Quadrature.} Gauss orders 6, 9, 12, radii 4, 4.5 and 5, numbers of tail terms 5, 6 and 7. Along the periodic coordinate $z$ uniform grids with twice the number of points are used. For 19 values of $C$ from $10^{-6}$ to 10 the largest change of the result between the last two calculations is $4.52\cdot10^{-11}$. This is a convergence test, not an interval guarantee.
+
+\textbf{Random checks.} A million marked lines test the diagonal term from p.~4. Separately, 20\,000 triangular bases with a distribution set in the code were checked. The full search is limited to radius 1.3 by Minkowski's theorem and a bound on the coefficients through the inverse basis. At the exact threshold there are no errors. With the cutoff 1 there were 2\,200 errors. These fractions characterize the chosen test set.
+\clearpage
+\head{9. How to move to a cosmological test}
+\sub{Which assumption decides the outcome of the experiment}
+On p.~4 the success rate of $98.91\%$ is obtained for $C=10^{-6}$ without selection of shapes. Here thin tori dominate. If the marked length is small, then usually $r=R$ and $s^2=RV$. It follows that $\rho^2=2CV/X$. More precisely, the equalities are guaranteed for $R^3<\min(V,1/V)$, and the probability of this event tends to one. For the dual hypothesis the lengths are swapped.
+
+For any fixed cut $\rho>c>0$ the admissible shapes lie in a compact set. On it $Q_C/C$ tends to a strictly positive function. After conditional normalization the limit laws of the two hypotheses overlap. The almost ideal distinguishability disappears. Selection by shape and by the stability of the perturbations therefore needs a separate check.
+
+\sub{The next experiment}
+Fix one final shape and volume and compare two prehistories in which different cycles closed at the beginning. For each history one has to obtain a physically admissible covariance of the primordial perturbations. The amplitude on the space of shapes alone does not determine it.
+
+Then transfer both covariances to the sphere of last scattering with the same transfer functions. Compare the full correlation matrix of the temperature and polarization harmonics with its angular mean. Include the unknown orientation and size of the torus, noise and cosmic variance. Similar methods of searching for topology are discussed in [5].
+
+\key{\textbf{Stopping criterion.} If, after the shape and the volume are fixed, the two prehistories give one and the same conditional distribution of the data, no number of modes of one sky will create independent measurements of the shape. If the conditional distributions differ, the upper bound from p.~7 no longer applies to this channel.}
+
+\sub{Sources and limits of the result}
+{\small
+[1] S. Ivliev. \emph{Shortest vectors of a random lattice and its dual in dimension three}. Working version 3, 30 December 2026, §§2–4, 9–12. The unweighted law and the measures on marked lattices are taken from it.
+
+[2] V. Godet. \href{https://arxiv.org/abs/2605.05317}{Inflation and topology from the no-boundary state}, arXiv:2605.05317, §§3.2, 5. The reference value $C_*$ refers to the author's inflationary example.
+
+[3] V. Godet. \href{https://arxiv.org/abs/2505.03068}{Möbius randomness in the Hartle-Hawking state}, arXiv:2505.03068, §§3.2, 5. Subtraction and contour regularization.
+
+[4] S. Fairchild, J. Han. \href{https://arxiv.org/abs/2310.03459}{Mean value theorems for the S-arithmetic primitive Siegel transforms}, Proposition 1.1 and Theorem 1.2 for the real place.
+
+[5] COMPACT Collaboration. \href{https://doi.org/10.1103/PhysRevLett.132.171501}{Promise of Future Searches for Cosmic Topology}, Phys. Rev. Lett. 132, 171501 (2024).
+
+The text, the derivations and the computational experiment were prepared with the participation of ChatGPT. The note on the frequency threshold contains a self-contained proof. Checking priority requires separate work.}
+\end{document}

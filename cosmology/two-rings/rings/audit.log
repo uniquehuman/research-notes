@@ -1,0 +1,11 @@
+DESI systems on rim 30
+Mg,Q flags 0 0 N 2
+Mg,Q flags 0 1 N 3
+Mg,Q flags 1 0 N 0
+Mg,Q flags 1 1 N 25
+initial hits, refined hits, common
+2 2 2
+NOIRLab COUNT, min and max checks passed, no duplicated coordinates
+sdss_qso hits vs radius [(1, 28), (2, 28), (3, 28), (5, 28)]
+sdss_mg hits vs radius [(1, 25), (2, 25), (3, 25), (5, 25)]
+conditional sum and probability 2.5555777788889444 0.77195

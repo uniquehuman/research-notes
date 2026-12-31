@@ -1,0 +1,5 @@
+order 6, radius 4.0, powers 5
+Haar left 0.3010090281015 jump 0.04258441382837 ratio 0.1414722146274
+Epstein finite mean left -0.9332562917578 split -0.9299766003806
+Epstein second moment left 0.8709729537606 split 0.864858175071
+B relative asymptotic coefficient 0.001061999848709

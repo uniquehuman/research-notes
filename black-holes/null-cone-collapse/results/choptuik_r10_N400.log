@@ -1,0 +1,8 @@
+[A] N=400 p* = 0.0228993315807 (bracket 1.5e-14)
+[D] curve ok; leave-one-out inversion error 5.7e-07 (relative, in delta); dlnW for a 1e-6 change of delta: [-4.92e-07, -3.74e-07, -3.5e-07, -3.65e-07, -4.35e-07]
+[B] mass: slope +0.3737 +- 0.0048; with wiggle +0.3745, period 4.72, amplitude 0.096
+[B] max_h1: slope -0.3745 +- 0.0064; with wiggle -0.3747, period 4.59, amplitude 0.160
+[B] w_int: slope -0.3861 +- 0.0022; with wiggle -0.3860, period 4.23, amplitude 0.041
+[E] s=0.2: 78 bumps, failed: []
+[G] s=0.2: N_width = 0.90589 (Fourier/uncut 0.90628, affine state 0.90610); K(0) = 2.786e-06, max|K| = 9.377e-02; k_half = 2.45, k_99 = 4.37
+done in 1453 s

@@ -6,3 +6,8 @@ __pycache__/
 *.out
 *.synctex.gz
 reproduce/
+
+# logs that are results of a note
+!cosmology/two-rings/**/*.log
+!black-holes/null-cone-collapse/results/*.log
+!black-holes/roman-microlensing/tables/*.log

@@ -1,0 +1,19 @@
+exact conditional E, feasible rows and ids 2.5501037870846437 14 14
+obs [0. 0. 0. 0. 0. 0. 0. 1. 1. 0. 0. 0.] 
+avg [0.     0.     0.     0.     0.     0.     0.6455 0.9253 0.7114 0.2679
+ 0.     0.    ]
+top 3, 4 fraction 0.895 1.0
+hits
+39633030104483474 212.80389733223095 37.56417439499106 0.7644838612246172 5.797838406956973
+39633030008013260 205.4662480659876 37.439043372415355 0.7403677049139675 4.019590039787714
+conditional odds factor, E, P(N>=6), P(N>=2) 1.0 2.5501 0.0228 0.7661
+conditional odds factor, E, P(N>=6), P(N>=2) 1.25 3.0029 0.0496 0.8496
+conditional odds factor, E, P(N>=6), P(N>=2) 1.5 3.4085 0.0877 0.9025
+conditional odds factor, E, P(N>=6), P(N>=2) 2.0 4.1077 0.1888 0.9576
+conditional odds factor, E, P(N>=6), P(N>=2) 2.5 4.692 0.3056 0.9807
+conditional odds factor, E, P(N>=6), P(N>=2) 3.0 5.1899 0.4211 0.9907
+conditional odds factor, E, P(N>=6), P(N>=2) 4.0 5.9989 0.6152 0.9976
+conditional odds factor, E, P(N>=6), P(N>=2) 5.0 6.6334 0.7506 0.9993
+Visual ellipse, new, all (np.int64(3), np.float64(2.2251225122512253), np.float64(0.3928)) (np.int64(26), np.float64(23.205920592059204), np.float64(0.3021))
+minP independent [ 140 -140] 14 9.912109375 0.1073170731707317 0.9053658536585366
+minP clustered [ 140 -140] 14 9.990234375 0.1073170731707317 0.8897560975609756

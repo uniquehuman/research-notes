@@ -1,0 +1,6 @@
+[A] N=1600 p* = 0.0469407842901 (bracket 2.7e-14)
+[B] mass: slope +0.3736 +- 0.0050; with wiggle +0.3743, period 4.71, amplitude 0.099
+[B] max_h1: slope -0.3744 +- 0.0064; with wiggle -0.3748, period 4.59, amplitude 0.161
+[B] w_int: slope -0.3851 +- 0.0021; with wiggle -0.3851, period 4.24, amplitude 0.040
+[C] Delta = 3.336 +- 0.111; u_* = 11.57556113; label at u_*: 8.726191157513604
+done in 943 s

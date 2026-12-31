@@ -1,0 +1,26 @@
+[A] N=400 p* = 0.0469416355753 (bracket 2.7e-14)
+[D] curve ok; leave-one-out inversion error 5.3e-07 (relative, in delta); dlnW for a 1e-6 change of delta: [-4.86e-07, -3.71e-07, -3.48e-07, -3.65e-07, -4.34e-07]
+[B] mass: slope +0.3738 +- 0.0050; with wiggle +0.3744, period 4.71, amplitude 0.101
+[B] max_h1: slope -0.3743 +- 0.0064; with wiggle -0.3748, period 4.58, amplitude 0.160
+[B] w_int: slope -0.3851 +- 0.0021; with wiggle -0.3851, period 4.24, amplitude 0.040
+[C] Delta = 3.335 +- 0.111; u_* = 11.57562239; label at u_*: 8.726891037771415
+[E] s=0.2: 48 bumps, failed: []
+[E] s=0.4: 24 bumps, failed: []
+[E] s=0.1: 96 bumps, failed: []
+[F] centre 2.00: K bisection +1.314599e-03, method B +1.314629e-03, rel diff 2.2374652408008662e-05
+[F] centre 4.00: K bisection -1.348949e-02, method B -1.349117e-02, rel diff 0.0001245777070989623
+[F] centre 5.00: K bisection -1.191482e-02, method B -1.191981e-02, rel diff 0.00041948321613703173
+[F] centre 6.00: K bisection +2.738478e-02, method B +2.739764e-02, rel diff 0.00046976073420078985
+[F] centre 7.00: K bisection -6.998710e-03, method B -7.085493e-03, rel diff 0.012399798832206717
+[F] centre 8.00: K bisection +4.499120e-04, method B +4.136942e-04, rel diff -0.08049964994611679
+[M] kmax=6.0: std of p*/p* = 4.6072e-06 +- 2.1e-07, predicted 4.9175e-06, ratio 0.937; mean -1.84e-07 +- 3.0e-07; skew -0.09; Shapiro p = 0.63; 0 outside window
+[M] kmax=12.0: std of p*/p* = 4.9377e-06 +- 2.3e-07, predicted 4.9201e-06, ratio 1.004; mean +2.56e-08 +- 3.2e-07; skew +0.36; Shapiro p = 0.03; 0 outside window
+[M] kmax=24.0: std of p*/p* = 4.9306e-06 +- 2.3e-07, predicted 4.9201e-06, ratio 1.002; mean +1.97e-07 +- 3.2e-07; skew +0.36; Shapiro p = 0.13; 0 outside window
+[A] N=400 p* = 0.0469416355753 (bracket 2.7e-14)
+[D] curve ok; leave-one-out inversion error 5.3e-07 (relative, in delta); dlnW for a 1e-6 change of delta: [-4.86e-07, -3.71e-07, -3.48e-07, -3.65e-07, -4.34e-07]
+[T] l_P/sigma=1e-03: collapsed 101/200 = 0.505 +- 0.035; <M> = 2.7565e-02 +- 2.1e-03, predicted 2.5454e-02, ratio 1.083
+[T] l_P/sigma=1e-04: collapsed 102/200 = 0.510 +- 0.035; <M> = 1.1145e-02 +- 8.7e-04, predicted 1.0561e-02, ratio 1.055
+[T] l_P/sigma=1e-05: collapsed 97/200 = 0.485 +- 0.035; <M> = 4.5592e-03 +- 3.6e-04, predicted 4.5611e-03, ratio 1.000
+[T] l_P/sigma=1e-06: collapsed 117/200 = 0.585 +- 0.035; <M> = 2.1606e-03 +- 1.5e-04, predicted 1.8869e-03, ratio 1.145
+[T] <M> ~ (l_P/sigma)^0.371 +- 0.012  (gamma of the mass law 0.374)
+done in 715 s

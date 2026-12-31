@@ -1,0 +1,6 @@
+BR mean in the tilted and standard GR planes [Mpc] [ 73.40296422 163.01603692] [ 73.40296422 178.78010117]
+Smallest and largest normalized ellipse radius 0.029382715003448388 0.7015751227711761
+Projected centroid offset [Mpc] 143.82310389583236
+Largest normalized radius over a 3x3x3 perturbation grid 0.7383221477201746
+Range of projected offsets [Mpc] 125.83545595297913 162.01683224999596
+Fig. 4 nearest-peak counts <5 and <8 Mpc and median distance [Mpc] 16 22 10.274903279608685

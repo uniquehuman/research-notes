@@ -1,0 +1,6 @@
+651 rows -> ../tables/pzeta_limits_current_7col.csv
+756 rows -> ../tables/pzeta_limits_roman_7col.csv
+
+real	9m40.881s
+user	18m33.605s
+sys	14m2.057s

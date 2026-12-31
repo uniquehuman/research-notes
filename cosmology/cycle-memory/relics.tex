@@ -1,0 +1,196 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=14pt,headsep=13pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tikz}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea]{hyperref}
+\hypersetup{pdftitle={What do waves remember after the Big Bang?},pdfauthor={Sergey Ivliev}}
+\definecolor{sea}{HTML}{106F70}
+\definecolor{ink}{HTML}{152F47}
+\definecolor{brick}{HTML}{B54524}
+\definecolor{dim}{HTML}{465E71}
+\definecolor{lite}{HTML}{EAF5F2}
+\DeclareFontFamily{TU}{ruser}{}
+\DeclareFontShape{TU}{ruser}{m}{n}{<-> "Times\space New\space Roman:mapping=tex-text"}{}
+\DeclareFontShape{TU}{ruser}{b}{n}{<-> "Times\space New\space Roman\space Bold:mapping=tex-text"}{}
+\DeclareFontShape{TU}{ruser}{bx}{n}{<-> "Times\space New\space Roman\space Bold:mapping=tex-text"}{}
+\DeclareFontShape{TU}{ruser}{m}{it}{<-> "Times\space New\space Roman\space Italic:mapping=tex-text"}{}
+\DeclareFontFamily{TU}{rusan}{}
+\DeclareFontShape{TU}{rusan}{m}{n}{<-> "Arial:mapping=tex-text"}{}
+\DeclareFontShape{TU}{rusan}{b}{n}{<-> "Arial\space Bold:mapping=tex-text"}{}
+\DeclareFontShape{TU}{rusan}{bx}{n}{<-> "Arial\space Bold:mapping=tex-text"}{}
+\renewcommand{\rmdefault}{ruser}
+\renewcommand{\sfdefault}{rusan}
+\setlength{\parskip}{5.2pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\baselinestretch}{1.14}
+\renewcommand{\arraystretch}{1.19}
+\setlength{\emergencystretch}{2em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\dd}{\,d}
+\newcommand{\Lv}{\Lambda^\vee}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\head}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{19}{23}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{2pt}{\sffamily\bfseries\color{sea}\fontsize{12}{15}\selectfont #1\par}\vspace{-2pt}}
+\newcommand{\key}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{lite}{\parbox{\dimexpr\linewidth-18pt\relax}{\raggedright\color{ink}#1}}\par\endgroup}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\sffamily\color{sea}QUANTUM BIRTH\hspace{7pt}/\hspace{7pt}IV\hfil\color{dim}Memory of primordial perturbations}\let\@evenhead\@oddhead
+\def\@oddfoot{\small\sffamily\color{dim}Research note\hfil 30 December 2026\hspace{14pt}\textbf{\thepage}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\begin{document}
+\color{ink}
+\raggedright
+\raggedbottom
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\head{What do waves remember after the Big Bang?}
+{\sffamily\color{dim}Sergey Ivliev \quad / \quad Research note \quad / \quad 30 December 2026}
+
+Imagine two Universes with the same sizes, the same shape and the same set of allowed wavelengths. The only difference is which of the spatial directions closed smoothly at the very beginning. Could we tell from today's pattern of waves which of the two versions took place?
+
+\key{\textbf{In our model the trace survives.} If the exact mean powers of the waves are known, the vanished cycle can be recovered up to a reversal of direction. But we have only one sky. Even an ideal measurement of arbitrarily short waves of one field leaves a nonzero probability of error.}
+
+\sub{How information is gradually lost}
+For two specific histories with equal prior odds we calculated how often an observer can guess the right one. The horizontal scale starts at $50\%$, the level of a random choice.
+
+\begin{center}
+\begin{tikzpicture}[x=.79cm,y=.9cm]
+\foreach \x/\lab in {0/50,2/52,4/54,6/56,8/58,10/60}{
+\draw[ink!17] (\x,-.38)--(\x,2.38);
+\node[below,font=\small,text=dim] at (\x,-.4) {\lab\%};}
+\foreach \y/\x/\lab/\v/\col in {2/8.308/{Field in the whole volume}/{58.31}/sea,1/5.345/{Sky, axes known}/{55.35}/sea,0/1.083/{Sky, axes unknown}/{51.08}/brick}{
+\fill[\col] (0,\y-.24) rectangle (\x,\y+.24);
+\node[left,font=\small] at (-.08,\y){\lab};
+\node[right,font=\sffamily\small\bfseries,text=\col] at (\x+.03,\y){\v\%};}
+\end{tikzpicture}
+\end{center}
+{\small\color{dim}The first row has 3\,594 independent complex modes. The second and the third have 77 real temperature coefficients on large angular scales. The last estimate has a statistical error of about $0.02$ percentage points. Details are on p.~3.}
+
+\sub{What exactly was checked}
+The equation for a free massless field in a given geometry has been solved. The comparison is made at one and the same final shape. The difference in the statistics is therefore caused by the choice of the filling and of the adopted initial state. It does not come from different sizes of the two spaces.
+
+The sky map here is a model. For the transfer an additional assumption is made about how the field is related to curvature perturbations. Data from Planck and other telescopes did not enter the calculation. There is no observational discovery.
+
+{\small\color{dim}The paper cycle\_memory in the same folder contains the theorem, the proof, twelve sources and a description of the checks. The work has not been externally peer reviewed.}
+\clearpage
+\head{1. How the vanished circle affects a wave}
+Picture the circles of latitude on a globe. Towards the pole the length of the circle decreases to zero. Now take a wave for which one trip around the circle leads from a crest to a trough and back to a crest.
+
+If the wave keeps a finite amplitude at the pole, its value at one and the same point will depend on the meridian along which the point was approached. For a smooth field this is impossible. The amplitude of such a wave must therefore tend to zero. A wave that is constant along the circle can keep a nonzero value.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \shift/\mval/\descr in {0/0/{No turn of the phase},7.35/1/{One turn of the phase}}{
+\begin{scope}[shift={(\shift,0)}]
+\foreach \y/\rad in {0/2.5,0.78/1.72,1.46/.94,2.05/.27}{
+ \draw[ink!25] (-\rad,\y) -- (\rad,\y);
+ \ifnum\mval=0
+  \draw[sea,very thick] (-\rad,\y+.22)--(\rad,\y+.22);
+ \else
+  \draw[brick,very thick,domain=-180:180,samples=60,variable=\u] plot ({\rad*\u/180},{\y+.105*\rad*sin(\u)});
+ \fi
+}
+\draw[ink!30,dashed] (-2.5,0)--(0,2.31)--(2.5,0);
+\node[below,font=\sffamily\small] at (0,-.4){\descr, $m=\mval$};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+{\small\color{dim}A diagram of local smoothness. Each horizontal line shows an unrolled circle. Moving up means approaching the place where the circle closes.}
+
+\sub{Two versions of the past}
+We use a flat three-torus. Its opposite faces are glued with a small shift. The periods are $a=(1,0,0)$, $b=(0,1,0)$ and $c=(0,2/5,1)$. In history A the circle along $a$ closes, in history B the circle along $b$. Both have length one. The shift along $b$ makes it impossible to match the histories by a simple rotation.
+
+For each wave with vector $w$ the number of turns of the phase along the cycle $v$ is the integer $m=w\cdot v$. Choose $w=(1,0,0)$. In the first history $m=1$, in the second $m=0$. The solution of the equation on the whole geometry gives the ratio of the mean powers
+\[
+ \frac{P_A(w)}{P_B(w)}=\frac{3.7941273894}{2.7558717404}=1.376743095.
+\]
+
+The difference in power therefore reaches $37.67\%$ for one of the longest waves. For another wave of the same length, $w=(0,0,1)$, both numbers of turns are zero. There is no difference. The preferred direction can be seen in the statistics of the waves.
+
+In this model the closing takes place on a smooth auxiliary geometry, which is used to set the initial state. It is not a picture of an observed motion of matter towards a pole.
+\clearpage
+\head{2. Why one cosmos is hard to decipher}
+The mean power of a wave describes a whole ensemble of possible worlds. In each single world the wave has a random amplitude. This is like trying to estimate the probability of heads from one toss of a coin.
+
+One could hope that a very large number of short waves would make up for this. Here the field equation gives an unexpected answer. If the wavelength is halved, then on sufficiently small scales the relative correction in the same direction decreases by about a factor of eight, when its leading coefficient is not zero.
+
+\sub{Where the information is concentrated}
+In the table each pair of opposite waves is counted once. The last column gives the optimal probability of a correct answer from one realization of the field in the whole volume. All axes are known.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Upper bound on $|w|$ & Number of modes & Information, nats & Success\\
+\midrule
+1 & 2 & 0.05702 & 55.86\%\\
+2 & 16 & 0.10029 & 58.04\%\\
+3 & 57 & 0.10377 & 58.24\%\\
+5 & 258 & 0.10481 & 58.30\%\\
+12 & 3\,594 & 0.10505 & 58.31\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Information here means the mean logarithm of the likelihood ratio of A to B when A is true. The first 16 modes give $95.47\%$ of this quantity in the calculated set. An estimate that includes all shorter waves gives an upper bound of about $61.13\%$ for the same experiment. It uses a numerical calculation of the finite part and a rigorous bound on the remaining sum.
+
+\sub{What could have reached us}
+In the simplest approximation, that of Sachs and Wolfe, the temperature in each direction reflects the primordial perturbations on the sphere of last scattering. We assumed the same linear conversion of our field into a curvature perturbation for both histories. The radius of the sphere is $0.48$ of the length of the shortest loop.
+
+The calculation keeps the harmonics from $\ell=2$ to $8$. When the orientation is known, the optimal test gives $55.35\%$. A control experiment on 500\,000 pairs of model skies gave $55.34\%$. If the orientation is unknown, the probabilities of the models have to be averaged over rotations. On the finest grid of 55\,296 rotations the result fell to $51.08\%$.
+
+A simple test based on the total power of the quadrupole gave $50.13\%$. This is the result of one decision rule. Other ways to analyse the angular spectrum may work better.
+\clearpage
+\head{3. Why number theory is needed here}
+In our first work the integer $m$ showed how many turns of the phase a wave makes along the shortest loop. Now we see that the same number determines the behaviour of the field near the place where the circle closed. Instead of the shortest loop one must take the cycle that vanishes inside the chosen geometry.
+
+\sub{How to recover the past from exact statistics}
+First imagine an almost magical instrument. For each wave it reports the exact mean power over many independent universes with a common prehistory. Six directions are enough to solve the problem.
+
+Take three basis wave vectors and their three pairwise sums. If the length of the vanished cycle is known, then for each vector its power gives the absolute value of the number of turns of the phase. The six squares also give the three pairwise products, since
+\[
+ 2m_1m_2=(m_1+m_2)^2-m_1^2-m_2^2 .
+\]
+This gives the whole vector of the cycle up to a common sign. If the length is unknown, limits along the same six directions are needed as the frequency grows. The proof is given in Section 4 of the paper cycle\_memory.
+
+\sub{Why the earlier function appeared again}
+To sum over the ways to close the torus one needs primitive cycles. A path travelled twice does not define a new way of filling. Introduce one function $F_C$ on the space of shapes of the torus. Its exact formula is given in Section 7 of the paper cycle\_memory.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[fill=ink, text=white,rounded corners=3pt,inner sep=8pt] at (0,0){\sffamily Sum over cycles \ $F_C$};
+\draw[->,thick,sea] (-.7,-.42)--(-3.45,-1.23);
+\draw[->,thick,brick] (.7,-.42)--(3.45,-1.23);
+\node[text=sea,font=\bfseries\sffamily\small] at (-3.45,-1.56){Change the scale $C$};
+\node[text=brick,font=\bfseries\sffamily\small] at (3.45,-1.56){Deform the torus};
+\node[font=\small] at (-3.45,-2.16){Earlier scalar response $Q_C$};
+\node[font=\small] at (3.45,-2.16){Directional correction $M_C$};
+\end{tikzpicture}
+\end{center}
+
+These two quantities have an exact relation. With the standard geometric averaging over lattices of unit volume we get
+\[
+ \boxed{\quad \E\|M_C\|^2=\frac{6}{C^2}\,{\rm Var}(Q_C)
+ =\frac{\pi}{\zeta(3)\,C^2}.\quad}
+\]
+Here $\zeta(3)=1+1/2^3+1/3^3+\ldots$ reflects the selection of primitive cycles. This is a link to the classical theory of automorphic forms. New theorems on the Langlands program are not needed for the derivation. $M_C$ describes a sum of corrections to the inverse powers. The physical law by which different histories mix still has to be justified.
+\clearpage
+\head{4. What to look for in the real sky}
+\sub{The main physical check}
+The large effect for the first wave refers to two specially chosen short cycles. In the works of Victor Godet the contribution of a single geometry contains the factor $e^{-C/r^3}$, where $r$ is the length of the closing cycle in units of the cube root of the volume. For large $C$ short cycles get a very small weight.
+
+If on the same torus we take any two cycles with $r^3\ge10^{11}$, then even an ideal observation of the whole three-dimensional field gives an advantage over a random choice of less than $4.14\cdot10^{-12}$ on a probability scale from 0 to 1. In this regime it is practically impossible to get a noticeable trace from one such field. The bound refers to the stated pair of histories. It remains an open question what happens when the quantum amplitudes of many geometries are added.
+
+There is one more reason to be careful with numerical predictions. For pure de Sitter, our calculation of the gravitational action with a smooth closing gives a coefficient in the exponent that is half of the one in Godet's formula (3.5). Our coefficient agrees with the Euclidean calculation by Don Page. The contour and the boundary conditions need an independent check. The coefficient does not affect the comparison of two cycles of equal length.
+
+\sub{Three traces that are worth checking}
+\textbf{Temperature and polarization of the cosmic microwave background.} Derive the equation for the observed curvature perturbations and gravitational waves. Then check whether one and the same axis predicts consistent correlations between temperature and polarization in different directions.
+
+\textbf{Spatial distribution of matter.} Check whether a three-dimensional map helps to recover the long waves and the orientation of space. Observations of one and the same primordial wave in different surveys are statistically dependent. They cannot be treated as independent universes.
+
+\textbf{Alternative causes.} Compare the result with an ordinary initial anisotropy, a distortion of the shape of the torus and systematic errors of observation. Any classical Gaussian field with the same covariance gives the same results here. An agreement of spectra alone is not enough to prove a quantum origin.
+
+\key{\textbf{A criterion for the next work.} If different histories still predict different joint correlations of temperature and polarization after the physical dynamics and the unknown orientation are taken into account, the sensitivity of real data can be estimated. If the difference already vanishes in the primordial perturbations, the precision of a telescope alone will not restore it.}
+
+{\small\color{dim}The closest works for comparison are \href{https://arxiv.org/abs/2605.05317}{Godet on the torus}, \href{https://arxiv.org/abs/2612.03421}{Ramakrishnan and Freivogel on the Nariai geometry}, \href{https://arxiv.org/abs/2306.17112}{COMPACT on correlations on the sky}. The analysis and the texts were prepared with the participation of ChatGPT.}
+\end{document}

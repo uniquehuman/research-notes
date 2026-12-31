@@ -1,0 +1,18 @@
+predicted RMS temperature (microkelvin) 68.10363909961852
+Ellipse counts [3761, 4104, 4415]
+Minimum A2 - A1^2 -6.071532165918826e-17
+Monopole response 6.071532165918825e-17
+Ellipse SD if histogram resolution halved 4.640772262867673
+SD for Lmax 400 [ 4.64076703  7.93809849 18.4510057 ]
+SD for Lmax 600 [ 4.64076706  7.93809859 18.4510057 ]
+Corr [[ 1.          0.15026106 -0.0284964 ]
+ [ 0.15026106  1.         -0.0888765 ]
+ [-0.0284964  -0.0888765   1.        ]]
+Fraction of variance through ell 18 [[0.00271397 0.01608092 0.83784684]]
+5/50/95 percent variance multipoles ellipse [ 56 124 202]
+5/50/95 percent variance multipoles circle [ 25  60 106]
+5/50/95 percent variance multipoles disc [ 5 13 33]
+ellipse z -1.7575153364598017 two-sided exact 0.07883001008585638 sample 0.078327 max3 0.216304
+circle z -0.24764338188697196 two-sided exact 0.8044103420822913 sample 0.804211 max3 0.992468
+disc z -0.05624784187911565 two-sided exact 0.9551443691538859 sample 0.955614 max3 0.999928
+runtime 0.9973646670114249

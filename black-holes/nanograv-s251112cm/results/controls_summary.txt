@@ -1,0 +1,30 @@
+# C3 priors, ratio to mu95 (uniform in mu), all 1872 main scans:
+  uniform in sqrt(mu)          median 0.730, range 0.450-0.966 (N=1872)
+  profile likelihood q=2.71    median 0.506, range 0.204-0.897 (N=1872)
+  log10A in [-16,-13]          median 1.000, range 0.786-1.000 (N=1872)
+  verdict changes with sqrt prior: 15 of 312 (point, law) pairs
+  verdict changes with profile   : 33 of 312 (point, law) pairs
+  verdict changes with narrow A  : 1 of 312 (point, law) pairs
+window sinc2 + quadratic fit             mu95/main(top-hat): median 0.946, range 0.002-2.564 (N=1872)
+window sinc2 (planned, no timing model)  mu95/main(top-hat): median 0.047, range 0.000-0.245 (N=1872)
+C4 5 bins                        B1: mu95/main median 1.118, range 0.732-2.417 (N=312)
+C4 5 bins                        B2: mu95/main median 1.065, range 0.751-2.038 (N=312)
+   w=0.1 proxy verdict (B1,B2) changes vs 14 bins: 12: 0.35/0.2/250 n=0.0 E->T; 0.35/0.2/500 n=0.2 E->T; 0.35/0.2/500 n=0.3333 T->U; 0.35/0.05/100 n=0.0 E->T; 0.5/1/500 n=0.0 T->U; 0.5/0.2/250 n=0.03 E->T; 0.5/0.2/250 n=0.2 T->U; 0.5/0.05/100 n=0.0 E->T; 1/1/500 n=0.1 E->T; 1/1/500 n=0.2 T->U; 1/0.2/100 n=0.1 T->U; 1/0.2/500 n=0.3333 E->T
+C4 10 bins                       B1: mu95/main median 1.033, range 0.856-1.101 (N=312)
+C4 10 bins                       B2: mu95/main median 1.005, range 0.999-1.044 (N=312)
+   w=0.1 proxy verdict (B1,B2) changes vs 14 bins: 4: 0.35/0.2/250 n=0.0 E->T; 0.35/0.2/500 n=0.2 E->T; 0.5/0.2/250 n=0.03 E->T; 1/1/500 n=0.1 E->T
+C4 20 bins                       B1: mu95/main median 1.017, range 0.815-1.052 (N=312)
+C4 20 bins                       B2: mu95/main median 0.997, range 0.979-1.001 (N=312)
+   w=0.1 proxy verdict (B1,B2) changes vs 14 bins: 4: 0.35/0.2/250 n=0.0 E->T; 0.5/1/500 n=0.03 U->T; 0.5/0.2/250 n=0.03 E->T; 1/1/500 n=0.1 E->T
+C4 30 bins                       B1: mu95/main median 1.023, range 0.735-1.064 (N=312)
+C4 30 bins                       B2: mu95/main median 0.997, range 0.978-1.001 (N=312)
+   w=0.1 proxy verdict (B1,B2) changes vs 14 bins: 4: 0.35/0.2/250 n=0.0 E->T; 0.5/1/500 n=0.03 U->T; 0.5/0.2/250 n=0.03 E->T; 1/1/500 n=0.1 E->T
+C6 data v1.1 HD                  B1: mu95/main median 1.004, range 0.781-1.339 (N=312)
+C6 data v2.0 CURN                B1: mu95/main median 1.095, range 0.822-1.283 (N=312)
+C7 bin-centre value              B1: mu95/main median 2.055, range 0.356-788.885 (N=312)
+C7 nearest-node interpolation    B1: mu95/main median 1.000, range 1.000-1.002 (N=312)
+C10 neutrino damping (sudden)    B1: mu95/main median 1.496, range 1.029-3.111 (N=24)
+C10 neutrino damping (sudden)    B2: mu95/main median 1.502, range 1.038-3.215 (N=24)
+# C9 f_PBH: factor on mu95 = (var(1%)/var(f))^2 per point
+  f_PBH=0.001: factor 1.213-1.281 (R changes by 1/factor)
+  f_PBH=0.03: factor 0.877-0.905 (R changes by 1/factor)

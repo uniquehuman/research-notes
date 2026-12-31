@@ -1,0 +1,37 @@
+sudden n=0.000 D=250 w=0.03 nodes=13 ymax=1000: int=60620 int/P_delta=0.989  (22s)
+sudden n=0.000 D=250 w=0.03 nodes=21 ymax=1000: int=60620 int/P_delta=0.989  (35s) | max bin dev vs 13/1000 (bins with >1% of max): 0.001, 0.001
+sudden n=0.000 D=250 w=0.03 nodes=21 ymax=1500: int=60895 int/P_delta=0.993  (50s) | max bin dev vs 13/1000 (bins with >1% of max): 0.001, 0.001
+sudden n=0.000 D=250 w=0.10 nodes=13 ymax=1000: int=63673 int/P_delta=1.039  (22s)
+sudden n=0.000 D=250 w=0.10 nodes=21 ymax=1000: int=63656 int/P_delta=1.038  (35s) | max bin dev vs 13/1000 (bins with >1% of max): 0.025, 0.037
+sudden n=0.000 D=250 w=0.10 nodes=21 ymax=1500: int=63956 int/P_delta=1.043  (50s) | max bin dev vs 13/1000 (bins with >1% of max): 0.025, 0.037
+sudden n=0.000 D=250 w=0.30 nodes=13 ymax=1000: int=1.3495e+05 int/P_delta=2.202  (25s)
+sudden n=0.000 D=250 w=0.30 nodes=21 ymax=1000: int=1.341e+05 int/P_delta=2.188  (44s) | max bin dev vs 13/1000 (bins with >1% of max): 0.348, 0.374
+sudden n=0.000 D=250 w=0.30 nodes=31 ymax=1000: int=1.3378e+05 int/P_delta=2.182  (79s) | max bin dev vs 13/1000 (bins with >1% of max): 0.475, 0.525
+sudden n=0.000 D=250 w=0.30 nodes=21 ymax=1500: int=1.3476e+05 int/P_delta=2.198  (78s) | max bin dev vs 13/1000 (bins with >1% of max): 0.349, 0.374
+pow n=0.333 D=250 w=0.03 nodes=13 ymax=1000: int=12347 int/P_delta=0.986  (29s)
+pow n=0.333 D=250 w=0.03 nodes=21 ymax=1000: int=12347 int/P_delta=0.986  (64s) | max bin dev vs 13/1000 (bins with >1% of max): 0.001, 0.001
+pow n=0.333 D=250 w=0.03 nodes=21 ymax=1500: int=12417 int/P_delta=0.992  (76s) | max bin dev vs 13/1000 (bins with >1% of max): 0.001, 0.001
+pow n=0.333 D=250 w=0.10 nodes=13 ymax=1000: int=12536 int/P_delta=1.001  (30s)
+pow n=0.333 D=250 w=0.10 nodes=21 ymax=1000: int=12535 int/P_delta=1.001  (55s) | max bin dev vs 13/1000 (bins with >1% of max): 0.028, 0.040
+pow n=0.333 D=250 w=0.10 nodes=21 ymax=1500: int=12609 int/P_delta=1.007  (68s) | max bin dev vs 13/1000 (bins with >1% of max): 0.028, 0.039
+pow n=0.333 D=250 w=0.30 nodes=13 ymax=1000: int=18669 int/P_delta=1.491  (28s)
+pow n=0.333 D=250 w=0.30 nodes=21 ymax=1000: int=18615 int/P_delta=1.487  (59s) | max bin dev vs 13/1000 (bins with >1% of max): 0.346, 0.372
+pow n=0.333 D=250 w=0.30 nodes=31 ymax=1000: int=18588 int/P_delta=1.485  (97s) | max bin dev vs 13/1000 (bins with >1% of max): 0.467, 0.514
+pow n=0.333 D=250 w=0.30 nodes=21 ymax=1500: int=18741 int/P_delta=1.497  (76s) | max bin dev vs 13/1000 (bins with >1% of max): 0.347, 0.373
+exp n=1.000 D=250 w=0.03 nodes=13 ymax=1000: int=12.27 int/P_delta=0.704  (23s)
+exp n=1.000 D=250 w=0.03 nodes=21 ymax=1000: int=12.28 int/P_delta=0.705  (69s) | max bin dev vs 13/1000 (bins with >1% of max): 0.001, 0.001
+exp n=1.000 D=250 w=0.03 nodes=21 ymax=1500: int=12.28 int/P_delta=0.705  (81s) | max bin dev vs 13/1000 (bins with >1% of max): 0.001, 0.001
+exp n=1.000 D=250 w=0.10 nodes=13 ymax=1000: int=5.0182 int/P_delta=0.288  (25s)
+exp n=1.000 D=250 w=0.10 nodes=21 ymax=1000: int=5.0546 int/P_delta=0.290  (47s) | max bin dev vs 13/1000 (bins with >1% of max): 0.021, 0.028
+exp n=1.000 D=250 w=0.10 nodes=21 ymax=1500: int=5.0546 int/P_delta=0.290  (82s) | max bin dev vs 13/1000 (bins with >1% of max): 0.021, 0.028
+exp n=1.000 D=250 w=0.30 nodes=13 ymax=1000: int=2.7138 int/P_delta=0.156  (29s)
+exp n=1.000 D=250 w=0.30 nodes=21 ymax=1000: int=1.9506 int/P_delta=0.112  (65s) | max bin dev vs 13/1000 (bins with >1% of max): 0.358, 0.378
+exp n=1.000 D=250 w=0.30 nodes=31 ymax=1000: int=1.8 int/P_delta=0.103  (85s) | max bin dev vs 13/1000 (bins with >1% of max): 0.468, 0.506
+exp n=1.000 D=250 w=0.30 nodes=21 ymax=1500: int=1.9506 int/P_delta=0.112  (85s) | max bin dev vs 13/1000 (bins with >1% of max): 0.358, 0.378
+pow n=1.000 D=250 w=0.03 nodes=13 ymax=1000: int=301.69 int/P_delta=0.962  (18s)
+pow n=1.000 D=250 w=0.03 nodes=21 ymax=1000: int=301.71 int/P_delta=0.962  (70s) | max bin dev vs 13/1000 (bins with >1% of max): 0.001, 0.001
+pow n=1.000 D=250 w=0.03 nodes=21 ymax=1500: int=303.86 int/P_delta=0.969  (149s) | max bin dev vs 13/1000 (bins with >1% of max): 0.001, 0.001
+pow n=1.000 D=250 w=0.10 nodes=13 ymax=1000: int=284.02 int/P_delta=0.906  (50s)
+pow n=1.000 D=250 w=0.10 nodes=21 ymax=1000: int=284.14 int/P_delta=0.906  (141s) | max bin dev vs 13/1000 (bins with >1% of max): 0.029, 0.038
+Terminated
+# (stopped by hand at 23:52 UTC during pow n=1 w=0.10; the node study for w=0.1/0.3 continues in results/c8_nodes_mu95.txt)

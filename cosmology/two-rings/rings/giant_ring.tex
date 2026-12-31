@@ -1,0 +1,188 @@
+\input{layout.tex}
+\newcommand{\lead}[1]{\par{\sffamily\color{dim}\large #1\par}\vspace{3pt}}
+\newcommand{\capn}[1]{\par{\footnotesize\color{dim}#1\par}}
+\newcommand{\sep}{\par\noindent{\color{sea!28}\rule{\linewidth}{0.5pt}}\par}
+\newcommand{\en}[1]{\textbf{\color{sea}#1}}
+\newcommand{\m}{\,\text{Mpc}}
+\color{ink}
+{\sffamily\bfseries\fontsize{28}{32}\selectfont Two rings on the sky\par}
+\lead{Could they be the trace of one event in the early Universe?}
+\key{\textbf{No common centre and no ordered structure in depth could be found.}
+In the independent part of DESI there are too few observations along the outline to check whether it closes. The map of the cosmic microwave background shows no unusual coincidence.}
+\medskip
+
+\noindent\hbox to\linewidth{\input{proj0.tex}\hfil\input{proj1.tex}}
+\capn{\textcolor{sea}{\textbf{Teal points}} mark 90 possible members of the Giant Ring.
+\textcolor{brick}{\textbf{Orange points}} mark 51 systems of the Big Ring. Both figures show the same objects at the same scale. On the left, crosses mark the centres of the flat figures. Points outside the selected structures are not shown.}
+\sep
+\sub{What exactly the telescope sees}
+The light of a distant quasar passes through gas on its way to us. Magnesium ions in the gas absorb light at two close wavelengths. The direction to the quasar gives two coordinates. The redshift of the lines makes it possible to estimate the distance to the gas. In this way we get sparse points in three-dimensional space.
+
+In the work of Lopez and Clowes [1], a much larger ellipse passes around the previously described Big Ring [2]. In projection, this picture suggests the idea of two waves from one source. We check whether it is supported by independent sightlines, distances, the position of the centres and the temperature of the cosmic microwave background.
+
+\sub{How to read the conclusions}
+This is an exploratory analysis of open data. The outline of the outer ring is known from the publication. Its position on the sky was reconstructed from the figures. The selection of points itself creates the ring pattern on the left, so the key information comes from independent observations and depths.
+\newpage
+\head{1\enspace Does DESI see the same ring?}
+\lead{Two new hits, with 2.55 expected. Most of the outline remains unchecked.}
+In the DESI DR1 catalogue [3], 30 systems were found in the given band. For 25 of them, SDSS already had Mg\,II absorption in the same direction. In 24 cases the redshift also agrees within 100 km/s. This confirms that individual gas clouds exist. To check the whole figure, other sightlines are needed.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+DESI selection & In the slice & In the band & Expected & $p$ of excess\\
+\midrule
+All above the quality threshold &705 &30 &29.28 &0.470\\
+Without directions with Mg\,II in SDSS &379 &5 &9.28 &0.972\\
+\textbf{Without DR16Q and Mg\,II directions} &\textbf{209}&\textbf{2}&\textbf{2.56}&\textbf{0.772}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\capn{The rows are nested. In the last row, the mean over 19\,999 permutations is 2.556 and the exact conditional expected number is 2.550. The right column gives the fraction of trials with the same or a larger number of hits, corrected for the finite number of realizations.}
+
+\noindent\hbox to\linewidth{\begin{minipage}{8.4cm}\input{exposure.tex}\end{minipage}\hfil\begin{minipage}{7.55cm}\input{hist.tex}\end{minipage}}
+\capn{On the left, dark points on the outline mark the 28 excluded systems, and orange points mark the two that remain. Other new systems in the visible part of the field are shown in grey. The teal part contains all four sectors with a nonzero expected number. On the right is the distribution of the count in the permutations. The orange bar corresponds to the observation.}
+\sub{Why these data are not enough}
+Of the 487 systems in the extended range, only for 14 directions does at least one allowed permutation place the absorber in the band. All possible hits fall in four neighbouring sectors out of twelve. This is a property of the selected absorption catalogue. It does not mean that DESI did not observe other parts of the sky.
+
+A matching radius from 1 to 5 arcseconds gives the same 28 matches out of 30. The two remaining systems have $z=0.76448$ and $0.74037$.
+
+At a 5\% threshold for an excess, at least six hits are needed. In an illustrative model of independent trials, even doubling the odds of a hit in every suitable direction gives only a 19\% probability of passing this threshold. The negative result here is weak.
+\newpage
+\head{2\enspace Do the distances add structure?}
+\lead{A real flat circle, a helix and a shell make different predictions for the depth of each point.}
+\sub{How the outer sample was reconstructed}
+Paper [1] gives 94 systems in the band of the predicted ellipse and a local estimate of $3.38\,\sigma$ from random fields. The publication does not give a full list of these systems or a numerical rotation matrix. We matched the maps in Figures 4 and 9 with the catalogue of Anand and co-authors [4].
+
+In Figure 4, 1071 maxima were identified. For 727 of them there is a catalogue object within 4 Mpc. When the map is shifted by 100 Mpc as a control, there are 45 to 59 such matches. This is a check of the coordinate registration. It says nothing about the significance of the ring.
+
+In the band itself, 147 unique SDSS candidates were found. The conditions of matching the two figures leave from 90 to 97 systems. Further calculations use one strict variant with 90 systems and all 147. We do not exactly reproduce the authors’ sample and its local significance.
+\sub{A test for order in depth}
+We keep the projection and shuffle the depths $w$ between the points. The limits of the slice, the requirement that the gas is in front of the quasar, and repeated sightlines are respected. In each of the 19\,999 trials we fit the model again. The smaller the root mean square deviation, the better the match. Each model has its own measure of deviation.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Model & Deviation, Mpc & Control median & $p_{90}$ & $p_{147}$\\
+\midrule
+Plane &112.0&113.0&0.252&0.394\\
+Helix with one turn &109.3&111.0&0.180&0.183\\
+Sphere &52.5&53.2&0.254&0.159\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\capn{The two columns in Mpc refer to the strict sample. The values of $p$ show how often a permutation gives an equally small or smaller residual. The Holm correction for three models and two samples gives $p_{\rm adj}\simeq0.955$ for each test.}
+\sub{Why the helix is attractive}
+In the best helix, the depth changes by 113 Mpc per turn. But the original spread of depths is 114 Mpc, and 109 Mpc remains after the fit. Random permutations give such an improvement fairly often. The starting point of the turn was also chosen again in each trial.
+\key{A simple projection of several filaments is compatible with the data. This test cannot establish the number or the connectedness of the filaments. The direction to an object changes slightly when $w$ is permuted with fixed transverse coordinates.}
+\newpage
+\head{3\enspace Do the two rings have a common centre?}
+\lead{All 51 points of the Big Ring lie inside the outer ellipse in projection. The centres of these figures are noticeably far apart.}
+For the inner ring, all 51 systems on 48 sightlines could be matched with the SDSS catalogue [4]. The positions, the equivalent widths of the 2796 angstrom line and their errors were checked against Table 5 of [2]. Two systems are slightly outside the formal redshift limits. Excluding them does not change the conclusion.
+
+\sub{Three ways to compare the centres}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+What is compared & Distance, Mpc & Conditional 95\%, Mpc\\
+\midrule
+Centre of the circle and centre of the ellipse on the sky &146 &137--156\\
+Mean positions of the points in 3D, 51 and 90 &172&102--260\\
+Centres of two fitted spheres, 51 and 90 &185&149--239\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\capn{Percentiles over 4000 resamples of the sightlines with replacement. The transverse centre of the outer sphere is fixed by the ellipse. The intervals are conditional on this choice of points and model. They do not include the whole original search or the uncertainty of physical membership.}
+
+In the refined frame, the centre of the Big Ring circle is at $(44.4,\,192.7)$ Mpc and the centre of the Giant Ring ellipse is at $(5.1,\,52.2)$ Mpc. Changing the registration within the tested grid gives a transverse offset from 131 to 165 Mpc. For comparison, the radius of the inner circle is 172 Mpc.
+
+\sub{Almost three to one}
+The radius of a circle with the same area as the outer ellipse is $\sqrt{588\cdot442}=509.8\m$. Dividing it by the radius of the inner circle gives $2.958$. Choosing each of the semi-axes separately gives $3.41$ and $2.56$. Spheres in space give $526.6/193.0=2.73$. The theory did not say in advance which option to take.
+
+\sub{Can 40 Mpc be a geometric hint?}
+For a sphere of radius $R$, a plane section at distance $d$ from its centre has radius $\sqrt{R^2-d^2}$. At $R=500\m$ and $d=200\m$ the radius decreases by $41.7\m$. This value is close to the width of the chosen band. The width itself was set in [1] for the search. A physical test needs the dependence of the radius on depth.
+
+\key{Even for the inner ring, where the shell has a root mean square spread of 31 Mpc, the shell came out equally thin or thinner in 17\,666 of 20\,000 shufflings of distances. When the two borderline systems are excluded, the fraction changes from 88.3\% to 83.3\%.}
+\newpage
+\head{4\enspace Is there an independent trace on the sky?}
+\lead{We look in the same direction at the cosmic microwave background and check how often the search itself finds a similar pattern.}
+\sub{Temperature of the cosmic microwave background}
+On the numerical nine-year WMAP map [5], the mean temperature in the band of the ellipse was measured relative to two neighbouring bands. Inside, on the rim and outside, the mean values are $+18.35$, $+4.40$ and $+6.76$ μK. It is the difference that is negative. The galactic band and the surroundings of the Magellanic Clouds are excluded from the control regions.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Shape & Contrast, μK & Control positions on the sky & Gaussian model\\
+\midrule
+Elliptical band & $-8.16$ & 9.70\% & 7.88\%\\
+Circular band & $-1.97$ & 80.00\% & 80.44\%\\
+Disc and outer background & $-1.04$ & 93.82\% & 95.51\%\\
+\midrule
+Maximum over the three shapes & & \textbf{26.05\%} & \textbf{21.63\%}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\capn{Two-sided fractions for standardized contrasts. The control on the sky includes 4641 positions. In the model, the covariance of the three filters was computed from the WMAP spectrum, and a million triples of their values were generated. Positions on one sky are not independent universes.}
+The band is about $0.82^\circ$ wide, and the resolution of the map is about $1^\circ$. NASA recommends this map for scales larger than about $10^\circ$. The disc fits this condition better. With the refined position of the ellipse, the fraction over the three shapes is 20.53\%. A preliminary check on a colour illustration from Planck [6] also did not reveal a rare contrast. It does not give a calibrated temperature.
+
+\sub{What changes when 49 positions are searched}
+We generated 1024 approximate three-dimensional fields with correlated density and 1024 controls without clustering. The DESI directions are kept everywhere. The grid of ellipse shifts has seven values along each axis, from $-210$ to $+210$ Mpc with a step of 70 Mpc.
+
+In the model with clustering, the ellipse with the most unusual local fraction gives 14 hits with 9.99 expected. For one position the fraction is 10.7\%. When the search is repeated over the whole grid, such a result or a stronger one occurs in \textbf{89.0\%} of cases. In the model without clustering the corresponding fraction is 90.5\%.
+
+\key{This correction applies only to our search over 49 positions in DESI. It must not be applied to the published $3.38\,\sigma$ in SDSS. That estimate needs a repeat of the authors’ whole search, together with the choice of the field and the slice.}
+\newpage
+\head{Method and limits of the conclusion}
+\sub{Coordinates and sample}
+The flat cosmology of [2] is used, with $H_0=70$ km/s/Mpc and $\Omega_m=0.27$. The coordinates $(u,v,w)$ are obtained by projecting the distance vector $\chi(z)\mathbf n$ onto three mutually perpendicular axes. Exact input values are given so that the result can be reproduced. They do not reflect the accuracy of the reconstructed coordinates.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Registration & Right ascension & Declination & Rotation north of east\\
+\midrule
+Original & $214.57383^\circ$ & $46.06251^\circ$ & $6.39350^\circ$\\
+From SDSS & $214.55686^\circ$ & $46.09830^\circ$ & $5.34558^\circ$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The GA+NA ellipse, chosen in advance for DESI, has semi-axes of 588 and 442 Mpc, a rotation of $0.278$ rad and its centre at $(5.12,\,52.2)$ Mpc. The limits are obtained by changing both semi-axes by $\pm20$ Mpc. The main registration gives two hits. The refined one also gives two, with 2.26 expected. Over 28 variants of the registration, the count varies from one to four. A separate visual ellipse [1] in an inclined plane gives three hits with 2.23 expected and $p=0.393$.
+
+\sub{Why it is important to exclude old sightlines}
+Within a radius of $20^\circ$, we kept DESI systems with $0.60\le z_{\rm abs}\le1.00$, $z_{\rm QSO}>1.10$, and the smaller of the two signal-to-noise ratios not below 3. Of 1885 systems, 487 remain after removing matches within $2''$ with the union of DR16Q and the SDSS Mg\,II list. In the target interval $0.722\le z\le0.862$, 209 systems on 204 sightlines remain. The number of rows in the NOIRLab export, 175\,484, was confirmed by a separate query with the same limits.
+
+Permutations of redshifts between systems, within ten groups by quasar redshift and observation depth, keep the angular pattern. When whole sightlines are permuted, $p=0.754$. Selection by the presence of an absorber in a wide slice lowers the sensitivity. The analysis does not model all spectra with no detection.
+
+\sub{Which simulations were done}
+The density field is lognormal, with the approximate BBKS transfer function [7], $\sigma_8=0.81$, $n_s=0.965$, growth 0.68 and tracer bias 1.5. On a $128^2\times80$ grid with a step of 20 Mpc and smoothing of 15 Mpc, one of 32 distance options per system is chosen with a weight given by the density. The parameters serve to test robustness and were not fitted to the data. To compare the 49 positions, the minimum of the local ranks is taken, with ties in the count taken into account.
+
+These are simplified catalogues with fixed directions. They do not have the full dynamics of haloes, velocities or the selection of a real survey. No independent run of FLAMINGO was done. The authors [1, Appendix C] report that in three of twelve FLAMINGO fields their optimized count exceeded the observed one. For other statistics the fields behaved differently.
+\newpage
+\head{How to test the hypothesis further}
+\lead{The most useful next result is an independent map of the missing sectors with known sensitivity.}
+\sub{What observation would change the conclusion}
+Before new data are obtained, it is worth fixing the centre, the orientation, the redshift slice and the predicted dependence of the radius on depth. Then, for each sector, one should estimate the number of background spectra in which both magnesium lines could really have been detected. Spectra with no detection must also be included in the denominator.
+
+For a spherical shell, we look for a decrease of the transverse radius on both sides of a common middle. This dependence should also appear outside the original band. For a helix, we check the sign and the size of the change of depth in new parts, keeping the previous starting point of the turn. For several filaments, the link with galaxies and their velocities is important.
+
+Even a confirmed shell at $z\simeq0.8$ does not date the source of the perturbation. To link it to the early Universe, a model is needed that predicts the amplitude, the transverse scale and consistent traces in other data. The match of angular outlines alone does not establish this.
+
+\sep
+\sub{Sources and data}
+{\small
+[1] A.~M.~Lopez, R.~G.~Clowes. \href{https://arxiv.org/html/2604.17534v2}{Evidence for a Giant Ring Enveloping the Big Ring} (2026). Figures 4, 9 and 10, Section 5.1, Appendices B and C.
+
+[2] A.~M.~Lopez, R.~G.~Clowes, G.~M.~Williger. \href{https://arxiv.org/pdf/2402.07591}{A Big Ring on the Sky}. Figures 2 and 20--23, Tables 3 and 5.
+
+[3] DESI Collaboration. \href{https://data.desi.lbl.gov/doc/releases/dr1/vac/mgii-absorber/}{DR1 Mg II Absorber Catalog}, version 1.0, 270\,529 records. \href{https://data.desi.lbl.gov/doc/releases/dr1/acknowledgments/}{DESI terms of use and acknowledgments}.
+
+[4] A.~Anand et al. \href{https://wwwmpa.mpa-garching.mpg.de/SDSS/MgII/}{SDSS DR16 QSO-based Mg II catalogue}, 159\,524 rows. B.~Lyke et al. \href{https://www.sdss4.org/dr17/algorithms/qso_catalog/}{DR16Q}, via \href{https://datalab.noirlab.edu/data/sdss}{Astro Data Lab, NSF NOIRLab}, table \texttt{sdss\_dr16.dr16q}.
+
+[5] NASA LAMBDA, WMAP Science Team. \href{https://lambda.gsfc.nasa.gov/product/wmap/dr5/ilc_map_get.html}{Nine-Year ILC Map}, \href{https://lambda.gsfc.nasa.gov/product/wmap/dr5/ilc_map_info.html}{limitations of the ILC} and \href{https://lambda.gsfc.nasa.gov/data/map/dr5/dcp/spectra/wmap_tt_spectrum_9yr_v5.txt}{TT temperature spectrum}. The model uses multipoles from 2 to 600.
+
+[6] Planck Collaboration. 2018 results, \href{https://arxiv.org/html/1807.06205v2}{I, Fig. 6} and \href{https://arxiv.org/html/1807.06208v2}{IV, Figs. 9 and 10}. Only a control with published illustrations.
+
+[7] J.~M.~Bardeen et al. \href{https://doi.org/10.1086/164143}{ApJ 304, 15} (1986). P.~Coles, B.~Jones. \href{https://doi.org/10.1093/mnras/248.1.1}{MNRAS 248, 1} (1991).
+}
+\key{The archive contains coordinates, sample masks, source code, results of the permutations, parameters and instructions. The three-dimensional illustration opens locally. There was no external registration of the protocol.}
+\end{document}

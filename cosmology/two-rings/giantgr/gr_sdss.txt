@@ -1,0 +1,53 @@
+FITS slice, broad angular window 6821
+Affine transformation in the initial frame [[ 1.00124536e+00  1.00878994e-04]
+ [-5.41801554e-05  9.95879760e-01]
+ [-1.16086977e-04 -1.01576225e-01]
+ [ 3.62466750e-01 -1.72413316e+00]]
+Peak count and median residual Mpc 1071 2.7292086927824064
+Observed within 4 and 8 Mpc 727 977
+Distinct rows 726 969
+100 Mpc registration control 0 50 182
+100 Mpc registration control 45 53 170
+100 Mpc registration control 90 53 170
+100 Mpc registration control 135 59 178
+100 Mpc registration control 180 47 166
+100 Mpc registration control 225 49 168
+100 Mpc registration control 270 45 157
+100 Mpc registration control 315 45 181
+Assumed east reference row 6443 [249.95994568  42.77294922] 0.7672419345113528 [1.17079623e+03 1.71096527e-01] 169.6
+Parameters are RA, Dec, original roll, extra roll [deg], radial centroid [Mpc]
+Field rows before/after merging repeated spectra 3908 2998
+Slice selected by darkness >=130 1893
+Dual marker filter including all usable map areas 1360
+Refined origin and roll [2.14556860e+02 4.60982957e+01 5.34557580e+00 1.04403445e+00
+ 2.69000000e+03]
+Refined sky center for z=0.802 [[214.56382944  47.15761253]]
+Annular counts raw, raw SNR, merged, merged SNR, merged dual, merged dual SNR 160 59 147 53 90 45
+Frame perturbation. Last four columns give merged, Fig4, Fig9 and dual counts.
+mu 214.5637 46.05506 5.43273 0.94652 2670.0 142 98 94 87
+mu 214.56027 46.07676 5.38899 0.99528 2680.0 145 100 96 89
+mu 214.55686 46.0983 5.34558 1.04403 2690.0 147 101 98 90
+mu 214.55584 46.10473 5.33262 1.05866 2693.0 146 100 97 89
+mu 214.55348 46.11967 5.30249 1.09279 2700.0 145 100 97 89
+mu 214.55012 46.14089 5.25973 1.14154 2710.0 146 101 97 89
+Pixel sensitivity. Radius, coverage, Fig9 only, dual cuts at 120 125 130 135 140
+4 0.9 107 97 96 95 92 92
+4 0.95 105 96 95 94 91 91
+4 0.98 103 96 95 94 91 91
+5 0.9 106 96 95 94 91 91
+5 0.95 98 92 91 90 90 90
+5 0.98 97 92 91 90 90 90
+6 0.9 100 92 91 90 90 90
+6 0.95 97 92 91 90 90 90
+6 0.98 95 92 91 90 90 90
+Held out 0 183 119 167 214.55735 46.09904 5.34372
+Held out 1 75 42 63 214.55598 46.09777 5.34719
+Held out 2 87 67 85 214.55703 46.09729 5.34759
+Held out 3 216 153 200 214.5598 46.10131 5.3375
+Held out 4 166 114 149 214.55561 46.09833 5.34624
+Held out 5 61 43 53 214.55654 46.09705 5.34838
+Held out 6 113 78 102 214.55692 46.09715 5.34797
+Held out 7 170 116 157 214.5549 46.09937 5.34446
+Ranges for 8 held-out fits [2.14554901e+02 4.60970544e+01 5.33750403e+00 1.04389364e+00
+ 2.69000000e+03] [2.14559803e+02 4.61013099e+01 5.34837939e+00 1.04411077e+00
+ 2.69000000e+03]
