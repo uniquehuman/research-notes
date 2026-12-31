@@ -8,13 +8,16 @@ This is plain open science. The repository is where new notes are published: no 
 
 > [!IMPORTANT]
 > **Working notes, no claim of priority**
+>
 > - Nothing here has been peer-reviewed.
 > - A result may already exist in the literature. Literature searches were done, but they are not exhaustive. **No claim of priority or novelty is made.** If something overlaps with your work or needs a reference, please write to me and I will add it.
 >
 > **Made with AI, checked to the extent stated**
+>
 > Most derivations, code and text were produced by AI models working under my direction. I choose the questions, decide what is published and answer for the content. Read every claim together with its [status tag](#status-tags). A proof tagged `proved/agent` **has not been checked by an independent mathematician**.
 >
 > **Free to use**
+>
 > Take any idea, proof, number or program from here and build on it, with or without telling me. Please verify it first.
 
 ## Notes

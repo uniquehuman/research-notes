@@ -12,7 +12,7 @@ Let $B$ shift a state one site to the right along a line. Change it into another
 
 The numbers define a determinant $D(z)$, assumed analytic and zero-free near the closed unit disk, with real coefficients and $D(0)=1$.
 
-- **Best rate.** It is $\log\min\{\rho, R\}$. Here $\rho$ is the Taylor radius of $D$ and $R$ is the distance to its first real zero of odd order.
+- **Best rate.** It is $\log\min(\rho, R)$. Here $\rho$ is the Taylor radius of $D$ and $R$ is the distance to its first real zero of odd order.
 - **Sharp power.** If a simple real zero at distance $R$ sets the limit, the best common bound is $R^{-|n|}(1+|n|)^{-3/2}$. For the least odd order $k$ on that circle the power is $1+k/2$.
 - **Resources.** Below the limiting rate, and at these odd zeros, two channels suffice and the minimum rank is $2\lceil T/\pi\rceil$. Here $T$ is the largest phase of $D$ on the unit circle.
 - **At a singularity** both minima can jump. They are computed for $D=(1-az)^{-\lambda}$.

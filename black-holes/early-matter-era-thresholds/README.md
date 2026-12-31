@@ -10,7 +10,7 @@ Sergey Ivliev · 16 December 2026 · [PDF, 35 pages](ivliev_pbh_emd.pdf) · [sou
 
 Black holes with the mass of an asteroid could be dark matter if they formed in the first moments of the Universe. In some models the young Universe was filled with matter that has almost no pressure. A dense peak then collapses easily, unless it is too elongated or the era ends first. The paper simulates such peaks in general relativity, in spherical symmetry and in three dimensions.
 
-- **Spherical peaks have no threshold of their own.** A horizon forms at every amplitude tested. The limit is time: $\mu_{\rm th}\simeq 0.039\,(D/100)^{-2/3}$, where $D$ is the length of the era in horizon-entry times.
+- **Spherical peaks have no threshold of their own.** A horizon forms at every amplitude tested. The limit is time: $\mu_{\rm th}\simeq 0.039\cdot(D/100)^{-2/3}$, where $D$ is the length of the era in horizon-entry times.
 - **Elongated peaks collapse later, after two to six collapse times.** At ellipticities 0.015 to 0.13 their threshold falls with $D$ only as $D^{-0.23}$ to $D^{-0.28}$.
 - **No horizon in a run of fixed length is not a threshold.** A typical peak with ellipticity 0.13 had none at $D=332$ and formed one by $D\approx500$.
 - **All dark matter?** For holes of 2 to 4 × 10¹⁹ g the power of the initial fluctuations must be about $4.5\times10^{-6}$ to $2.3\times10^{-5}$.
