@@ -46,7 +46,7 @@ Only the small subsets needed here are included. Sources: DESI DR1 Mg II absorbe
 
 ## AI credits
 
-An AI model did the analysis, the code and the text under my direction. The files do not record which one. Claude Opus 5.6 translated the note, repeated the quick run and prepared this folder on 31 December 2026.
+OpenAI ChatGPT (GPT-6.3 Astra): the analysis, the code and the text, under my direction. Claude Opus 5.6 translated the note, repeated the quick run and prepared this folder on 31 December 2026.
 
 ## Versions
 

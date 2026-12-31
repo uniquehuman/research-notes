@@ -97,7 +97,7 @@ Each note explains how to run the full computation.
 
 ## AI credits
 
-- **OpenAI**: ChatGPT and Codex. Most of the mathematics and the notes on the memory of the torus of December 2026: derivations, code, literature search, drafting. The model version was not recorded for these notes. ChatGPT 6.1 Sol reviewed the paper on black hole thresholds.
+- **OpenAI**: ChatGPT and Codex. Most of the mathematics and the notes on the memory of the torus of December 2026: derivations, code, literature search, drafting. The model version was not recorded for these notes. GPT-6.3 Astra did the analysis, code and text of the note on the two rings. ChatGPT 6.1 Sol reviewed the paper on black hole thresholds.
 - **Anthropic**: Claude Fable 5.1, Claude Fable 5.2 and Claude Opus 5.5 through Claude Code. The simulations, the data analysis and the drafts of the black hole notes, the note on the cosmological constant, and reviews of earlier versions of two mathematical notes. Claude Opus 5.6 prepared this repository, translated the Russian notes and added the independent checks marked as such.
 
 Each note states its own credits.
