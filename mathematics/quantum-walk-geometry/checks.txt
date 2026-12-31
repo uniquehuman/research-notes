@@ -1,0 +1,21 @@
+CMV tests. Decimal precision 86, size 80, powers 1 through 32.
+D_5
+  Max row orthogonality error = 3.000e-86
+  First six real coefficients: -0.223606798 -0.052631579 -0.012422600 -0.002932551 -0.000692281 -0.000163425
+  Max absolute trace error = 1.100e-86
+D_7
+  Max row orthogonality error = 1.000e-86
+  First six real coefficients: 0.000000000 -0.035714286 0.000000000 -0.002554278 0.000000000 -0.000228295
+  Max absolute trace error = 1.000e-86
+D_mix=(1-4z/5)^8 (1-z^2/7)
+  Max row orthogonality error = 1.000e-86
+  Max absolute trace error = 1.441e-82
+One-channel spectral quadrature. Mass error and max coefficient error, orders 0 to 16.
+  p=5  n= 2048  5.2605e-12  1.4425e-11
+  p=5  n= 8192  2.4869e-14  5.6470e-14
+  p=5  n=32768  0.0000e+00  2.7394e-16
+  p=7  n= 2048  1.1875e-12  2.9942e-12
+  p=7  n= 8192  5.7732e-15  1.1686e-14
+  p=7  n=32768  0.0000e+00  4.0012e-17
+Finite data. First mismatch m=102, ratio = -50
+Checks passed.

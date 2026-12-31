@@ -1,0 +1,178 @@
+\section{Equations of the spherical code}
+\label{app:gauge}
+
+Metric $ds^{2} = -\alpha^{2}dt^{2} + A^{2}(dR + \beta\,dt)^{2} + R^{2}d\Omega^{2}$, normal $n = (\partial_{t} - \beta\partial_{R})/\alpha$, radial unit vector $\hat{s} = \partial_{R}/A$; matter in the normal frame: energy density $E$, radial momentum density $J = -T(n, \hat{s})$, radial and tangential pressures $p = T(\hat{s}, \hat{s})$, $q = T(\hat{\theta}, \hat{\theta})$. The slicing condition is $K(t) = -3H(t)$, the mean curvature of the background. With $K^{\theta}{}_{\theta} = \beta/(\alpha R)$ the momentum constraint integrates outward from the centre,
+\begin{equation}
+K^{\theta}{}_{\theta}(R) = \frac{K}{3} - \frac{4\pi}{R^{3}}\int_{0}^{R} A\,J\,R'^{3}\,dR', \quad \beta = \alpha R K^{\theta}{}_{\theta};
+\end{equation}
+the Misner--Sharp mass follows from $1 - 2m/R = 1/A^{2} - \beta^{2}/\alpha^{2}$ and $\partial_{R}m = -4\pi R^{2}T^{t}{}_{t}$,
+\begin{equation}
+\partial_{R}m = 4\pi R^{2}\,(E - R\,K^{\theta}{}_{\theta}\,A\,J), \qquad m(0) = 0,
+\end{equation}
+independent of $\alpha$; the radial metric is $1/A^{2} = 1 - 2m/R + R^{2}(K^{\theta}{}_{\theta})^{2}$; and the lapse solves
+\begin{align}
+\frac{1}{AR^{2}}\,\partial_{R}\Big(\frac{R^{2}\partial_{R}\alpha}{A}\Big) ={}& \alpha\big[(K^{R}{}_{R})^{2} + 2(K^{\theta}{}_{\theta})^{2} \nonumber\\
+&+ 4\pi(E + p + 2q)\big] + 3\dot{H},
+\end{align}
+with $\partial_{R}\alpha(0) = 0$ and $\alpha(R_{\rm out}) = 1$ (FLRW check: $3H^{2} + 4\pi\rho + 3\dot{H} = 0$). Shells of unit rest mass carry the covariant radial momentum $p_{R}$ and the conserved angular momentum $L$, $\Gamma = \sqrt{1 + p_{R}^{2}/A^{2} + L^{2}/R^{2}}$, and move as
+\begin{align}
+\frac{dR}{dt} ={}& \frac{\alpha\,p_{R}}{A^{2}\Gamma} - \beta, \\
+\frac{dp_{R}}{dt} ={}& -\Gamma\,\partial_{R}\alpha + p_{R}\,\partial_{R}\beta + \frac{\alpha}{\Gamma}\Big[\frac{p_{R}^{2}\partial_{R}A}{A^{3}} + \frac{L^{2}}{R^{3}}\Big];
+\end{align}
+their sources per shell of proper volume $4\pi R^{2}A\,dR$ are $E = \sum N\Gamma$, $J = \sum NP$, $p = \sum NP^{2}/\Gamma$, $q = \sum N(L^{2}/R^{2})/2\Gamma$ with $P = p_{R}/A$. The apparent horizon is $2m/R = 1$ with $K^{\theta}{}_{\theta} > 0$ (the cosmological anti-trapped surface has $K^{\theta}{}_{\theta} < 0$). The code evolves the normal-frame momentum $P = p_{R}/A$ instead of $p_{R}$, for which the same geodesic equation reads $dP/dt = -(\Gamma/A)\,\partial_{R}\alpha + \alpha K^{R}{}_{R}\,P + \alpha L^{2}/(\Gamma A R^{3})$ (the $\partial_{R}\beta$ and $\partial_{R}A$ terms cancel against $dA/dt$ along the path, with $K^{R}{}_{R} = K - 2K^{\theta}{}_{\theta}$), and the proper time advances as $d\tau/dt = \alpha/\Gamma$. The scheme was unit-tested against FLRW, Schwarzschild in Painlev\'e--Gullstrand form and the LTB solution; the evolution equation of $A$, which is not used, serves as the consistency monitor.
+
+\section{The particle module and its tests}
+\label{app:particles}
+
+Particles carry $(m, u_{i})$ and are pushed with a midpoint second-order scheme along the geodesic of the metric interpolated linearly from $(\alpha, \beta^{i}, \chi, \tilde{h}_{ij})$ with fourth-order derivatives; the deposited coordinate densities $D = \sum m\Gamma W/dV$ (and the momentum and stress analogues) are multiplied by $\chi^{3/2}$ of the current Runge--Kutta stage so that the source is not lagged by a step, which at $\Delta t/t = 3$--$5\,\%$ during the super-horizon phase was enough to turn the dust FLRW solution into a closed one. Tests: (i) FLRW dust on one level ($16^{3}$, eight particles per cell, $a$: $1 \to 2.2$): $\langle K\rangle t$, $\langle\chi\rangle a^{2}$ and $\langle\rho\rangle t^{2}$ to $0.2$--$0.3\,\%$ with sources lagged by a step, and to $10^{-6}$ with the stage-consistent sources and expansion-limited steps over $a$: $1 \to 84$ (two levels); rest mass and particle number conserved exactly. (ii) FLRW on two levels: the per-level cloud-in-cell deposit is inconsistent at the coarse--fine interface ($\mp12\,\%$ dipole), fixed by the ghost-particle scheme of Sec.~\ref{sec:3d} to $0.4\,\%$ on a line through the interface and to $0.1\,\%$ in the means. (iii) LTB $\mu = 0.3$ on one and three levels from $0.5\,\tC$: density and $\chi$ within $0.2$--$0.6\,\%$ and $K$ within $2\,\%$ of the exact solution everywhere the profile is resolved, up to the caustic. (iv) The matter proper time of the shells at the 3D horizon against the LTB trapping curve (Sec.~\ref{sec:3d:validation}); this test found a sign error in the lapse term of the particle equation of the first version of the module (a $4\,\%$ offset in the proper time), corrected before any production run. (v) A thermal lattice start (randomly rotated cube corners scaled by a Maxwellian speed, zero net momentum per cell) with $\langle\Gamma\rangle - 1$ equal to $3\sigma^{2}/2$ to $10\,\%$. The early-start pipeline (Yoo data at $\epsilon_{i} = 0.2$, matched deposit, geodesic phase, gauge switch, expansion-limited steps) was validated on three levels against the LTB shells to $\le 0.2\,\%$ through the switch and on seven levels against the late-start horizon growth to $\le 0.007\,\tC$ in proper time.
+
+\section{A bias in AMReX's quartic interpolation}
+\label{app:amrex}
+
+The coarse-to-fine interpolation used by GRTeclyn for every ghost fill (the kernel \texttt{cell\_\allowbreak quartic\_\allowbreak interp} of the AMReX source file \texttt{AMReX\_\allowbreak Interp\_\allowbreak C.H}) hard-codes the five Lagrange weights at the fine-cell offsets $\pm1/4$ as eight-digit decimals,
+\begin{align}
+\{0.01708984,\ -0.12304688,\ 0.92285156,& \nonumber\\
+0.20507812,\ -0.02197266\},&
+\end{align}
+whose sum is $0.99999998$ per direction; the exact weights are the dyadic rationals $35/2048$, $-63/512$, $945/1024$, $105/512$, $-45/2048$, which sum to one exactly. Applied as a tensor product, the kernel interpolates a constant to $(0.99999998)^{3} = 1 - 6\times10^{-8}$ of its value, and every ghost value at a coarse--fine boundary is low by that factor. In the CCZ4 right-hand side the second derivatives of $\chi$, the lapse and the conformal metric turn the step of $6\times10^{-8}$ at the interface into a kick $\propto \chi/\Delta x_{f}^{2}$, which during the super-horizon phase ($\chi \approx 10^{6}$ at the start, $\Delta x_{f}$ a few grid units) is large: in our runs it appeared as a growing feature in $\tilde{A}_{ij}$ and $\tilde{\Gamma}^{i}$ at the finest-level edge, scaling as $\Delta x_{f}^{-2.5}$, independent of $\mu$, the time step, the dissipation, the matching and the lattice. With the exact weights the residual edge features are $\approx10^{-6}$, fifty times below the old kick (Fig.~\ref{fig:appendix}a shows the effect on the $\mu = 0.1$, $e = 0.2$ hole: the first trapped point and the full sphere move by $+0.07$ and $-0.06\,\tC$ and the proper time at trapping by $-0.045\,\tC$, the masses by $\le 12\,\%$, the core history not at all; the $\mu = 0.3$ hole is unchanged to $0.3\,\%$). Our patch (12 October 2026) is in the repository; the same correction was made upstream independently three weeks later (AMReX pull request 6168, merged 3 November 2026, motivated by a stalled convergence of an AMR wave-equation test), so AMReX releases from 26.12 on are unaffected. Any code built on earlier AMReX versions that interpolates fields of large magnitude across refinement boundaries is affected at this level.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{F12_appendix}
+\caption{(a) The $\mu = 0.1$, $e = 0.2$ hole with the truncated and the exact interpolation weights ($\Mout$ thick, six-ray mass thin). (b) The Hamiltonian constraint per refinement level on one-step restarts of six final checkpoints (in the legend, ``hole'' and ``null'' mean with and without a horizon at that checkpoint; the $\mu = 0.04$, $e = 0.13$ peak traps later, at $5.95\,\tC$), in the composite norm $\|\mathcal{H}\|_{2}/\|\,|R| + 2K^{2}/3 + \tilde{A}^{2} + 16\pi\rho\,\|_{2}$; the band is the cell-to-cell scatter of the deposited density of eight particles per cell. (c) The resolution and domain tests: $\Mout$ (thick) and six-ray mass (thin) of the 8-level production runs (solid) against the 9-level reruns (dashed) at the two near-threshold points and against the doubled domain (dotted) at $\mu = 0.05$, $e = 0.2$.}
+\label{fig:appendix}
+\end{figure}
+
+\section{Resolution and domain tests}
+\label{app:res}
+
+\begin{table*}[t]
+\caption{Resolution tests: the two near-threshold points with eight levels (finest cell $\Delta x_{7} = 3.19$ and $3.03$, $20.4$~M particles) and nine levels ($\Delta x_{8} = 1.59$ and $1.51$, $23.0$~M particles; the particle spacing halves with the cell). Far-field times in $\tC$ ($\tH$ in brackets), masses in $\MH$. Growth rows: ray mass, $R_{\min}/R_{\max}$, $\Min$, $\Mout$ at common far-field times.}
+\label{tab:res}
+\scriptsize
+\begin{ruledtabular}
+\begin{tabular}{lcccccc}
+ & \multicolumn{3}{c}{$\mu = 0.0425$, $e = 0.2$} & \multicolumn{3}{c}{$\mu = 0.045$, $e = 0.13$} \\
+ & 8 levels & 9 levels & shift & 8 levels & 9 levels & shift \\
+\hline
+first trapped point & 3.012 (230), 0.170 & 2.976 (227), 0.133 & $-0.037$ & 4.171 (295), 0.327 & 4.125 (291), 0.162 & $-0.047$ \\
+all six rays & 3.037, 0.237, 0.72 & 2.988, 0.119, 0.75 & $-0.049$ & 4.187, 0.304, 0.86 & 4.140, 0.219, 0.88 & $-0.047$ \\
+full sphere & 3.086 (236), [0.25, 0.57] & 3.049 (233), [0.19, 0.46] & $-0.037$ & 4.218 (298), [0.30, 0.49] & 4.156 (293), [0.22, 0.34] & $-0.063$ \\
+growth at $+0.3$ & 3.40: 0.568, 0.64, ---, 0.867 & 0.567, 0.64, 0.385, 0.866 & & 4.50: 0.758, 0.76, 0.591, 0.990 & 0.765, 0.76, 0.593, 1.002 & \\
+growth at $+0.4$ & 3.50: 0.594, 0.63, ---, 0.912 & 0.594, 0.63, 0.403, 0.911 & & & & \\
+core count at trapping & 13.4 M & 13.1 M & & 13.5 M & 15.5 M & \\
+excised at 3.5 / 4.5 & 14.2 M, 0.58 & 16.9 M, 0.58 & & 14.5 M, 0.72 & 17.1 M, 0.73 & \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+Table~\ref{tab:res} gives the two resolution tests. Both show the same pattern: the three formation marks move earlier by $0.037$--$0.063\,\tC$ ($2.8$--$4.4\,\tH$, $1.1$--$1.6\,\%$); the first trapped point is found with less mass inside it (at $e = 0.2$ on a sphere of the same coordinate radius, $\rout = 8.0$ against $8.4$; at $e = 0.13$ on a four times smaller one, $4.3$ against $16.6$, the 8-level run first reporting the hole with four rays already trapped), because a sphere of a given radius is resolved earlier when the cells are twice smaller; the run-up of the core count to $\approx 13$--$15$~M particles and the maximum density are the same; and the growth from $0.4$--$0.5\,\MH$ on agrees to $\le 2$--$4\,\%$ with identical asphericity. A Richardson estimate with the lag $\propto \Delta x$ (first order, the deposition) puts the converged first trapped point another $0.04$--$0.05\,\tC$ earlier, with $\propto \Delta x^{2}$ another $0.01$--$0.015$; the 8-level marks are therefore late by $0.04$--$0.09\,\tC = 3$--$7\,\tH$. One difference between the two points: at $e = 0.2$ the fully trapped sphere is lost when the excision starts and found again intermittently (at $3.29$--$3.31$ and $3.35$--$3.51\,\tC$ with nine levels; once only with eight), while at $e = 0.13$ the rounder hole keeps a fully trapped coordinate sphere continuously at both resolutions; $\Min$ at late times therefore exists only where the hole is round enough, and $\Mout$ and the rays are the robust growth measures. The level-0 lapse minimum, the maximum density (apart from a resolution-dependent spike at the full sphere, $1.9\times10^{-5}$ against $1.9\times10^{-6}$ at $e = 0.2$) and the core count are the same at both resolutions. The same comparison on the null side: the 9-level reruns of the two $\mu = 0.04$ runs without a horizon at $332\,\tH$ ($\Delta x_{8} = 1.69$ against $\Delta x_{7} = 3.37$) reproduce the 8-level histories, at $e = 0.2$ the bounce (lapse minimum $0.8474$ at $3.30\,\tC$ against $0.8476$ at $3.29\,\tC$, density peak equal to $0.4\,\%$, largest difference of the lapse minimum $5\times10^{-4}$) and at $e = 0.13$ the slide (lapse minimum equal to $10^{-4}$ through $4\,\tC$). Both $e = 0.13$ runs were continued past $4\,\tC$ and form the late horizon of Sec.~\ref{sec:res:e013}, which gives a third test of a horizon-forming run (Table~\ref{tab:res3}).
+
+\begin{table}[t]
+\caption{The third resolution test: the late collapse at $\mu = 0.04$, $e = 0.13$ with eight levels ($\Delta x_{7} = 3.37$, $20.4$~M particles, run to $6.51\,\tC$) and nine levels ($\Delta x_{8} = 1.69$, $23.0$~M particles, run to $6.01\,\tC$). Notation as in Table~\ref{tab:res}; shifts are nine minus eight levels in $\tC$. First excision: particles and rest mass removed. End of run: ray mass, $R_{\min}/R_{\max}$, $\Min$, $\Mout$.}
+\label{tab:res3}
+\scriptsize
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+ & 8 levels & 9 levels & shift \\
+\hline
+lapse minimum & 0.8271 at 5.936 & 0.8281 at 5.846 & $-0.090$ \\
+first point & 6.026 (500), 0.427 & 5.918 (491), 0.281 & $-0.108$ \\
+six rays & 6.044, 0.402, 0.85 & 5.936, 0.301, 0.87 & $-0.108$ \\
+full sphere & 6.099 (506) & 5.954 (494) & $-0.145$ \\
+$[\Min, \Mout]$ there & [0.42, 0.73] & [0.28, 0.47] & \\
+$\tau$, trapped shell & 5.19 & 4.95 & \\
+$\Mout = 0.45$ at & 6.030 & 5.949 & $-0.081$ \\
+$\Mout = 0.65$ at & 6.071 & 6.006 & $-0.065$ \\
+first excision & 13.9 M, 0.47 & 15.8 M, 0.28 & \\
+end of run & 6.508: 0.975, 0.74, & 6.008: 0.501, 0.80, & \\
+ & 0.736, 1.323 & 0.394, 0.656 & \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The third test differs from the first two. The marks move earlier with the ninth level by $0.108$/$0.108$/$0.145\,\tC$ ($9.0$/$9.0$/$12.0\,\tH$, $1.8$--$2.4\,\%$ of the formation time), more than twice the earlier shifts. The detection effect is the same as before: the first trapped sphere is reported when it spans $5.5$ finest cells ($\rout = 18.4$) with $0.43\,\MH$ inside, against $5.7$ cells ($\rout = 9.6$) with $0.28\,\MH$ at nine levels, and the masses at the three marks are $25$--$35\,\%$ lower at nine levels. But here the collapse itself is displaced as well. The first $805$ diagnostic rows of the 8-level run repeat the run that was stopped at $4.0\,\tC$ digit for digit, and the two resolutions agree in the level-0 lapse minimum to $10^{-4}$ through $4\,\tC$, to $1.5\times10^{-4}$ through $5\,\tC$ and to $5\times10^{-4}$ through $5.85\,\tC$, while the maximum density at eight levels is lower by $0.2\,\%$ at $5.0$, $1.1\,\%$ at $5.5$ and $2\,\%$ at $5.8\,\tC$. The lapse minimum then turns at $5.936$ instead of $5.846\,\tC$, the run-up of the maximum density ($8.4$, $9.8$, $16$ and $37\times10^{-9}$ on four successive outputs) repeats the 9-level one ($8.2$, $9.5$, $16$ and $44\times10^{-9}$) $0.108\,\tC$ later, and at equal $\Mout$ between $0.45$ and $0.65\,\MH$ the 8-level hole trails by $0.081$--$0.065\,\tC$ ($7$--$5\,\tH$). The same measure gives $0.010$--$0.019\,\tC$ at $(0.045, 0.13)$ and at most $0.011\,\tC$ in absolute value above $0.3\,\MH$ at $(0.0425, 0.2)$, where the two resolutions grew the same hole and the coarser one reported it later. The timing of a collapse that follows a slide of three collapse times is thus more sensitive to the resolution than that of the earlier holes, at the level of $2\,\%$ of the formation time. With the lag $\propto \Delta x$ the converged marks lie another $0.11$--$0.15\,\tC$ before the 9-level ones, with $\propto \Delta x^{2}$ another $0.04$--$0.05$, so the 9-level times of this hole are late by $3$--$12\,\tH$ and the 8-level ones by $12$--$24\,\tH$; two resolutions do not fix the order of the lag. The two runs overlap for $0.09\,\tC$ after the first trapped point, too short for the growth comparison of Table~\ref{tab:res}: over it $\Mout$ grows by $0.34\,\MH$ at eight levels and by $0.38\,\MH$ at nine, and the growth of this hole beyond $0.66\,\MH$ (Sec.~\ref{sec:res:growth}) is known at eight levels only. The fully trapped coordinate sphere, once found, is kept on every output at both resolutions.
+
+Table~\ref{tab:budget} collects the sources of numerical error and their measured effect on the three quantities the paper reports.
+
+\begin{table}[!tp]
+\caption{Numerical systematics of the 3D results and their measured effect on the outcome classification (horizon or none), the formation time and the horizon mass. ``Not varied'' marks a source without a dedicated test in this paper.}
+\label{tab:budget}
+\begin{ruledtabular}
+\begin{tabular}{p{2.6cm}p{5.2cm}}
+source & measured effect \\
+\hline
+core cell and particle spacing (8 vs 9 levels, four points) & outcome unchanged, including the late horizon at $(0.04, 0.13)$; marks $0.04$--$0.06\,\tC$ earlier for the holes formed by $300\,\tH$ ($3$--$4\,\tH$; Richardson: 8-level times late by $3$--$7\,\tH$) and $0.11$--$0.15\,\tC$ earlier for the latest hole ($9$--$12\,\tH$; Richardson: 9-level times late by $3$--$12\,\tH$); birth masses $20$--$50\,\%$ lower; growth from $0.4\,\MH$ on $\le 2$--$4\,\%$ (two points; not tested for the latest hole); the two runs without a horizon at $332\,\tH$ ($\mu = 0.04$) reproduced to $5\times10^{-4}$ in the lapse minimum; the eight runs at $0 < e \le 0.065$ have no 9-level repeat \\
+particle number at fixed grid & not varied separately (the 9-level test halves the cell and the particle spacing together); no filter on the deposited sources; Ref.~\cite{WuMost2026} finds that grid and particle number have to be controlled separately \\
+domain size ($\times 2$) & marks $\pm0.5\,\tH$, masses and growth $\le 2\,\%$ \\
+detection mass (first mark) & first sphere seen at $0.08$--$0.3\,\MH$; proper time of the horizon late by $\le 0.15\,\tC$ below $0.2\,\MH$, on LTB from $0.3\,\MH$ (spherical control) \\
+gauge (lapse coefficient, start) & far-field times of a given mass shift by up to $0.4\,\tC$ at $\mu = 0.3$; proper-time histories unchanged to $0.01\,\tC$; production runs share one gauge \\
+time step & expansion-limited $5\,\%$ steps and Courant steps, FLRW to $10^{-6}$; not varied in production \\
+constraint residual & level 0: grows with time, $0.7$--$0.9\,\%$ at the ends of the runs that stop by $5\,\tC$, $1.02$ and $1.07\,\%$ at $6.0$ and $6.5\,\tC$; falls with the grid, order $0.75$--$2.6$ (Table~\ref{tab:conv}); fine levels: $7$--$49\,\%$ of the terms (shot noise); effect not measured beyond the 9-level test \\
+horizon criterion & trapped coordinate spheres and axis rays (trapped surfaces, Sec.~\ref{sec:setup:obs}); spread of the two area-based mass estimates up to a factor $\approx 2$ at birth, half-width $\approx 40\,\%$ at $3.5\,\tC$; nulls are statements about these diagnostics to the stated time, so the lower ends of the threshold intervals are detection bounds \\
+interpolation kernel & bias found and removed; $\le 0.07\,\tC$, $\le 12\,\%$ in mass at $\mu = 0.1$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The domain test repeats the $\mu = 0.05$, $e = 0.2$ run in a periodic box twice as large with nine levels, so that every level of the production hierarchy is embedded unchanged (same cells, periodic images at $12.6$ instead of $6.3\,r_{m}$), to the formation epoch ($3.2\,\tC$). The three marks come at $2.872$ / $2.899$ / $2.952\,\tC$ against $2.880$ / $2.893$ / $2.959$ in the production run (shifts of $-0.008$, $+0.006$ and $-0.007\,\tC = \pm0.5\,\tH$, within the output cadence of the larger run, whose coarse step is twice longer); the first trapped point sits on the same sphere ($\rout = 19.0$ against $18.6$, $\Mout = 0.250$ against $0.247\,\MH$), the full sphere has the same $\rin = 4.3$ and bracket ($[0.236, 0.517]$ against $[0.235, 0.513]\,\MH$) and the same proper time of the matter ($2.671\,\tC$); the run-up of the core count is the same ($1.1$--$1.4$~M until $2.77\,\tC$, $9.9$~M at the first point, $13.4$~M at the full sphere, against $7.5 \to 9.4 \to 13.3$~M), the full-sphere criterion is lost at the excision and recovered at $3.17\,\tC$ in both, and at common far-field times from $2.90$ to $3.20\,\tC$ the ray mass, $\Mout$ and $R_{\min}/R_{\max}$ agree to $\le 2\,\%$ (at $3.20$: $0.517$ / $0.770$ / $0.66$ against $0.517$ / $0.763$ / $0.67$; Fig.~\ref{fig:appendix}c). The domain does not enter the error budget at this level.
+
+\begin{table}[!tb]
+\caption{Convergence of the Hamiltonian residual with the grid for the $(\mu, e) = (0.0425, 0.2)$ peak at nine levels: global norm on level 0, in per cent of the sum of the terms, for $32$, $48$ and $64$ cells per level box (the last is the production grid), and the observed order $p$ of the global norm and of the per-cell median for the two adjacent pairs. Times in $\tC$; the values are interpolated in $\ln\mathcal{H}$ between plot files, which from $1.5\,\tC$ on are $0.3$--$0.4\,\tC$ apart.}
+\label{tab:conv}
+\begin{ruledtabular}
+\begin{tabular}{lccccccc}
+ & \multicolumn{3}{c}{norm [\%]} & \multicolumn{2}{c}{$p$, norm} & \multicolumn{2}{c}{$p$, median} \\
+$t$ & 32 & 48 & 64 & 32/48 & 48/64 & 32/48 & 48/64 \\
+\hline
+0.44 & 0.587 & 0.208 & 0.168 & 2.56 & 0.75 & 4.06 & 4.01 \\
+0.50 & 0.646 & 0.236 & 0.190 & 2.48 & 0.75 & 4.06 & 4.01 \\
+1.00 & 1.099 & 0.434 & 0.339 & 2.29 & 0.86 & 4.08 & 4.01 \\
+1.50 & 1.496 & 0.599 & 0.460 & 2.26 & 0.92 & 4.04 & 3.73 \\
+2.00 & 1.851 & 0.741 & 0.561 & 2.26 & 0.97 & 4.02 & 3.70 \\
+2.50 & 2.197 & 0.858 & 0.643 & 2.32 & 1.00 & 4.02 & 3.62 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\paragraph{Convergence of the constraint residual.} The Hamiltonian residual of Sec.~\ref{sec:3d:validation} was examined further on the three 9-level test runs, $(\mu, e) = (0.0425, 0.2)$, $(0.045, 0.13)$ and $(0.05, 0.2)$ in the doubled domain. On the coarsest shell they share (level 0; level 1 in the doubled domain) the global norm is $0.80$--$0.81\,\%$ of the sum of the terms at the ends of the runs, and the per-cell median is $1.5$--$1.7\times10^{-3}$. Evaluated with the particle density smoothed over the neighbouring cells (weights $1/4$, $1/2$, $1/4$ per axis), the norm is $0.73$--$0.77\,\%$; the density removed by the smoothing amounts to $0.16$--$0.20\,\%$ of the terms and mixes the particle noise with true structure. The norm grows by a factor of $4.5$--$5.8$ between the addition of the fine levels and the first trapped point, at a logarithmic rate that decreases with time ($0.47$--$0.63$ per $\tC$ on average before the horizon, $0.14$--$0.23$ in the last interval before it and the same after it): there is no run-up at the horizon, though the plot files are $0.4$--$0.9\,\tC$ apart there and a shorter burst would not be seen. For $(0.04, 0.13)$ the 8- and the 9-level run agree in the level-0 norm to $1.3\times10^{-4}$ percentage points at 14 common times between $0.5$ and $5.85\,\tC$; for $(0.0425, 0.2)$ the stored 8-level data do not allow this comparison.
+
+To measure an order of convergence, the $(0.0425, 0.2)$ run was repeated to $2.5\,\tC$ with $48$ and with $32$ cells per level box instead of $64$, at nine levels, so that every level is coarsened by $4/3$ and by $2$. The particle sampling (eight per cell) and the time-step limit follow the grid, and nothing else that affects the evolution is changed (the 48-cell run uses blocks of $24^{3}$ instead of $16^{3}$ cells, which over the first $1.2\,\tC$ changes the norms by less than $10^{-8}$ in relative terms). No horizon forms by $2.5\,\tC$ in any of the three runs (the 64-cell run has its first trapped point at $2.98\,\tC$). Table~\ref{tab:conv} gives the level-0 norm at six times. It falls with resolution at every time, on levels 0 and 1 and in both pairs of grids. The observed order $p = \ln(\mathcal{H}_{A}/\mathcal{H}_{B})/\ln(\Delta x_{A}/\Delta x_{B})$ of the global norm is $2.3$--$2.6$ for the pair $32/48$ but $0.75$--$1.00$ for the pair $48/64$, below one at five of the six times and below the second order expected from the particle coupling; the two adjacent pairs differ by a factor of $2.3$--$3.4$. The per-cell median gives $4.0$--$4.1$ and $3.6$--$4.0$. On level 1 the global norm gives $1.4$--$2.0$ and $0.84$--$1.9$ and the median $1.6$--$3.3$ and $0.59$--$2.2$. With the smoothed density the level-0 orders are the same to the second digit ($2.35$--$2.56$ and $0.76$--$1.10$). The 32-cell run exceeds $1\,\%$ from $0.88\,\tC$ on, while the 48- and 64-cell runs stay below it to $2.5\,\tC$. What this test does not give: the order is that of the scheme as a whole (grid, particle sampling and time step were refined together) and is computed from two grids per pair on the assumption that the residual tends to zero; there is one run per resolution, so the scatter from the particle sampling is not measured; finer grids than the production one were not run; and the measurement ends before the horizon forms.
+
+\section{Pre-registered expectations and their outcome}
+\label{app:prereg}
+
+The brief of the programme (22 September 2026, before any run) recorded eight expectations with the bands that would still count as expected. Their outcome is in Table~\ref{tab:prereg}.
+
+\begin{table}[!htb]
+\caption{Pre-registered hypotheses and outcomes.}
+\label{tab:prereg}
+\begin{ruledtabular}
+\begin{tabular}{lp{3.1cm}p{3.1cm}}
+ & expectation & outcome \\
+\hline
+H1, H2, H5 & scalar-field vs Vlasov difference $\propto q^{-1}$ & not tested: the scalar proxy bounces at $q \le 50$ (Sec.~\ref{sec:3d:validation}) \\
+H3 & spherical Vlasov floor $\approx 0.30$ (band 0.20--0.33) & refuted: no floor to $\mu = 0.01$ \\
+H4 & 3D threshold at $e = 0.2$ above 0.45; Yoo's 0.045--0.05 does not survive convergence (credence 50--75\,\%) & refuted: 0.040--0.0425, one step below Yoo \\
+H6 & $M_{\rm AH} = 10^{-2}$--$10^{-1}\,\MH$ at formation, $\ge 0.3\,\MH$ by the deadline & formation masses 0.08--0.1 (sphere) and 0.12--1 (aspherical), at or above the band; growth to $\ge 0.3\,\MH$ within $1\,\tC$ of formation (0.9--1.4 by $4$--$5\,\tC$), but the holes that dominate a deadline-limited abundance form within $0.03$--$0.6\,\tC$ of the deadline and have $0.15$--$0.35\,\MH$ there (Sec.~\ref{sec:abundance}) \\
+H7 & the dust failure is an artefact ($\muth(0.2, 0) < 0.95$) & confirmed \\
+H8 & $\muth$ shifts by $< 3\,\%$ between $D = 100$ and $1000$ & refuted for the sphere ($\times 4.5$); at $e = 0.13$ from $(0.045, 0.05)$ at $D = 250$ to below $0.040$ at $D = 494$ ($\propto D^{-0.25}$); at $e = 0.2$ no change within $(0.040, 0.0425)$ for $240 \le D \le 332$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\section{Newtonian triaxial collapse}
+\label{app:newton}
+
+A Newtonian particle-mesh code (one peak, $192^{3}$ cells and particles, box $6\,r_{m}$, two-cell smoothing, $\mu = 0.10$) was used before the 3D GR runs to see how a peaked profile with the tidal ellipticity of a $\nu = 4$ peak collapses. Relative to the spherical run of the same code the pancake forms at $0.77$ (not the $0.91$ of the homogeneous ellipsoid \cite{BondMyers1996}) and the third axis collapses at $1.7$--$2.7$ times the spherical time for $e = 0.13$--$0.19$ (not $1.05$--$1.09$): a peaked profile collapses far more anisotropically than the ellipsoid. With small-scale tails ($\zeta_{\rm rms} = 0.05$ at $k = 2$--$10\,k_{p}$) the central object fails to assemble within $1.35\,\tC$ in one of three realisations and is delayed in the others. The GR runs of Sec.~\ref{sec:results} place the horizon of the $e = 0.2$ peaks at $\approx 3\,\tC$ in far-field time and $2.1$--$2.8\,\tC$ in the matter's proper time, i.e.\ after the third-axis collapse of the Newtonian picture, around the assembled core.
+
+\section{Table of runs}
+\label{app:runs}
+
+Table~\ref{tab:runs} lists the production and continuation runs; the complete table with every column (levels, cells, particle numbers, start and stop, binary, the three marks with radii and masses, proper times, end state, excised mass, outcome and notes) for all 38 three-dimensional runs, including the superseded runs with the biased interpolation and the test runs, is generated from the run outputs by \texttt{scripts/grchombo/collect\_runs.py} and distributed as \texttt{docs/tables/T1\_runs.csv} with the data (Appendix~\ref{app:data}). The marks and masses quoted in the text for a 3D run come from that table, the histories from the run outputs; the two coarser runs of the constraint-convergence test of Appendix~\ref{app:res} are not in it (their parameter files and constraint tables are distributed with the data). The set of runs of this paper is closed as of 15 December 2026; later runs of the programme are not included.
+
+\section{Code and data availability}
+\label{app:data}
+
+The spherical code, the particle module for GRTeclyn, the AMReX patch and the run parameter generators are public at \url{https://github.com/uniquehuman/pbh} (MIT-0 / CC0) \cite{pbhgr}. The state of the codes used here, the analysis scripts, the run table, the computation log and the run outputs (the diagnostic files \texttt{pbh\_*.dat} of every run of Table~\ref{tab:runs}, the sphere and proper-time profiles, the 1D maps and the parameter files) are archived on Zenodo, \href{https://doi.org/10.5281/zenodo.24601852}{doi:10.5281/zenodo.24601852} \cite{pbhdata}. The numbers of Sec.~\ref{sec:abundance} come from \texttt{scripts/\allowbreak abundance\_\allowbreak cols\_\allowbreak paper.py}, which builds on \texttt{abundance\_\allowbreak low\_\allowbreak e\_\allowbreak cols.py} and \texttt{abundance\_\allowbreak from\_\allowbreak thresholds.py}, and, for the hoop criterion with and without the deadline and the multipoles of a peak, from an independent re-implementation of the peak statistics, \texttt{scripts/\allowbreak abundance\_\allowbreak crosscheck.py}. The constraint norms of Sec.~\ref{sec:3d:validation} and Appendix~\ref{app:res} are tabulated in \texttt{docs/\allowbreak tables/\allowbreak constraints/} and come from \texttt{constraint\_\allowbreak norms.py}, \texttt{constraint\_\allowbreak norms\_\allowbreak cic.py} and \texttt{k1\_\allowbreak order\_\allowbreak p.py} in \texttt{scripts/\allowbreak grchombo/}. The 3D binary was built from GRTeclyn commit \texttt{fd76177} (AHFinder branch) and AMReX commit \texttt{2ceecb3} with the patch of Appendix~\ref{app:amrex}. The project site \url{https://pbh.ivliev.org} carries the figures, the tables and the dated log.
+
+\paragraph{Use of AI tools.} In line with the APS policy on AI tools, we state how they were used. The codes (the spherical solver, the particle module, the parameter generators and the analysis scripts), the run management and the analysis were written and operated by AI agents (Anthropic's Claude Fable 5.1, Claude Fable 5.2 and Claude Opus 5.5 through Claude Code, September--December 2026) working from a pre-registered brief and under the author's direction, who set the questions, approved every run, reviewed the tests and the results at each step and takes responsibility for the whole. Every number in the paper was produced by the programme's codes from the run outputs listed in Table~\ref{tab:runs}. The text of this paper was drafted by the agents from the computation log and the run tables and revised by the author; the figures are produced by the scripts from the run outputs, with no generative image tools. For scale, as counted from the Claude Code session logs (13 September to 15 December 2026, 20 working sessions with their sub-agents): the agents made about $11\,100$ model calls, generated $16.5$~million tokens (code, text and reasoning; Fable~5.1 $39\,\%$, Fable~5.2 $32\,\%$, Opus~5.5 $29\,\%$, and a few calls to Claude Sonnet~5.5 and Haiku~5.5) and read $3.9$~billion input tokens, $97\,\%$ of them context re-read from the prompt cache. The writing and revision of the manuscript and its figures, from 5 November, account for $3.0$--$5.2$~million of the generated tokens and $0.36$--$0.97$~billion of the input: the lower bound counts only the calls that edited or read the manuscript files, the upper bound the whole working turns in which it was edited; the rest went to the codes, the runs, their analysis and the log. The computations the agents ran and monitored took about $1830$ hours of run time, or $14\,700$ vCPU-hours, on the 3D server and about $200$ vCPU-hours on the virtual machine (about $300$ spherical runs and the Newtonian particle-mesh runs of Appendix~\ref{app:newton}); context compactions, which leave no usage record, and the scalar-field runs of Sec.~\ref{sec:3d} are not included. Verification: the validation ladders of Secs.~\ref{sec:1d} and \ref{sec:3d}, the convergence tests of Appendix~\ref{app:res}, and a separate pass by an AI agent, run from the run table and the log rather than from the draft, in which every number of the text was traced back to its source, followed by the author's review of its report. The author also used OpenAI's ChatGPT 6.1 Sol for a critical review of the manuscript and for assistance with revising the text. The complete, dated log of the programme, including failed attempts and corrected results, is public on the project site and archived with the data.

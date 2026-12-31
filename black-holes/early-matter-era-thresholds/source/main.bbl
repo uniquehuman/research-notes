@@ -1,0 +1,1186 @@
+%apsrev4-2.bst 2019-01-14 (MD) hand-edited version of apsrev4-1.bst
+%Control: key (0)
+%Control: author (8) initials jnrlst
+%Control: editor formatted (1) identically to author
+%Control: production of article title (0) allowed
+%Control: page (0) single
+%Control: year (1) truncated
+%Control: production of eprint (0) enabled
+\begin{thebibliography}{97}%
+\makeatletter
+\providecommand \@ifxundefined [1]{%
+ \@ifx{#1\undefined}
+}%
+\providecommand \@ifnum [1]{%
+ \ifnum #1\expandafter \@firstoftwo
+ \else \expandafter \@secondoftwo
+ \fi
+}%
+\providecommand \@ifx [1]{%
+ \ifx #1\expandafter \@firstoftwo
+ \else \expandafter \@secondoftwo
+ \fi
+}%
+\providecommand \natexlab [1]{#1}%
+\providecommand \enquote  [1]{``#1''}%
+\providecommand \bibnamefont  [1]{#1}%
+\providecommand \bibfnamefont [1]{#1}%
+\providecommand \citenamefont [1]{#1}%
+\providecommand \href@noop [0]{\@secondoftwo}%
+\providecommand \href [0]{\begingroup \@sanitize@url \@href}%
+\providecommand \@href[1]{\@@startlink{#1}\@@href}%
+\providecommand \@@href[1]{\endgroup#1\@@endlink}%
+\providecommand \@sanitize@url [0]{\catcode `\\12\catcode `\$12\catcode
+  `\&12\catcode `\#12\catcode `\^12\catcode `\_12\catcode `\%12\relax}%
+\providecommand \@@startlink[1]{}%
+\providecommand \@@endlink[0]{}%
+\providecommand \url  [0]{\begingroup\@sanitize@url \@url }%
+\providecommand \@url [1]{\endgroup\@href {#1}{\urlprefix }}%
+\providecommand \urlprefix  [0]{URL }%
+\providecommand \Eprint [0]{\href }%
+\providecommand \doibase [0]{https://doi.org/}%
+\providecommand \selectlanguage [0]{\@gobble}%
+\providecommand \bibinfo  [0]{\@secondoftwo}%
+\providecommand \bibfield  [0]{\@secondoftwo}%
+\providecommand \translation [1]{[#1]}%
+\providecommand \BibitemOpen [0]{}%
+\providecommand \bibitemStop [0]{}%
+\providecommand \bibitemNoStop [0]{.\EOS\space}%
+\providecommand \EOS [0]{\spacefactor3000\relax}%
+\providecommand \BibitemShut  [1]{\csname bibitem#1\endcsname}%
+\let\auto@bib@innerbib\@empty
+%</preamble>
+\bibitem [{\citenamefont {Carr}\ \emph {et~al.}(2026)\citenamefont {Carr},
+  \citenamefont {Iovino}, \citenamefont {Perna}, \citenamefont {Vaskonen},\
+  and\ \citenamefont {Veerm\"ae}}]{Carr2026review}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {B.}~\bibnamefont
+  {Carr}}, \bibinfo {author} {\bibfnamefont {A.~J.}\ \bibnamefont {Iovino}},
+  \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont {Perna}}, \bibinfo
+  {author} {\bibfnamefont {V.}~\bibnamefont {Vaskonen}},\ and\ \bibinfo
+  {author} {\bibfnamefont {H.}~\bibnamefont {Veerm\"ae}},\ }\bibfield  {title}
+  {\bibinfo {title} {Primordial black holes: constraints, potential evidence
+  and prospects},\ }\href {https://doi.org/10.1007/s40766-026-00080-z}
+  {\bibfield  {journal} {\bibinfo  {journal} {Riv. Nuovo Cimento}\ }\textbf
+  {\bibinfo {volume} {49}},\ \bibinfo {pages} {225} (\bibinfo {year} {2026})},\
+  \Eprint {https://arxiv.org/abs/2601.06024} {arXiv:2601.06024} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Carr}\ and\ \citenamefont
+  {K\"uhnel}(2022)}]{CarrKuhnel2022}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {B.}~\bibnamefont
+  {Carr}}\ and\ \bibinfo {author} {\bibfnamefont {F.}~\bibnamefont
+  {K\"uhnel}},\ }\bibfield  {title} {\bibinfo {title} {Primordial black holes
+  as dark matter candidates},\ }\href@noop {} {\bibfield  {journal} {\bibinfo
+  {journal} {SciPost Phys. Lect. Notes}\ }\textbf {\bibinfo {volume} {48}}
+  (\bibinfo {year} {2022})},\ \Eprint {https://arxiv.org/abs/2110.02821}
+  {arXiv:2110.02821} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Green}\ and\ \citenamefont
+  {Kavanagh}(2021)}]{GreenKavanagh2021}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.~M.}\ \bibnamefont
+  {Green}}\ and\ \bibinfo {author} {\bibfnamefont {B.~J.}\ \bibnamefont
+  {Kavanagh}},\ }\bibfield  {title} {\bibinfo {title} {Primordial black holes
+  as a dark matter candidate},\ }\href@noop {} {\bibfield  {journal} {\bibinfo
+  {journal} {J. Phys. G}\ }\textbf {\bibinfo {volume} {48}},\ \bibinfo {pages}
+  {043001} (\bibinfo {year} {2021})},\ \Eprint
+  {https://arxiv.org/abs/2007.10722} {arXiv:2007.10722} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Gorton}\ and\ \citenamefont
+  {Green}(2024)}]{GortonGreen2024}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Gorton}}\ and\ \bibinfo {author} {\bibfnamefont {A.~M.}\ \bibnamefont
+  {Green}},\ }\bibfield  {title} {\bibinfo {title} {How open is the
+  asteroid-mass primordial black hole window?},\ }\href@noop {} {\bibfield
+  {journal} {\bibinfo  {journal} {SciPost Phys.}\ }\textbf {\bibinfo {volume}
+  {17}},\ \bibinfo {pages} {032} (\bibinfo {year} {2024})},\ \Eprint
+  {https://arxiv.org/abs/2403.03839} {arXiv:2403.03839} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Montero-Camacho}\ \emph {et~al.}(2019)\citenamefont
+  {Montero-Camacho}, \citenamefont {Fang}, \citenamefont {Vasquez},
+  \citenamefont {Silva},\ and\ \citenamefont {Hirata}}]{MonteroCamacho2019}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {P.}~\bibnamefont
+  {Montero-Camacho}}, \bibinfo {author} {\bibfnamefont {X.}~\bibnamefont
+  {Fang}}, \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont {Vasquez}},
+  \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Silva}},\ and\ \bibinfo
+  {author} {\bibfnamefont {C.~M.}\ \bibnamefont {Hirata}},\ }\bibfield  {title}
+  {\bibinfo {title} {Revisiting constraints on asteroid-mass primordial black
+  holes as dark matter candidates},\ }\href@noop {} {\bibfield  {journal}
+  {\bibinfo  {journal} {JCAP}\ }\textbf {\bibinfo {volume} {2019}}\bibfield
+  {number} {\bibinfo  {number} { (08)},\ \bibinfo {pages} {031}},\ }\Eprint
+  {https://arxiv.org/abs/1906.05950} {arXiv:1906.05950} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Auffinger}(2023)}]{Auffinger2023}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
+  {Auffinger}},\ }\bibfield  {title} {\bibinfo {title} {Primordial black hole
+  constraints with {H}awking radiation---a review},\ }\href
+  {https://doi.org/10.1016/j.ppnp.2023.104040} {\bibfield  {journal} {\bibinfo
+  {journal} {Prog. Part. Nucl. Phys.}\ }\textbf {\bibinfo {volume} {131}},\
+  \bibinfo {pages} {104040} (\bibinfo {year} {2023})},\ \Eprint
+  {https://arxiv.org/abs/2206.02672} {arXiv:2206.02672} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {De~la Torre~Luque}\ \emph {et~al.}(2024)\citenamefont
+  {De~la Torre~Luque}, \citenamefont {Koechler},\ and\ \citenamefont
+  {Balaji}}]{DelaTorreLuque2024}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {P.}~\bibnamefont
+  {De~la Torre~Luque}}, \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
+  {Koechler}},\ and\ \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Balaji}},\ }\bibfield  {title} {\bibinfo {title} {Refining {G}alactic
+  primordial black hole evaporation constraints},\ }\href
+  {https://doi.org/10.1103/PhysRevD.110.123022} {\bibfield  {journal} {\bibinfo
+   {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {110}},\ \bibinfo
+  {pages} {123022} (\bibinfo {year} {2024})},\ \Eprint
+  {https://arxiv.org/abs/2406.11949} {arXiv:2406.11949} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Koechler}\ and\ \citenamefont {De~la
+  Torre~Luque}(2026)}]{Koechler2026}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
+  {Koechler}}\ and\ \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont {De~la
+  Torre~Luque}},\ }\href@noop {} {\bibinfo {title} {Constraining dark matter
+  using 20-year {INTEGRAL/IBIS} observations {I}: Primordial black holes}}
+  (\bibinfo {year} {2026}),\ \Eprint {https://arxiv.org/abs/2609.12044}
+  {arXiv:2609.12044} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Esser}\ \emph {et~al.}(2025)\citenamefont {Esser},
+  \citenamefont {Filion}, \citenamefont {De~Rijcke}, \citenamefont
+  {Kallivayalil}, \citenamefont {Richstein}, \citenamefont {Tinyakov},\ and\
+  \citenamefont {Wyse}}]{Esser2025}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {N.}~\bibnamefont
+  {Esser}}, \bibinfo {author} {\bibfnamefont {C.}~\bibnamefont {Filion}},
+  \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {De~Rijcke}}, \bibinfo
+  {author} {\bibfnamefont {N.}~\bibnamefont {Kallivayalil}}, \bibinfo {author}
+  {\bibfnamefont {H.}~\bibnamefont {Richstein}}, \bibinfo {author}
+  {\bibfnamefont {P.}~\bibnamefont {Tinyakov}},\ and\ \bibinfo {author}
+  {\bibfnamefont {R.~F.~G.}\ \bibnamefont {Wyse}},\ }\bibfield  {title}
+  {\bibinfo {title} {Constraints on asteroid-mass primordial black holes in
+  dwarf galaxies using {H}ubble {S}pace {T}elescope photometry},\ }\href@noop
+  {} {\bibfield  {journal} {\bibinfo  {journal} {Astron. Astrophys.}\ }\textbf
+  {\bibinfo {volume} {698}},\ \bibinfo {pages} {A290} (\bibinfo {year}
+  {2025})},\ \Eprint {https://arxiv.org/abs/2503.03352} {arXiv:2503.03352}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Gottlieb}\ \emph {et~al.}(2026)\citenamefont
+  {Gottlieb}, \citenamefont {Cantiello}, \citenamefont {Norton}, \citenamefont
+  {Van~Tilburg},\ and\ \citenamefont {Kleban}}]{Gottlieb2026}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {O.}~\bibnamefont
+  {Gottlieb}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Cantiello}},
+  \bibinfo {author} {\bibfnamefont {C.}~\bibnamefont {Norton}}, \bibinfo
+  {author} {\bibfnamefont {K.}~\bibnamefont {Van~Tilburg}},\ and\ \bibinfo
+  {author} {\bibfnamefont {M.}~\bibnamefont {Kleban}},\ }\href@noop {}
+  {\bibinfo {title} {The life and death of stars that capture primordial black
+  holes}} (\bibinfo {year} {2026}),\ \Eprint {https://arxiv.org/abs/2606.02700}
+  {arXiv:2606.02700} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Klipfel}\ \emph {et~al.}(2025)\citenamefont
+  {Klipfel}, \citenamefont {Fisher},\ and\ \citenamefont
+  {Kaiser}}]{Klipfel2025}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.~P.}\ \bibnamefont
+  {Klipfel}}, \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont {Fisher}},\
+  and\ \bibinfo {author} {\bibfnamefont {D.~I.}\ \bibnamefont {Kaiser}},\
+  }\bibfield  {title} {\bibinfo {title} {Hawking radiation signatures from
+  primordial black holes transiting the inner {S}olar {S}ystem: prospects for
+  detection},\ }\href {https://doi.org/10.1103/9jyp-24sw} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {112}},\
+  \bibinfo {pages} {103007} (\bibinfo {year} {2025})},\ \Eprint
+  {https://arxiv.org/abs/2506.14041} {arXiv:2506.14041} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Bhalla}\ \emph {et~al.}(2026)\citenamefont {Bhalla},
+  \citenamefont {Lehmann}, \citenamefont {Sinha},\ and\ \citenamefont
+  {Xu}}]{Bhalla2026}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {B.}~\bibnamefont
+  {Bhalla}}, \bibinfo {author} {\bibfnamefont {B.~V.}\ \bibnamefont {Lehmann}},
+  \bibinfo {author} {\bibfnamefont {K.}~\bibnamefont {Sinha}},\ and\ \bibinfo
+  {author} {\bibfnamefont {T.}~\bibnamefont {Xu}},\ }\bibfield  {title}
+  {\bibinfo {title} {Stochastic binary perturbations from fast compact
+  objects},\ }\href {https://doi.org/10.1103/k56g-tf9j} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {113}},\
+  \bibinfo {pages} {043040} (\bibinfo {year} {2026})},\ \Eprint
+  {https://arxiv.org/abs/2507.16894} {arXiv:2507.16894} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Zel'dovich}\ and\ \citenamefont
+  {Novikov}(1967)}]{ZeldovichNovikov1967}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Y.~B.}\ \bibnamefont
+  {Zel'dovich}}\ and\ \bibinfo {author} {\bibfnamefont {I.~D.}\ \bibnamefont
+  {Novikov}},\ }\bibfield  {title} {\bibinfo {title} {The hypothesis of cores
+  retarded during expansion and the hot cosmological model},\ }\href@noop {}
+  {\bibfield  {journal} {\bibinfo  {journal} {Sov. Astron.}\ }\textbf {\bibinfo
+  {volume} {10}},\ \bibinfo {pages} {602} (\bibinfo {year} {1967})},\ \bibinfo
+  {note} {[Astron. Zh. \textbf{43}, 758 (1966)]}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Dokuchaev}\ \emph {et~al.}(2026)\citenamefont
+  {Dokuchaev}, \citenamefont {Eroshenko}, \citenamefont {Nikulin},
+  \citenamefont {Postnov}, \citenamefont {Rubin},\ and\ \citenamefont
+  {Stasenko}}]{Dokuchaev2026}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {V.~I.}\ \bibnamefont
+  {Dokuchaev}}, \bibinfo {author} {\bibfnamefont {Y.~N.}\ \bibnamefont
+  {Eroshenko}}, \bibinfo {author} {\bibfnamefont {V.~V.}\ \bibnamefont
+  {Nikulin}}, \bibinfo {author} {\bibfnamefont {K.~A.}\ \bibnamefont
+  {Postnov}}, \bibinfo {author} {\bibfnamefont {S.~G.}\ \bibnamefont {Rubin}},\
+  and\ \bibinfo {author} {\bibfnamefont {V.~D.}\ \bibnamefont {Stasenko}},\
+  }\href@noop {} {\bibinfo {title} {Primordial black holes}} (\bibinfo {year}
+  {2026}),\ \Eprint {https://arxiv.org/abs/2610.10750} {arXiv:2610.10750
+  [astro-ph.CO]} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Hawking}(1971)}]{Hawking1971}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.~W.}\ \bibnamefont
+  {Hawking}},\ }\bibfield  {title} {\bibinfo {title} {Gravitationally collapsed
+  objects of very low mass},\ }\href {https://doi.org/10.1093/mnras/152.1.75}
+  {\bibfield  {journal} {\bibinfo  {journal} {Mon. Not. R. Astron. Soc.}\
+  }\textbf {\bibinfo {volume} {152}},\ \bibinfo {pages} {75} (\bibinfo {year}
+  {1971})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Carr}\ and\ \citenamefont
+  {Hawking}(1974)}]{CarrHawking1974}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {B.~J.}\ \bibnamefont
+  {Carr}}\ and\ \bibinfo {author} {\bibfnamefont {S.~W.}\ \bibnamefont
+  {Hawking}},\ }\bibfield  {title} {\bibinfo {title} {Black holes in the early
+  {U}niverse},\ }\href {https://doi.org/10.1093/mnras/168.2.399} {\bibfield
+  {journal} {\bibinfo  {journal} {Mon. Not. R. Astron. Soc.}\ }\textbf
+  {\bibinfo {volume} {168}},\ \bibinfo {pages} {399} (\bibinfo {year}
+  {1974})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Carr}(1975)}]{Carr1975}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {B.~J.}\ \bibnamefont
+  {Carr}},\ }\bibfield  {title} {\bibinfo {title} {The primordial black hole
+  mass spectrum},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal}
+  {Astrophys. J.}\ }\textbf {\bibinfo {volume} {201}},\ \bibinfo {pages} {1}
+  (\bibinfo {year} {1975})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Nadezhin}\ \emph {et~al.}(1978)\citenamefont
+  {Nadezhin}, \citenamefont {Novikov},\ and\ \citenamefont
+  {Polnarev}}]{Nadezhin1978}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.~K.}\ \bibnamefont
+  {Nadezhin}}, \bibinfo {author} {\bibfnamefont {I.~D.}\ \bibnamefont
+  {Novikov}},\ and\ \bibinfo {author} {\bibfnamefont {A.~G.}\ \bibnamefont
+  {Polnarev}},\ }\bibfield  {title} {\bibinfo {title} {The hydrodynamics of
+  primordial black hole formation},\ }\href@noop {} {\bibfield  {journal}
+  {\bibinfo  {journal} {Sov. Astron.}\ }\textbf {\bibinfo {volume} {22}},\
+  \bibinfo {pages} {129} (\bibinfo {year} {1978})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Polnarev}\ and\ \citenamefont
+  {Musco}(2007)}]{PolnarevMusco2007}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.~G.}\ \bibnamefont
+  {Polnarev}}\ and\ \bibinfo {author} {\bibfnamefont {I.}~\bibnamefont
+  {Musco}},\ }\bibfield  {title} {\bibinfo {title} {Curvature profiles as
+  initial conditions for primordial black hole formation},\ }\href
+  {https://doi.org/10.1088/0264-9381/24/6/003} {\bibfield  {journal} {\bibinfo
+  {journal} {Class. Quantum Grav.}\ }\textbf {\bibinfo {volume} {24}},\
+  \bibinfo {pages} {1405} (\bibinfo {year} {2007})},\ \Eprint
+  {https://arxiv.org/abs/gr-qc/0605122} {arXiv:gr-qc/0605122} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Khlopov}\ and\ \citenamefont
+  {Polnarev}(1980)}]{KhlopovPolnarev1980}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.~Y.}\ \bibnamefont
+  {Khlopov}}\ and\ \bibinfo {author} {\bibfnamefont {A.~G.}\ \bibnamefont
+  {Polnarev}},\ }\bibfield  {title} {\bibinfo {title} {Primordial black holes
+  as a cosmological test of grand unification},\ }\href@noop {} {\bibfield
+  {journal} {\bibinfo  {journal} {Phys. Lett. B}\ }\textbf {\bibinfo {volume}
+  {97}},\ \bibinfo {pages} {383} (\bibinfo {year} {1980})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Polnarev}\ and\ \citenamefont
+  {Khlopov}(1981)}]{PolnarevKhlopov1981}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.~G.}\ \bibnamefont
+  {Polnarev}}\ and\ \bibinfo {author} {\bibfnamefont {M.~Y.}\ \bibnamefont
+  {Khlopov}},\ }\bibfield  {title} {\bibinfo {title} {Primordial black holes
+  and the era of superheavy particle dominance in the early {U}niverse},\
+  }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Sov. Astron.}\
+  }\textbf {\bibinfo {volume} {25}},\ \bibinfo {pages} {406} (\bibinfo {year}
+  {1981})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Polnarev}\ and\ \citenamefont
+  {Khlopov}(1982)}]{PolnarevKhlopov1982}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.~G.}\ \bibnamefont
+  {Polnarev}}\ and\ \bibinfo {author} {\bibfnamefont {M.~Y.}\ \bibnamefont
+  {Khlopov}},\ }\bibfield  {title} {\bibinfo {title} {Dustlike stages in the
+  early {U}niverse and constraints on the primordial black-hole spectrum},\
+  }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Sov. Astron.}\
+  }\textbf {\bibinfo {volume} {26}},\ \bibinfo {pages} {391} (\bibinfo {year}
+  {1982})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Polnarev}\ and\ \citenamefont
+  {Khlopov}(1985)}]{PolnarevKhlopov1985}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.~G.}\ \bibnamefont
+  {Polnarev}}\ and\ \bibinfo {author} {\bibfnamefont {M.~Y.}\ \bibnamefont
+  {Khlopov}},\ }\bibfield  {title} {\bibinfo {title} {Cosmology, primordial
+  black holes, and supermassive particles},\ }\href@noop {} {\bibfield
+  {journal} {\bibinfo  {journal} {Sov. Phys. Usp.}\ }\textbf {\bibinfo {volume}
+  {28}},\ \bibinfo {pages} {213} (\bibinfo {year} {1985})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Kalashnikov}\ and\ \citenamefont
+  {Khlopov}(1983)}]{KalashnikovKhlopov1983}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {O.~K.}\ \bibnamefont
+  {Kalashnikov}}\ and\ \bibinfo {author} {\bibfnamefont {M.~Y.}\ \bibnamefont
+  {Khlopov}},\ }\bibfield  {title} {\bibinfo {title} {On the possibility of
+  checking the cosmology of asymptotically free {SU(5)} theory},\ }\href
+  {https://doi.org/10.1016/0370-2693(83)90281-2} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Lett. B}\ }\textbf {\bibinfo {volume} {127}},\
+  \bibinfo {pages} {407} (\bibinfo {year} {1983})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Khlopov}\ \emph {et~al.}(1985)\citenamefont
+  {Khlopov}, \citenamefont {Malomed},\ and\ \citenamefont
+  {Zel'dovich}}]{KhlopovMalomedZeldovich1985}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.~Y.}\ \bibnamefont
+  {Khlopov}}, \bibinfo {author} {\bibfnamefont {B.~A.}\ \bibnamefont
+  {Malomed}},\ and\ \bibinfo {author} {\bibfnamefont {Y.~B.}\ \bibnamefont
+  {Zel'dovich}},\ }\bibfield  {title} {\bibinfo {title} {Gravitational
+  instability of scalar fields and formation of primordial black holes},\
+  }\href {https://doi.org/10.1093/mnras/215.4.575} {\bibfield  {journal}
+  {\bibinfo  {journal} {Mon. Not. R. Astron. Soc.}\ }\textbf {\bibinfo {volume}
+  {215}},\ \bibinfo {pages} {575} (\bibinfo {year} {1985})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Khlopov}(2010)}]{Khlopov2010review}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.~Y.}\ \bibnamefont
+  {Khlopov}},\ }\bibfield  {title} {\bibinfo {title} {Primordial black holes},\
+  }\href {https://doi.org/10.1088/1674-4527/10/6/001} {\bibfield  {journal}
+  {\bibinfo  {journal} {Res. Astron. Astrophys.}\ }\textbf {\bibinfo {volume}
+  {10}},\ \bibinfo {pages} {495} (\bibinfo {year} {2010})},\ \Eprint
+  {https://arxiv.org/abs/0801.0116} {arXiv:0801.0116} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Kadnikov}\ \emph {et~al.}(1989)\citenamefont
+  {Kadnikov}, \citenamefont {Maslyankin},\ and\ \citenamefont
+  {Khlopov}}]{Kadnikov1989}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.~F.}\ \bibnamefont
+  {Kadnikov}}, \bibinfo {author} {\bibfnamefont {V.~I.}\ \bibnamefont
+  {Maslyankin}},\ and\ \bibinfo {author} {\bibfnamefont {M.~Y.}\ \bibnamefont
+  {Khlopov}},\ }\bibfield  {title} {\bibinfo {title} {Modelling of evolution of
+  quasi-stellar systems, formed by particles and antiparticles in early
+  {U}niverse},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal}
+  {Astrofizika}\ }\textbf {\bibinfo {volume} {31}},\ \bibinfo {pages} {177}
+  (\bibinfo {year} {1989})},\ \bibinfo {note} {[Astrophysics \textbf{31}, 523
+  (1990)]}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Khlopov}(2024)}]{Khlopov2024review}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Khlopov}},\ }\bibfield  {title} {\bibinfo {title} {Primordial black hole
+  messenger of dark {U}niverse},\ }\href {https://doi.org/10.3390/sym16111487}
+  {\bibfield  {journal} {\bibinfo  {journal} {Symmetry}\ }\textbf {\bibinfo
+  {volume} {16}},\ \bibinfo {pages} {1487} (\bibinfo {year}
+  {2024})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Harada}\ \emph {et~al.}(2016)\citenamefont {Harada},
+  \citenamefont {Yoo}, \citenamefont {Kohri}, \citenamefont {Nakao},\ and\
+  \citenamefont {Jhingan}}]{Harada2016}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {T.}~\bibnamefont
+  {Harada}}, \bibinfo {author} {\bibfnamefont {C.-M.}\ \bibnamefont {Yoo}},
+  \bibinfo {author} {\bibfnamefont {K.}~\bibnamefont {Kohri}}, \bibinfo
+  {author} {\bibfnamefont {K.-i.}\ \bibnamefont {Nakao}},\ and\ \bibinfo
+  {author} {\bibfnamefont {S.}~\bibnamefont {Jhingan}},\ }\bibfield  {title}
+  {\bibinfo {title} {Primordial black hole formation in the matter-dominated
+  phase of the {U}niverse},\ }\href
+  {https://doi.org/10.3847/1538-4357/833/1/61} {\bibfield  {journal} {\bibinfo
+  {journal} {Astrophys. J.}\ }\textbf {\bibinfo {volume} {833}},\ \bibinfo
+  {pages} {61} (\bibinfo {year} {2016})},\ \Eprint
+  {https://arxiv.org/abs/1609.01588} {arXiv:1609.01588} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Kokubu}\ \emph {et~al.}(2018)\citenamefont {Kokubu},
+  \citenamefont {Kyutoku}, \citenamefont {Kohri},\ and\ \citenamefont
+  {Harada}}]{Kokubu2018}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {T.}~\bibnamefont
+  {Kokubu}}, \bibinfo {author} {\bibfnamefont {K.}~\bibnamefont {Kyutoku}},
+  \bibinfo {author} {\bibfnamefont {K.}~\bibnamefont {Kohri}},\ and\ \bibinfo
+  {author} {\bibfnamefont {T.}~\bibnamefont {Harada}},\ }\bibfield  {title}
+  {\bibinfo {title} {Effect of inhomogeneity on primordial black hole formation
+  in the matter dominated era},\ }\href@noop {} {\bibfield  {journal} {\bibinfo
+   {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {98}},\ \bibinfo
+  {pages} {123024} (\bibinfo {year} {2018})},\ \Eprint
+  {https://arxiv.org/abs/1810.03490} {arXiv:1810.03490} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Harada}\ \emph {et~al.}(2023)\citenamefont {Harada},
+  \citenamefont {Kohri}, \citenamefont {Sasaki}, \citenamefont {Terada},\ and\
+  \citenamefont {Yoo}}]{Harada2023}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {T.}~\bibnamefont
+  {Harada}}, \bibinfo {author} {\bibfnamefont {K.}~\bibnamefont {Kohri}},
+  \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Sasaki}}, \bibinfo
+  {author} {\bibfnamefont {T.}~\bibnamefont {Terada}},\ and\ \bibinfo {author}
+  {\bibfnamefont {C.-M.}\ \bibnamefont {Yoo}},\ }\bibfield  {title} {\bibinfo
+  {title} {Threshold of primordial black hole formation against velocity
+  dispersion in matter-dominated era},\ }\href@noop {} {\bibfield  {journal}
+  {\bibinfo  {journal} {JCAP}\ }\textbf {\bibinfo {volume} {2023}}\bibfield
+  {number} {\bibinfo  {number} { (02)},\ \bibinfo {pages} {038}},\ }\Eprint
+  {https://arxiv.org/abs/2211.13950} {arXiv:2211.13950} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Harada}(2024)}]{Harada2024review}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {T.}~\bibnamefont
+  {Harada}},\ }\href@noop {} {\bibinfo {title} {Primordial black holes:
+  formation, spin and type {II}}} (\bibinfo {year} {2024}),\ \Eprint
+  {https://arxiv.org/abs/2409.01934} {arXiv:2409.01934} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Harada}\ \emph {et~al.}(2017)\citenamefont {Harada},
+  \citenamefont {Yoo}, \citenamefont {Kohri},\ and\ \citenamefont
+  {Nakao}}]{Harada2017spin}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {T.}~\bibnamefont
+  {Harada}}, \bibinfo {author} {\bibfnamefont {C.-M.}\ \bibnamefont {Yoo}},
+  \bibinfo {author} {\bibfnamefont {K.}~\bibnamefont {Kohri}},\ and\ \bibinfo
+  {author} {\bibfnamefont {K.-I.}\ \bibnamefont {Nakao}},\ }\bibfield  {title}
+  {\bibinfo {title} {Spins of primordial black holes formed in the
+  matter-dominated phase of the {U}niverse},\ }\href@noop {} {\bibfield
+  {journal} {\bibinfo  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume}
+  {96}},\ \bibinfo {pages} {083517} (\bibinfo {year} {2017})},\ \Eprint
+  {https://arxiv.org/abs/1707.03595} {arXiv:1707.03595} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Saito}\ \emph {et~al.}(2024)\citenamefont {Saito},
+  \citenamefont {Harada}, \citenamefont {Koga},\ and\ \citenamefont
+  {Yoo}}]{Saito2024}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.}~\bibnamefont
+  {Saito}}, \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont {Harada}},
+  \bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont {Koga}},\ and\ \bibinfo
+  {author} {\bibfnamefont {C.-M.}\ \bibnamefont {Yoo}},\ }\bibfield  {title}
+  {\bibinfo {title} {Revisiting spins of primordial black holes in a
+  matter-dominated era based on peak theory},\ }\href@noop {} {\bibfield
+  {journal} {\bibinfo  {journal} {JCAP}\ }\textbf {\bibinfo {volume}
+  {2024}}\bibfield  {number} {\bibinfo  {number} { (11)},\ \bibinfo {pages}
+  {064}},\ }\Eprint {https://arxiv.org/abs/2409.00435} {arXiv:2409.00435}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Ye}\ \emph {et~al.}(2025)\citenamefont {Ye},
+  \citenamefont {Gong}, \citenamefont {Harada}, \citenamefont {Kang},
+  \citenamefont {Kohri}, \citenamefont {Saito},\ and\ \citenamefont
+  {Yoo}}]{Ye2025}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {W.}~\bibnamefont
+  {Ye}}, \bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont {Gong}}, \bibinfo
+  {author} {\bibfnamefont {T.}~\bibnamefont {Harada}}, \bibinfo {author}
+  {\bibfnamefont {Z.}~\bibnamefont {Kang}}, \bibinfo {author} {\bibfnamefont
+  {K.}~\bibnamefont {Kohri}}, \bibinfo {author} {\bibfnamefont
+  {D.}~\bibnamefont {Saito}},\ and\ \bibinfo {author} {\bibfnamefont {C.-M.}\
+  \bibnamefont {Yoo}},\ }\bibfield  {title} {\bibinfo {title} {Primordial black
+  hole formation and spin in matter domination revisited},\ }\href@noop {}
+  {\bibfield  {journal} {\bibinfo  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo
+  {volume} {112}},\ \bibinfo {pages} {103524} (\bibinfo {year} {2025})},\
+  \Eprint {https://arxiv.org/abs/2508.10070} {arXiv:2508.10070} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Carr}\ \emph
+  {et~al.}(2017{\natexlab{a}})\citenamefont {Carr}, \citenamefont {Tenkanen},\
+  and\ \citenamefont {Vaskonen}}]{CarrTenkanenVaskonen2017}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {B.}~\bibnamefont
+  {Carr}}, \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont {Tenkanen}},\
+  and\ \bibinfo {author} {\bibfnamefont {V.}~\bibnamefont {Vaskonen}},\
+  }\bibfield  {title} {\bibinfo {title} {Primordial black holes from inflaton
+  and spectator field perturbations in a matter-dominated era},\ }\href
+  {https://doi.org/10.1103/PhysRevD.96.063507} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {96}},\ \bibinfo
+  {pages} {063507} (\bibinfo {year} {2017}{\natexlab{a}})},\ \Eprint
+  {https://arxiv.org/abs/1706.03746} {arXiv:1706.03746} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Yoo}\ \emph {et~al.}(2026)\citenamefont {Yoo},
+  \citenamefont {Escriv\`a}, \citenamefont {Harada},\ and\ \citenamefont
+  {Kohri}}]{Yoo2026}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {C.-M.}\ \bibnamefont
+  {Yoo}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Escriv\`a}},
+  \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont {Harada}},\ and\ \bibinfo
+  {author} {\bibfnamefont {K.}~\bibnamefont {Kohri}},\ }\href@noop {} {\bibinfo
+  {title} {Simulation of {PBH} formation in a matter-dominated universe}}
+  (\bibinfo {year} {2026}),\ \Eprint {https://arxiv.org/abs/2609.14218}
+  {arXiv:2609.14218 [gr-qc]} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Munoz}\ \emph {et~al.}(2026)\citenamefont {Munoz},
+  \citenamefont {Byrnes}, \citenamefont {Bruni},\ and\ \citenamefont
+  {Hawke}}]{Munoz2026}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {R.~L.}\ \bibnamefont
+  {Munoz}}, \bibinfo {author} {\bibfnamefont {C.~T.}\ \bibnamefont {Byrnes}},
+  \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Bruni}},\ and\ \bibinfo
+  {author} {\bibfnamefont {I.}~\bibnamefont {Hawke}},\ }\href@noop {} {\bibinfo
+  {title} {Simulating dust collapse: the impact of gauge choices on primordial
+  black hole formation}} (\bibinfo {year} {2026}),\ \Eprint
+  {https://arxiv.org/abs/2610.23218} {arXiv:2610.23218} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Galoppo}\ \emph {et~al.}(2026)\citenamefont
+  {Galoppo}, \citenamefont {Bruni},\ and\ \citenamefont
+  {Harada}}]{Galoppo2026}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Galoppo}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Bruni}},\
+  and\ \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont {Harada}},\
+  }\href@noop {} {\bibinfo {title} {Supermassive black hole seeds from direct
+  collapse of {CDM}-curvature peaks}} (\bibinfo {year} {2026}),\ \Eprint
+  {https://arxiv.org/abs/2605.30145} {arXiv:2605.30145} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Harada}\ and\ \citenamefont
+  {Jhingan}(2016)}]{HaradaJhingan2016}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {T.}~\bibnamefont
+  {Harada}}\ and\ \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Jhingan}},\ }\bibfield  {title} {\bibinfo {title} {Spherical and
+  nonspherical models of primordial black hole formation: exact solutions},\
+  }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Prog. Theor. Exp.
+  Phys.}\ }\textbf {\bibinfo {volume} {2016}},\ \bibinfo {pages} {093E04}
+  (\bibinfo {year} {2016})},\ \Eprint {https://arxiv.org/abs/1512.08639}
+  {arXiv:1512.08639} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Smith}(2026)}]{Smith2026}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Smith}},\ }\href@noop {} {\bibinfo {title} {Shell crossing and the dynamical
+  formation of thin shells in the collapse of self-gravitating relativistic
+  dust}} (\bibinfo {year} {2026}),\ \Eprint {https://arxiv.org/abs/2611.22970}
+  {arXiv:2611.22970 [gr-qc]} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Rein}\ \emph {et~al.}(1998)\citenamefont {Rein},
+  \citenamefont {Rendall},\ and\ \citenamefont
+  {Schaeffer}}]{ReinRendallSchaeffer1998}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {G.}~\bibnamefont
+  {Rein}}, \bibinfo {author} {\bibfnamefont {A.~D.}\ \bibnamefont {Rendall}},\
+  and\ \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Schaeffer}},\
+  }\bibfield  {title} {\bibinfo {title} {Critical collapse of collisionless
+  matter: a numerical investigation},\ }\href@noop {} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {58}},\
+  \bibinfo {pages} {044007} (\bibinfo {year} {1998})},\ \Eprint
+  {https://arxiv.org/abs/gr-qc/9804040} {arXiv:gr-qc/9804040} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Olabarrieta}\ and\ \citenamefont
+  {Choptuik}(2002)}]{OlabarrietaChoptuik2002}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {I.}~\bibnamefont
+  {Olabarrieta}}\ and\ \bibinfo {author} {\bibfnamefont {M.~W.}\ \bibnamefont
+  {Choptuik}},\ }\bibfield  {title} {\bibinfo {title} {Critical phenomena at
+  the threshold of black hole formation for collisionless matter in spherical
+  symmetry},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Phys.
+  Rev. D}\ }\textbf {\bibinfo {volume} {65}},\ \bibinfo {pages} {024007}
+  (\bibinfo {year} {2002})},\ \Eprint {https://arxiv.org/abs/gr-qc/0107076}
+  {arXiv:gr-qc/0107076} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Andr\'easson}\ and\ \citenamefont
+  {Rein}(2006)}]{AndreassonRein2006}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.}~\bibnamefont
+  {Andr\'easson}}\ and\ \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont
+  {Rein}},\ }\bibfield  {title} {\bibinfo {title} {A numerical investigation of
+  the stability of steady states and critical phenomena for the spherically
+  symmetric {E}instein--{V}lasov system},\ }\href@noop {} {\bibfield  {journal}
+  {\bibinfo  {journal} {Class. Quantum Grav.}\ }\textbf {\bibinfo {volume}
+  {23}},\ \bibinfo {pages} {3659} (\bibinfo {year} {2006})},\ \Eprint
+  {https://arxiv.org/abs/gr-qc/0601112} {arXiv:gr-qc/0601112} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Andr\'easson}(2011)}]{Andreasson2011}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.}~\bibnamefont
+  {Andr\'easson}},\ }\bibfield  {title} {\bibinfo {title} {The
+  {E}instein--{V}lasov system/kinetic theory},\ }\href@noop {} {\bibfield
+  {journal} {\bibinfo  {journal} {Living Rev. Relativ.}\ }\textbf {\bibinfo
+  {volume} {14}},\ \bibinfo {pages} {4} (\bibinfo {year} {2011})},\ \Eprint
+  {https://arxiv.org/abs/1106.1367} {arXiv:1106.1367} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Shapiro}\ and\ \citenamefont
+  {Teukolsky}(1991)}]{ShapiroTeukolsky1991}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.~L.}\ \bibnamefont
+  {Shapiro}}\ and\ \bibinfo {author} {\bibfnamefont {S.~A.}\ \bibnamefont
+  {Teukolsky}},\ }\bibfield  {title} {\bibinfo {title} {Formation of naked
+  singularities: the violation of cosmic censorship},\ }\href@noop {}
+  {\bibfield  {journal} {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf
+  {\bibinfo {volume} {66}},\ \bibinfo {pages} {994} (\bibinfo {year}
+  {1991})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Yoo}\ \emph {et~al.}(2017)\citenamefont {Yoo},
+  \citenamefont {Harada},\ and\ \citenamefont {Okawa}}]{YooHaradaOkawa2017}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {C.-M.}\ \bibnamefont
+  {Yoo}}, \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont {Harada}},\ and\
+  \bibinfo {author} {\bibfnamefont {H.}~\bibnamefont {Okawa}},\ }\bibfield
+  {title} {\bibinfo {title} {{3D} simulation of spindle gravitational collapse
+  of a collisionless particle system},\ }\href@noop {} {\bibfield  {journal}
+  {\bibinfo  {journal} {Class. Quantum Grav.}\ }\textbf {\bibinfo {volume}
+  {34}},\ \bibinfo {pages} {105010} (\bibinfo {year} {2017})},\ \Eprint
+  {https://arxiv.org/abs/1611.07906} {arXiv:1611.07906} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {East}(2019)}]{East2019}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {W.~E.}\ \bibnamefont
+  {East}},\ }\bibfield  {title} {\bibinfo {title} {Cosmic censorship upheld in
+  spheroidal collapse of collisionless matter},\ }\href@noop {} {\bibfield
+  {journal} {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo
+  {volume} {122}},\ \bibinfo {pages} {231103} (\bibinfo {year} {2019})},\
+  \Eprint {https://arxiv.org/abs/1901.04498} {arXiv:1901.04498} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Wu}\ and\ \citenamefont {Most}(2026)}]{WuMost2026}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
+  {Wu}}\ and\ \bibinfo {author} {\bibfnamefont {E.~R.}\ \bibnamefont {Most}},\
+  }\href@noop {} {\bibinfo {title} {Numerical-relativity particle-in-cell
+  simulations: self-gravitating collisionless matter in dynamical spacetimes}}
+  (\bibinfo {year} {2026}),\ \Eprint {https://arxiv.org/abs/2611.12831}
+  {arXiv:2611.12831 [gr-qc]} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Escriv\`a}\ \emph {et~al.}(2026)\citenamefont
+  {Escriv\`a}, \citenamefont {Harada}, \citenamefont {Kohri}, \citenamefont
+  {Terada},\ and\ \citenamefont {Yoo}}]{Escriva2026nbody}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Escriv\`a}}, \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont {Harada}},
+  \bibinfo {author} {\bibfnamefont {K.}~\bibnamefont {Kohri}}, \bibinfo
+  {author} {\bibfnamefont {T.}~\bibnamefont {Terada}},\ and\ \bibinfo {author}
+  {\bibfnamefont {C.-M.}\ \bibnamefont {Yoo}},\ }\bibfield  {title} {\bibinfo
+  {title} {Gravitational wave emission from nonspherical collapse in an early
+  matter-dominated era using {N}-body simulations},\ }\href@noop {} {\bibfield
+  {journal} {\bibinfo  {journal} {JCAP}\ }\textbf {\bibinfo {volume}
+  {2026}}\bibfield  {number} {\bibinfo  {number} { (10)},\ \bibinfo {pages}
+  {017}},\ }\Eprint {https://arxiv.org/abs/2605.04487} {arXiv:2605.04487}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {de~Jong}\ \emph {et~al.}(2022)\citenamefont
+  {de~Jong}, \citenamefont {Aurrekoetxea},\ and\ \citenamefont
+  {Lim}}]{deJong2022}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {E.}~\bibnamefont
+  {de~Jong}}, \bibinfo {author} {\bibfnamefont {J.~C.}\ \bibnamefont
+  {Aurrekoetxea}},\ and\ \bibinfo {author} {\bibfnamefont {E.~A.}\ \bibnamefont
+  {Lim}},\ }\bibfield  {title} {\bibinfo {title} {Primordial black hole
+  formation with full numerical relativity},\ }\href@noop {} {\bibfield
+  {journal} {\bibinfo  {journal} {JCAP}\ }\textbf {\bibinfo {volume}
+  {2022}}\bibfield  {number} {\bibinfo  {number} { (03)},\ \bibinfo {pages}
+  {029}},\ }\Eprint {https://arxiv.org/abs/2109.04896} {arXiv:2109.04896}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {de~Jong}\ \emph {et~al.}(2023)\citenamefont
+  {de~Jong}, \citenamefont {Aurrekoetxea}, \citenamefont {Lim},\ and\
+  \citenamefont {Fran\c{c}a}}]{deJong2023}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {E.}~\bibnamefont
+  {de~Jong}}, \bibinfo {author} {\bibfnamefont {J.~C.}\ \bibnamefont
+  {Aurrekoetxea}}, \bibinfo {author} {\bibfnamefont {E.~A.}\ \bibnamefont
+  {Lim}},\ and\ \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont
+  {Fran\c{c}a}},\ }\href@noop {} {\bibinfo {title} {Spinning primordial black
+  holes formed during a matter-dominated era}} (\bibinfo {year} {2023}),\
+  \Eprint {https://arxiv.org/abs/2306.11810} {arXiv:2306.11810} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Milligan}\ \emph {et~al.}(2025)\citenamefont
+  {Milligan}, \citenamefont {Padilla}, \citenamefont {Mulryne},\ and\
+  \citenamefont {Hidalgo}}]{Milligan2025}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {E.}~\bibnamefont
+  {Milligan}}, \bibinfo {author} {\bibfnamefont {L.~E.}\ \bibnamefont
+  {Padilla}}, \bibinfo {author} {\bibfnamefont {D.~J.}\ \bibnamefont
+  {Mulryne}},\ and\ \bibinfo {author} {\bibfnamefont {J.~C.}\ \bibnamefont
+  {Hidalgo}},\ }\bibfield  {title} {\bibinfo {title} {Primordial black hole
+  formation in a scalar field dominated universe},\ }\href@noop {} {\bibfield
+  {journal} {\bibinfo  {journal} {JCAP}\ }\textbf {\bibinfo {volume}
+  {2025}}\bibfield  {number} {\bibinfo  {number} { (10)},\ \bibinfo {pages}
+  {025}},\ }\Eprint {https://arxiv.org/abs/2504.02600} {arXiv:2504.02600}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Padilla}\ \emph {et~al.}(2022)\citenamefont
+  {Padilla}, \citenamefont {Hidalgo},\ and\ \citenamefont
+  {Malik}}]{Padilla2022}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {L.~E.}\ \bibnamefont
+  {Padilla}}, \bibinfo {author} {\bibfnamefont {J.~C.}\ \bibnamefont
+  {Hidalgo}},\ and\ \bibinfo {author} {\bibfnamefont {K.~A.}\ \bibnamefont
+  {Malik}},\ }\bibfield  {title} {\bibinfo {title} {A new mechanism for
+  primordial black hole formation during reheating},\ }\href@noop {} {\bibfield
+   {journal} {\bibinfo  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume}
+  {106}},\ \bibinfo {pages} {023519} (\bibinfo {year} {2022})},\ \Eprint
+  {https://arxiv.org/abs/2110.14584} {arXiv:2110.14584} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Padilla}\ \emph {et~al.}(2024)\citenamefont
+  {Padilla}, \citenamefont {Hidalgo}, \citenamefont {Gomez-Aguilar},
+  \citenamefont {Malik},\ and\ \citenamefont {German}}]{Padilla2024review}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {L.~E.}\ \bibnamefont
+  {Padilla}}, \bibinfo {author} {\bibfnamefont {J.~C.}\ \bibnamefont
+  {Hidalgo}}, \bibinfo {author} {\bibfnamefont {T.~D.}\ \bibnamefont
+  {Gomez-Aguilar}}, \bibinfo {author} {\bibfnamefont {K.~A.}\ \bibnamefont
+  {Malik}},\ and\ \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont
+  {German}},\ }\bibfield  {title} {\bibinfo {title} {Primordial black hole
+  formation during slow-reheating: a review},\ }\href
+  {https://doi.org/10.3389/fspas.2024.1361399} {\bibfield  {journal} {\bibinfo
+  {journal} {Front. Astron. Space Sci.}\ }\textbf {\bibinfo {volume} {11}},\
+  \bibinfo {pages} {1361399} (\bibinfo {year} {2024})},\ \Eprint
+  {https://arxiv.org/abs/2402.03542} {arXiv:2402.03542} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Mocz}\ \emph {et~al.}(2018)\citenamefont {Mocz},
+  \citenamefont {Lancaster}, \citenamefont {Fialkov}, \citenamefont {Becerra},\
+  and\ \citenamefont {Chavanis}}]{Mocz2018}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {P.}~\bibnamefont
+  {Mocz}}, \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont {Lancaster}},
+  \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Fialkov}}, \bibinfo
+  {author} {\bibfnamefont {F.}~\bibnamefont {Becerra}},\ and\ \bibinfo {author}
+  {\bibfnamefont {P.-H.}\ \bibnamefont {Chavanis}},\ }\bibfield  {title}
+  {\bibinfo {title} {On the {S}chr\"odinger--{P}oisson--{V}lasov--{P}oisson
+  correspondence},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal}
+  {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {97}},\ \bibinfo {pages} {083519}
+  (\bibinfo {year} {2018})},\ \Eprint {https://arxiv.org/abs/1801.03507}
+  {arXiv:1801.03507} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Kaup}(1968)}]{Kaup1968}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.~J.}\ \bibnamefont
+  {Kaup}},\ }\bibfield  {title} {\bibinfo {title} {{K}lein--{G}ordon geon},\
+  }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Phys. Rev.}\
+  }\textbf {\bibinfo {volume} {172}},\ \bibinfo {pages} {1331} (\bibinfo {year}
+  {1968})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Sheth}\ \emph {et~al.}(2001)\citenamefont {Sheth},
+  \citenamefont {Mo},\ and\ \citenamefont {Tormen}}]{ShethMoTormen2001}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {R.~K.}\ \bibnamefont
+  {Sheth}}, \bibinfo {author} {\bibfnamefont {H.~J.}\ \bibnamefont {Mo}},\ and\
+  \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont {Tormen}},\ }\bibfield
+  {title} {\bibinfo {title} {Ellipsoidal collapse and an improved model for the
+  number and spatial distribution of dark matter haloes},\ }\href@noop {}
+  {\bibfield  {journal} {\bibinfo  {journal} {Mon. Not. R. Astron. Soc.}\
+  }\textbf {\bibinfo {volume} {323}},\ \bibinfo {pages} {1} (\bibinfo {year}
+  {2001})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Bond}\ and\ \citenamefont
+  {Myers}(1996)}]{BondMyers1996}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.~R.}\ \bibnamefont
+  {Bond}}\ and\ \bibinfo {author} {\bibfnamefont {S.~T.}\ \bibnamefont
+  {Myers}},\ }\bibfield  {title} {\bibinfo {title} {The hierarchical peak patch
+  picture of cosmic catalogs. {I}. {A}lgorithms},\ }\href@noop {} {\bibfield
+  {journal} {\bibinfo  {journal} {Astrophys. J. Suppl.}\ }\textbf {\bibinfo
+  {volume} {103}},\ \bibinfo {pages} {1} (\bibinfo {year} {1996})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Ebrahimian}\ \emph {et~al.}(2025)\citenamefont
+  {Ebrahimian}, \citenamefont {Abolhasani},\ and\ \citenamefont
+  {Mirbabayi}}]{Ebrahimian2025}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {E.}~\bibnamefont
+  {Ebrahimian}}, \bibinfo {author} {\bibfnamefont {A.~A.}\ \bibnamefont
+  {Abolhasani}},\ and\ \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Mirbabayi}},\ }\href@noop {} {\bibinfo {title} {Primordial black hole
+  formation in matter domination}} (\bibinfo {year} {2025}),\ \Eprint
+  {https://arxiv.org/abs/2507.18312} {arXiv:2507.18312} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Bardeen}\ \emph {et~al.}(1986)\citenamefont
+  {Bardeen}, \citenamefont {Bond}, \citenamefont {Kaiser},\ and\ \citenamefont
+  {Szalay}}]{BBKS1986}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.~M.}\ \bibnamefont
+  {Bardeen}}, \bibinfo {author} {\bibfnamefont {J.~R.}\ \bibnamefont {Bond}},
+  \bibinfo {author} {\bibfnamefont {N.}~\bibnamefont {Kaiser}},\ and\ \bibinfo
+  {author} {\bibfnamefont {A.~S.}\ \bibnamefont {Szalay}},\ }\bibfield  {title}
+  {\bibinfo {title} {The statistics of peaks of {G}aussian random fields},\
+  }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Astrophys. J.}\
+  }\textbf {\bibinfo {volume} {304}},\ \bibinfo {pages} {15} (\bibinfo {year}
+  {1986})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont
+  {Escriv\`a}(2026{\natexlab{a}})}]{Escriva2026profiles}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Escriv\`a}},\ }\href@noop {} {\bibinfo {title} {The statistics of
+  curvature-profile dispersion in primordial black hole formation}} (\bibinfo
+  {year} {2026}{\natexlab{a}}),\ \Eprint {https://arxiv.org/abs/2607.08738}
+  {arXiv:2607.08738} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Clough}\ \emph {et~al.}(2015)\citenamefont {Clough},
+  \citenamefont {Figueras}, \citenamefont {Finkel}, \citenamefont {Kunesch},
+  \citenamefont {Lim},\ and\ \citenamefont {Tunyasuvunakool}}]{Clough2015}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {K.}~\bibnamefont
+  {Clough}}, \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont {Figueras}},
+  \bibinfo {author} {\bibfnamefont {H.}~\bibnamefont {Finkel}}, \bibinfo
+  {author} {\bibfnamefont {M.}~\bibnamefont {Kunesch}}, \bibinfo {author}
+  {\bibfnamefont {E.~A.}\ \bibnamefont {Lim}},\ and\ \bibinfo {author}
+  {\bibfnamefont {S.}~\bibnamefont {Tunyasuvunakool}},\ }\bibfield  {title}
+  {\bibinfo {title} {{GRChombo}: numerical relativity with adaptive mesh
+  refinement},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal}
+  {Class. Quantum Grav.}\ }\textbf {\bibinfo {volume} {32}},\ \bibinfo {pages}
+  {245011} (\bibinfo {year} {2015})},\ \Eprint
+  {https://arxiv.org/abs/1503.03436} {arXiv:1503.03436} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Andrade}\ \emph {et~al.}(2021)\citenamefont {Andrade}
+  \emph {et~al.}}]{Andrade2021}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {T.}~\bibnamefont
+  {Andrade}} \emph {et~al.},\ }\bibfield  {title} {\bibinfo {title}
+  {{GRChombo}: an adaptable numerical relativity code for fundamental
+  physics},\ }\href {https://doi.org/10.21105/joss.03703} {\bibfield  {journal}
+  {\bibinfo  {journal} {J. Open Source Softw.}\ }\textbf {\bibinfo {volume}
+  {6}},\ \bibinfo {pages} {3703} (\bibinfo {year} {2021})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Radia}\ \emph {et~al.}(2022)\citenamefont {Radia},
+  \citenamefont {Sperhake}, \citenamefont {Drew}, \citenamefont {Clough},
+  \citenamefont {Figueras}, \citenamefont {Lim}, \citenamefont {Ripley},
+  \citenamefont {Aurrekoetxea}, \citenamefont {Fran\c{c}a},\ and\ \citenamefont
+  {Helfer}}]{Radia2022}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Radia}}, \bibinfo {author} {\bibfnamefont {U.}~\bibnamefont {Sperhake}},
+  \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Drew}}, \bibinfo {author}
+  {\bibfnamefont {K.}~\bibnamefont {Clough}}, \bibinfo {author} {\bibfnamefont
+  {P.}~\bibnamefont {Figueras}}, \bibinfo {author} {\bibfnamefont {E.~A.}\
+  \bibnamefont {Lim}}, \bibinfo {author} {\bibfnamefont {J.~L.}\ \bibnamefont
+  {Ripley}}, \bibinfo {author} {\bibfnamefont {J.~C.}\ \bibnamefont
+  {Aurrekoetxea}}, \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont
+  {Fran\c{c}a}},\ and\ \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont
+  {Helfer}},\ }\bibfield  {title} {\bibinfo {title} {Lessons for adaptive mesh
+  refinement in numerical relativity},\ }\href@noop {} {\bibfield  {journal}
+  {\bibinfo  {journal} {Class. Quantum Grav.}\ }\textbf {\bibinfo {volume}
+  {39}},\ \bibinfo {pages} {135006} (\bibinfo {year} {2022})},\ \Eprint
+  {https://arxiv.org/abs/2112.10567} {arXiv:2112.10567} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Zhang}\ \emph {et~al.}(2019)\citenamefont {Zhang},
+  \citenamefont {Almgren}, \citenamefont {Beckner}, \citenamefont {Bell},
+  \citenamefont {Blaschke}, \citenamefont {Chan}, \citenamefont {Day},
+  \citenamefont {Friesen}, \citenamefont {Gott}, \citenamefont {Graves},
+  \citenamefont {Katz}, \citenamefont {Myers}, \citenamefont {Nguyen},
+  \citenamefont {Nonaka}, \citenamefont {Rosso}, \citenamefont {Williams},\
+  and\ \citenamefont {Zingale}}]{Zhang2019amrex}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {W.}~\bibnamefont
+  {Zhang}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Almgren}},
+  \bibinfo {author} {\bibfnamefont {V.}~\bibnamefont {Beckner}}, \bibinfo
+  {author} {\bibfnamefont {J.}~\bibnamefont {Bell}}, \bibinfo {author}
+  {\bibfnamefont {J.}~\bibnamefont {Blaschke}}, \bibinfo {author}
+  {\bibfnamefont {C.}~\bibnamefont {Chan}}, \bibinfo {author} {\bibfnamefont
+  {M.}~\bibnamefont {Day}}, \bibinfo {author} {\bibfnamefont {B.}~\bibnamefont
+  {Friesen}}, \bibinfo {author} {\bibfnamefont {K.}~\bibnamefont {Gott}},
+  \bibinfo {author} {\bibfnamefont {D.}~\bibnamefont {Graves}}, \bibinfo
+  {author} {\bibfnamefont {M.~P.}\ \bibnamefont {Katz}}, \bibinfo {author}
+  {\bibfnamefont {A.}~\bibnamefont {Myers}}, \bibinfo {author} {\bibfnamefont
+  {T.}~\bibnamefont {Nguyen}}, \bibinfo {author} {\bibfnamefont
+  {A.}~\bibnamefont {Nonaka}}, \bibinfo {author} {\bibfnamefont
+  {M.}~\bibnamefont {Rosso}}, \bibinfo {author} {\bibfnamefont
+  {S.}~\bibnamefont {Williams}},\ and\ \bibinfo {author} {\bibfnamefont
+  {M.}~\bibnamefont {Zingale}},\ }\bibfield  {title} {\bibinfo {title}
+  {{AMReX}: a framework for block-structured adaptive mesh refinement},\ }\href
+  {https://doi.org/10.21105/joss.01370} {\bibfield  {journal} {\bibinfo
+  {journal} {J. Open Source Softw.}\ }\textbf {\bibinfo {volume} {4}},\
+  \bibinfo {pages} {1370} (\bibinfo {year} {2019})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Alic}\ \emph {et~al.}(2012)\citenamefont {Alic},
+  \citenamefont {Bona-Casas}, \citenamefont {Bona}, \citenamefont {Rezzolla},\
+  and\ \citenamefont {Palenzuela}}]{Alic2012}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.}~\bibnamefont
+  {Alic}}, \bibinfo {author} {\bibfnamefont {C.}~\bibnamefont {Bona-Casas}},
+  \bibinfo {author} {\bibfnamefont {C.}~\bibnamefont {Bona}}, \bibinfo {author}
+  {\bibfnamefont {L.}~\bibnamefont {Rezzolla}},\ and\ \bibinfo {author}
+  {\bibfnamefont {C.}~\bibnamefont {Palenzuela}},\ }\bibfield  {title}
+  {\bibinfo {title} {Conformal and covariant formulation of the {Z4} system
+  with constraint-violation damping},\ }\href@noop {} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {85}},\
+  \bibinfo {pages} {064040} (\bibinfo {year} {2012})},\ \Eprint
+  {https://arxiv.org/abs/1106.2254} {arXiv:1106.2254} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Ning}\ \emph {et~al.}(2026)\citenamefont {Ning},
+  \citenamefont {Cai}, \citenamefont {Wang},\ and\ \citenamefont
+  {Yoo}}]{Ning2026}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Z.}~\bibnamefont
+  {Ning}}, \bibinfo {author} {\bibfnamefont {R.-G.}\ \bibnamefont {Cai}},
+  \bibinfo {author} {\bibfnamefont {S.-J.}\ \bibnamefont {Wang}},\ and\
+  \bibinfo {author} {\bibfnamefont {C.-M.}\ \bibnamefont {Yoo}},\ }\bibfield
+  {title} {\bibinfo {title} {Long-term 3+1 simulations of primordial black hole
+  formation during radiation domination},\ }\href@noop {} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {114}},\
+  \bibinfo {pages} {103543} (\bibinfo {year} {2026})},\ \Eprint
+  {https://arxiv.org/abs/2608.13206} {arXiv:2608.13206} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Haque}\ \emph {et~al.}(2026)\citenamefont {Haque},
+  \citenamefont {Gross}, \citenamefont {Houlier},\ and\ \citenamefont
+  {Mambrini}}]{Haque2026}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.~R.}\ \bibnamefont
+  {Haque}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Gross}},
+  \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Houlier}},\ and\ \bibinfo
+  {author} {\bibfnamefont {Y.}~\bibnamefont {Mambrini}},\ }\href@noop {}
+  {\bibinfo {title} {{PBH} runaway during reheating}} (\bibinfo {year}
+  {2026}),\ \Eprint {https://arxiv.org/abs/2609.10696} {arXiv:2609.10696}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {{Planck Collaboration}}(2020)}]{Planck2018}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibnamefont {{Planck
+  Collaboration}}},\ }\bibfield  {title} {\bibinfo {title} {{P}lanck 2018
+  results. {VI}. {C}osmological parameters},\ }\href@noop {} {\bibfield
+  {journal} {\bibinfo  {journal} {Astron. Astrophys.}\ }\textbf {\bibinfo
+  {volume} {641}},\ \bibinfo {pages} {A6} (\bibinfo {year} {2020})},\ \Eprint
+  {https://arxiv.org/abs/1807.06209} {arXiv:1807.06209} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Carr}\ \emph
+  {et~al.}(2017{\natexlab{b}})\citenamefont {Carr}, \citenamefont {Raidal},
+  \citenamefont {Tenkanen}, \citenamefont {Vaskonen},\ and\ \citenamefont
+  {Veerm\"ae}}]{Carr2017extended}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {B.}~\bibnamefont
+  {Carr}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Raidal}},
+  \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont {Tenkanen}}, \bibinfo
+  {author} {\bibfnamefont {V.}~\bibnamefont {Vaskonen}},\ and\ \bibinfo
+  {author} {\bibfnamefont {H.}~\bibnamefont {Veerm\"ae}},\ }\bibfield  {title}
+  {\bibinfo {title} {Primordial black hole constraints for extended mass
+  functions},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Phys.
+  Rev. D}\ }\textbf {\bibinfo {volume} {96}},\ \bibinfo {pages} {023514}
+  (\bibinfo {year} {2017}{\natexlab{b}})},\ \Eprint
+  {https://arxiv.org/abs/1705.05567} {arXiv:1705.05567} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Kalita}\ and\ \citenamefont
+  {Maity}(2026)}]{KalitaMaity2026}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
+  {Kalita}}\ and\ \bibinfo {author} {\bibfnamefont {D.}~\bibnamefont {Maity}},\
+  }\bibfield  {title} {\bibinfo {title} {Inflaton accretion onto primordial
+  black holes during reheating},\ }\href@noop {} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {114}},\
+  \bibinfo {pages} {063517} (\bibinfo {year} {2026})},\ \Eprint
+  {https://arxiv.org/abs/2605.19825} {arXiv:2605.19825} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont
+  {Escriv\`a}(2026{\natexlab{b}})}]{Escriva2026collective}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Escriv\`a}},\ }\href@noop {} {\bibinfo {title} {Beyond isolated curvature
+  peaks: collective collapse and multiple primordial black hole formation}}
+  (\bibinfo {year} {2026}{\natexlab{b}}),\ \Eprint
+  {https://arxiv.org/abs/2609.03051} {arXiv:2609.03051} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Croft}\ \emph {et~al.}(2026)\citenamefont {Croft},
+  \citenamefont {Garc\'{\i}a-Moreno},\ and\ \citenamefont {Pani}}]{Croft2026}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {R.}~\bibnamefont
+  {Croft}}, \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont
+  {Garc\'{\i}a-Moreno}},\ and\ \bibinfo {author} {\bibfnamefont
+  {P.}~\bibnamefont {Pani}},\ }\href@noop {} {\bibinfo {title} {Challenging the
+  hoop conjecture with spinning pancakes and baguettes}} (\bibinfo {year}
+  {2026}),\ \Eprint {https://arxiv.org/abs/2611.13266} {arXiv:2611.13266
+  [gr-qc]} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Ames}\ \emph {et~al.}(2023)\citenamefont {Ames},
+  \citenamefont {Andr\'easson},\ and\ \citenamefont
+  {Rinne}}]{AmesAndreassonRinne2023}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {E.}~\bibnamefont
+  {Ames}}, \bibinfo {author} {\bibfnamefont {H.}~\bibnamefont {Andr\'easson}},\
+  and\ \bibinfo {author} {\bibfnamefont {O.}~\bibnamefont {Rinne}},\ }\bibfield
+   {title} {\bibinfo {title} {On the hoop conjecture and the weak cosmic
+  censorship conjecture for the axisymmetric {E}instein--{V}lasov system},\
+  }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Phys. Rev. D}\
+  }\textbf {\bibinfo {volume} {108}},\ \bibinfo {pages} {064054} (\bibinfo
+  {year} {2023})},\ \Eprint {https://arxiv.org/abs/2305.04360}
+  {arXiv:2305.04360} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Profumo}(2026)}]{Profumo2026}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Profumo}},\ }\bibfield  {title} {\bibinfo {title} {Are primordial black
+  holes a natural dark matter candidate?},\ }\href@noop {} {\bibfield
+  {journal} {\bibinfo  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume}
+  {114}},\ \bibinfo {pages} {063025} (\bibinfo {year} {2026})},\ \Eprint
+  {https://arxiv.org/abs/2606.12775} {arXiv:2606.12775} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Kohri}\ and\ \citenamefont
+  {Terada}(2018)}]{KohriTerada2018}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {K.}~\bibnamefont
+  {Kohri}}\ and\ \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont {Terada}},\
+  }\bibfield  {title} {\bibinfo {title} {Semianalytic calculation of
+  gravitational wave spectrum nonlinearly induced from primordial curvature
+  perturbations},\ }\href {https://doi.org/10.1103/PhysRevD.97.123532}
+  {\bibfield  {journal} {\bibinfo  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo
+  {volume} {97}},\ \bibinfo {pages} {123532} (\bibinfo {year} {2018})},\
+  \Eprint {https://arxiv.org/abs/1804.08577} {arXiv:1804.08577} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Jedamzik}\ \emph {et~al.}(2010)\citenamefont
+  {Jedamzik}, \citenamefont {Lemoine},\ and\ \citenamefont
+  {Martin}}]{Jedamzik2010}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {K.}~\bibnamefont
+  {Jedamzik}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Lemoine}},\
+  and\ \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Martin}},\
+  }\bibfield  {title} {\bibinfo {title} {Generation of gravitational waves
+  during early structure formation between cosmic inflation and reheating},\
+  }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {JCAP}\ }\textbf
+  {\bibinfo {volume} {2010}}\bibfield  {number} {\bibinfo  {number} { (04)},\
+  \bibinfo {pages} {021}},\ }\Eprint {https://arxiv.org/abs/1002.3278}
+  {arXiv:1002.3278} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Nakama}(2020)}]{Nakama2020}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {T.}~\bibnamefont
+  {Nakama}},\ }\bibfield  {title} {\bibinfo {title} {Stochastic gravitational
+  waves associated with primordial black holes formed during an early matter
+  era},\ }\href {https://doi.org/10.1103/PhysRevD.101.063519} {\bibfield
+  {journal} {\bibinfo  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume}
+  {101}},\ \bibinfo {pages} {063519} (\bibinfo {year} {2020})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Dalianis}\ and\ \citenamefont
+  {Kouvaris}(2021)}]{DalianisKouvaris2021}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {I.}~\bibnamefont
+  {Dalianis}}\ and\ \bibinfo {author} {\bibfnamefont {C.}~\bibnamefont
+  {Kouvaris}},\ }\bibfield  {title} {\bibinfo {title} {Gravitational waves from
+  density perturbations in an early matter domination era},\ }\href@noop {}
+  {\bibfield  {journal} {\bibinfo  {journal} {JCAP}\ }\textbf {\bibinfo
+  {volume} {2021}}\bibfield  {number} {\bibinfo  {number} { (07)},\ \bibinfo
+  {pages} {046}},\ }\Eprint {https://arxiv.org/abs/2012.09255}
+  {arXiv:2012.09255} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Dalianis}\ and\ \citenamefont
+  {Kouvaris}(2024)}]{DalianisKouvaris2024}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {I.}~\bibnamefont
+  {Dalianis}}\ and\ \bibinfo {author} {\bibfnamefont {C.}~\bibnamefont
+  {Kouvaris}},\ }\bibfield  {title} {\bibinfo {title} {Gravitational waves from
+  collapse of pressureless matter in the early universe},\ }\href@noop {}
+  {\bibfield  {journal} {\bibinfo  {journal} {JCAP}\ }\textbf {\bibinfo
+  {volume} {2024}}\bibfield  {number} {\bibinfo  {number} { (10)},\ \bibinfo
+  {pages} {006}},\ }\Eprint {https://arxiv.org/abs/2403.15126}
+  {arXiv:2403.15126} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Eggemeier}\ \emph {et~al.}(2023)\citenamefont
+  {Eggemeier}, \citenamefont {Niemeyer}, \citenamefont {Jedamzik},\ and\
+  \citenamefont {Easther}}]{Eggemeier2023}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {B.}~\bibnamefont
+  {Eggemeier}}, \bibinfo {author} {\bibfnamefont {J.~C.}\ \bibnamefont
+  {Niemeyer}}, \bibinfo {author} {\bibfnamefont {K.}~\bibnamefont {Jedamzik}},\
+  and\ \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont {Easther}},\
+  }\bibfield  {title} {\bibinfo {title} {Stochastic gravitational waves from
+  post-inflationary structure formation},\ }\href@noop {} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {107}},\
+  \bibinfo {pages} {043503} (\bibinfo {year} {2023})},\ \Eprint
+  {https://arxiv.org/abs/2212.00425} {arXiv:2212.00425} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Fernandez}\ \emph {et~al.}(2024)\citenamefont
+  {Fernandez}, \citenamefont {Foster}, \citenamefont {Lillard},\ and\
+  \citenamefont {Shelton}}]{Fernandez2024}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {N.}~\bibnamefont
+  {Fernandez}}, \bibinfo {author} {\bibfnamefont {J.~W.}\ \bibnamefont
+  {Foster}}, \bibinfo {author} {\bibfnamefont {B.}~\bibnamefont {Lillard}},\
+  and\ \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Shelton}},\
+  }\bibfield  {title} {\bibinfo {title} {Stochastic gravitational waves from
+  early structure formation},\ }\href@noop {} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {133}},\ \bibinfo
+  {pages} {111002} (\bibinfo {year} {2024})},\ \Eprint
+  {https://arxiv.org/abs/2312.12499} {arXiv:2312.12499} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Bartolo}\ \emph {et~al.}(2019)\citenamefont
+  {Bartolo}, \citenamefont {De~Luca}, \citenamefont {Franciolini},
+  \citenamefont {Lewis}, \citenamefont {Peloso},\ and\ \citenamefont
+  {Riotto}}]{Bartolo2019LISA}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {N.}~\bibnamefont
+  {Bartolo}}, \bibinfo {author} {\bibfnamefont {V.}~\bibnamefont {De~Luca}},
+  \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont {Franciolini}}, \bibinfo
+  {author} {\bibfnamefont {A.}~\bibnamefont {Lewis}}, \bibinfo {author}
+  {\bibfnamefont {M.}~\bibnamefont {Peloso}},\ and\ \bibinfo {author}
+  {\bibfnamefont {A.}~\bibnamefont {Riotto}},\ }\bibfield  {title} {\bibinfo
+  {title} {Primordial black hole dark matter: {LISA} serendipity},\ }\href
+  {https://doi.org/10.1103/PhysRevLett.122.211301} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {122}},\
+  \bibinfo {pages} {211301} (\bibinfo {year} {2019})},\ \Eprint
+  {https://arxiv.org/abs/1810.12218} {arXiv:1810.12218} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Caprini}\ \emph {et~al.}(2019)\citenamefont
+  {Caprini}, \citenamefont {Figueroa}, \citenamefont {Flauger}, \citenamefont
+  {Nardini}, \citenamefont {Peloso}, \citenamefont {Pieroni}, \citenamefont
+  {Ricciardone},\ and\ \citenamefont {Tasinato}}]{Caprini2019LISA}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {C.}~\bibnamefont
+  {Caprini}}, \bibinfo {author} {\bibfnamefont {D.~G.}\ \bibnamefont
+  {Figueroa}}, \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont {Flauger}},
+  \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont {Nardini}}, \bibinfo
+  {author} {\bibfnamefont {M.}~\bibnamefont {Peloso}}, \bibinfo {author}
+  {\bibfnamefont {M.}~\bibnamefont {Pieroni}}, \bibinfo {author} {\bibfnamefont
+  {A.}~\bibnamefont {Ricciardone}},\ and\ \bibinfo {author} {\bibfnamefont
+  {G.}~\bibnamefont {Tasinato}},\ }\bibfield  {title} {\bibinfo {title}
+  {Reconstructing the spectral shape of a stochastic gravitational wave
+  background with {LISA}},\ }\href
+  {https://doi.org/10.1088/1475-7516/2019/11/017} {\bibfield  {journal}
+  {\bibinfo  {journal} {JCAP}\ }\textbf {\bibinfo {volume} {2019}}\bibfield
+  {number} {\bibinfo  {number} { (11)},\ \bibinfo {pages} {017}},\ }\Eprint
+  {https://arxiv.org/abs/1906.09244} {arXiv:1906.09244} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Lu}(2026)}]{Lu2026}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont
+  {Lu}},\ }\href@noop {} {\bibinfo {title} {The out-state of scalar-induced
+  gravitational waves}} (\bibinfo {year} {2026}),\ \Eprint
+  {https://arxiv.org/abs/2611.13462} {arXiv:2611.13462 [gr-qc]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Inomata}\ \emph
+  {et~al.}(2019{\natexlab{a}})\citenamefont {Inomata}, \citenamefont {Kohri},
+  \citenamefont {Nakama},\ and\ \citenamefont {Terada}}]{Inomata2019gradual}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {K.}~\bibnamefont
+  {Inomata}}, \bibinfo {author} {\bibfnamefont {K.}~\bibnamefont {Kohri}},
+  \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont {Nakama}},\ and\ \bibinfo
+  {author} {\bibfnamefont {T.}~\bibnamefont {Terada}},\ }\bibfield  {title}
+  {\bibinfo {title} {Gravitational waves induced by scalar perturbations during
+  a gradual transition from an early matter era to the radiation era},\ }\href
+  {https://doi.org/10.1088/1475-7516/2019/10/071} {\bibfield  {journal}
+  {\bibinfo  {journal} {JCAP}\ }\textbf {\bibinfo {volume} {2019}}\bibfield
+  {number} {\bibinfo  {number} { (10)},\ \bibinfo {pages} {071}},\ }\Eprint
+  {https://arxiv.org/abs/1904.12878} {arXiv:1904.12878} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Kawamura}\ \emph {et~al.}(2021)\citenamefont
+  {Kawamura} \emph {et~al.}}]{Kawamura2021DECIGO}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Kawamura}} \emph {et~al.},\ }\bibfield  {title} {\bibinfo {title} {Current
+  status of space gravitational wave antenna {DECIGO} and {B-DECIGO}},\ }\href
+  {https://doi.org/10.1093/ptep/ptab019} {\bibfield  {journal} {\bibinfo
+  {journal} {Prog. Theor. Exp. Phys.}\ }\textbf {\bibinfo {volume} {2021}},\
+  \bibinfo {pages} {05A105} (\bibinfo {year} {2021})},\ \Eprint
+  {https://arxiv.org/abs/2006.13545} {arXiv:2006.13545} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Yagi}\ and\ \citenamefont
+  {Seto}(2011)}]{YagiSeto2011}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {K.}~\bibnamefont
+  {Yagi}}\ and\ \bibinfo {author} {\bibfnamefont {N.}~\bibnamefont {Seto}},\
+  }\bibfield  {title} {\bibinfo {title} {Detector configuration of
+  {DECIGO}/{BBO} and identification of cosmological neutron-star binaries},\
+  }\href {https://doi.org/10.1103/PhysRevD.83.044011} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {83}},\
+  \bibinfo {pages} {044011} (\bibinfo {year} {2011})},\ \Eprint
+  {https://arxiv.org/abs/1101.3940} {arXiv:1101.3940} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Inomata}\ \emph
+  {et~al.}(2019{\natexlab{b}})\citenamefont {Inomata}, \citenamefont {Kohri},
+  \citenamefont {Nakama},\ and\ \citenamefont {Terada}}]{Inomata2019sudden}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {K.}~\bibnamefont
+  {Inomata}}, \bibinfo {author} {\bibfnamefont {K.}~\bibnamefont {Kohri}},
+  \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont {Nakama}},\ and\ \bibinfo
+  {author} {\bibfnamefont {T.}~\bibnamefont {Terada}},\ }\bibfield  {title}
+  {\bibinfo {title} {Enhancement of gravitational waves induced by scalar
+  perturbations due to a sudden transition from an early matter era to the
+  radiation era},\ }\href {https://doi.org/10.1103/PhysRevD.100.043532}
+  {\bibfield  {journal} {\bibinfo  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo
+  {volume} {100}},\ \bibinfo {pages} {043532} (\bibinfo {year}
+  {2019}{\natexlab{b}})},\ \Eprint {https://arxiv.org/abs/1904.12879}
+  {arXiv:1904.12879} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Pearce}\ \emph {et~al.}(2024)\citenamefont {Pearce},
+  \citenamefont {Pearce}, \citenamefont {White},\ and\ \citenamefont
+  {Bal\'azs}}]{Pearce2024}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Pearce}}, \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont {Pearce}},
+  \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont {White}},\ and\ \bibinfo
+  {author} {\bibfnamefont {C.}~\bibnamefont {Bal\'azs}},\ }\bibfield  {title}
+  {\bibinfo {title} {Gravitational wave signals from early matter domination:
+  interpolating between fast and slow transitions},\ }\href@noop {} {\bibfield
+  {journal} {\bibinfo  {journal} {JCAP}\ }\textbf {\bibinfo {volume}
+  {2024}}\bibfield  {number} {\bibinfo  {number} { (06)},\ \bibinfo {pages}
+  {021}},\ }\Eprint {https://arxiv.org/abs/2311.12340} {arXiv:2311.12340}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Kumar}\ \emph {et~al.}(2025)\citenamefont {Kumar},
+  \citenamefont {Tai},\ and\ \citenamefont {Wang}}]{KumarTaiWang2025}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Kumar}}, \bibinfo {author} {\bibfnamefont {H.}~\bibnamefont {Tai}},\ and\
+  \bibinfo {author} {\bibfnamefont {L.-T.}\ \bibnamefont {Wang}},\ }\bibfield
+  {title} {\bibinfo {title} {Towards a complete treatment of scalar-induced
+  gravitational waves with early matter domination},\ }\href@noop {} {\bibfield
+   {journal} {\bibinfo  {journal} {JCAP}\ }\textbf {\bibinfo {volume}
+  {2025}}\bibfield  {number} {\bibinfo  {number} { (07)},\ \bibinfo {pages}
+  {089}},\ }\Eprint {https://arxiv.org/abs/2410.17291} {arXiv:2410.17291}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Gouttenoire}\ \emph {et~al.}(2026)\citenamefont
+  {Gouttenoire}, \citenamefont {Leister},\ and\ \citenamefont
+  {Schwaller}}]{Gouttenoire2026}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont
+  {Gouttenoire}}, \bibinfo {author} {\bibfnamefont {N.}~\bibnamefont
+  {Leister}},\ and\ \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont
+  {Schwaller}},\ }\bibfield  {title} {\bibinfo {title} {Opening the window of
+  ultra-light {PBHs} by exorcising the poltergeist},\ }\href@noop {} {\bibfield
+   {journal} {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo
+  {volume} {137}},\ \bibinfo {pages} {181002} (\bibinfo {year} {2026})},\
+  \Eprint {https://arxiv.org/abs/2605.21477} {arXiv:2605.21477} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Robson}\ \emph {et~al.}(2019)\citenamefont {Robson},
+  \citenamefont {Cornish},\ and\ \citenamefont {Liu}}]{Robson2019}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {T.}~\bibnamefont
+  {Robson}}, \bibinfo {author} {\bibfnamefont {N.~J.}\ \bibnamefont
+  {Cornish}},\ and\ \bibinfo {author} {\bibfnamefont {C.}~\bibnamefont {Liu}},\
+  }\bibfield  {title} {\bibinfo {title} {The construction and use of {LISA}
+  sensitivity curves},\ }\href {https://doi.org/10.1088/1361-6382/ab1101}
+  {\bibfield  {journal} {\bibinfo  {journal} {Class. Quantum Grav.}\ }\textbf
+  {\bibinfo {volume} {36}},\ \bibinfo {pages} {105011} (\bibinfo {year}
+  {2019})},\ \Eprint {https://arxiv.org/abs/1803.01944} {arXiv:1803.01944}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Zhou}(2026)}]{Zhou2026}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.-Z.}\ \bibnamefont
+  {Zhou}},\ }\href@noop {} {\bibinfo {title} {Third-order scalar induced
+  gravitational waves during a matter-dominated era: secular growth and
+  implications for primordial black hole domination}} (\bibinfo {year}
+  {2026}),\ \Eprint {https://arxiv.org/abs/2610.08045} {arXiv:2610.08045
+  [astro-ph.CO]} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Ivliev}(2026{\natexlab{a}})}]{pbhdata}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Ivliev}},\ }\href@noop {} {\bibinfo {title} {Run outputs, analysis scripts
+  and computation log for ``{P}rimordial black hole formation from
+  collisionless matter in an early matter-dominated era''}},\ \bibinfo
+  {howpublished} {Version 2.0, [Dataset], Zenodo} (\bibinfo {year}
+  {2026}{\natexlab{a}}),\ \bibinfo {note}
+  {\url{https://doi.org/10.5281/zenodo.25290663}}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Ivliev}(2026{\natexlab{b}})}]{pbhgr}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Ivliev}},\ }\href@noop {} {\bibinfo {title} {pbhgr: numerical relativity of
+  primordial black hole formation in an early matter era}},\ \bibinfo
+  {howpublished} {[Software], \url{https://github.com/uniquehuman/pbh},
+  archived on Zenodo} (\bibinfo {year} {2026}{\natexlab{b}}),\ \bibinfo {note}
+  {\url{https://doi.org/10.5281/zenodo.24856408}}\BibitemShut {NoStop}%
+\end{thebibliography}%

@@ -1,0 +1,77 @@
+\section{Spherical Einstein--Vlasov collapse: the deadline map}
+\label{sec:1d}
+
+\subsection{Code}
+
+Spherical Einstein--Vlasov collapse has been studied numerically in asymptotically flat spacetime \cite{ReinRendallSchaeffer1998,OlabarrietaChoptuik2002,AndreassonRein2006,Andreasson2011}, where smooth warm data form black holes with a finite mass gap at the threshold; the present code differs in the expanding exterior, the slicing and the cold super-horizon start. It evolves shells of collisionless matter in the metric $ds^{2} = -\alpha^{2}dt^{2} + A^{2}(dR + \beta\,dt)^{2} + R^{2}d\Omega^{2}$, with the areal radius as the radial coordinate and the slicing fixed by $K = -3H(t)$, the mean curvature of the background. The gauge is horizon-penetrating, coincides with cosmic time in the FLRW exterior (where the deadline is defined), and is fully constrained: at every time step the momentum constraint gives $K^{\theta}{}_{\theta}$, the Hamiltonian constraint gives the Misner--Sharp mass $m(R)$ and $A$, and a radial elliptic equation gives the lapse; no metric variable is evolved (Appendix~\ref{app:gauge}). Each shell carries a covariant radial momentum and a conserved angular momentum and moves on a geodesic; its sources are deposited on a comoving grid $x = R/a(t)$ stretched toward the centre ($K = 2000$ cells, hyperbolic-sine stretching with a core spacing of $0.15$--$0.3/k$), which keeps the FLRW exterior static and the collapsing core resolved while the domain expands by a factor of several thousand. The super-horizon start ($HR \approx 60$ at the box edge) makes the constraint solve sensitive to any relative error in $m$ or $K^{\theta}{}_{\theta}$ at the level of $(HR)^{-2}$, which dictated a quiet start (shells at the volume midpoints of equal sub-intervals), cumulative deposition and a stiff integrator for the mass equation; the lessons are recorded in the computation log. The time step is particle-based and the mass per shell is adapted so that $\ge 32$ shells per cell sit in the core, which is where the result depends on the sampling (below).
+
+\subsection{Validation}
+
+The code holds FLRW to $|\alpha - 1| = 5\times10^{-9}$ and $|A - 1| = 5\times10^{-6}$ over $0.3\,\tH$ from the super-horizon start; follows the LTB solution of the $\mu = 0.3$ peak to $0.81\,\tC$ with a median $|R/R_{\rm LTB} - 1|$ of $1.7\times10^{-4}$ at $K = 2000$ and $3.9\times10^{-5}$ at $K = 4000$ (second-order convergence); and reproduces the enclosed mass to $10^{-5}$. Two tests probe what happens at and after the caustic. For $\mu = 0.36$, where the LTB singularity is censored, every shell beyond the first protected label $r_{1} = 0.51\,r_{m}$ must trap at its LTB time; the code gives $\tau_{\rm trap}/t_{\rm AH}^{\rm LTB} = 1.0001$ ($p_{5}$--$p_{95}$: $0.9999$--$1.0027$) in every label bin, including the protected shells. For an isolated cold Gaussian sphere in the weak field ($2M/R_{0} = 0.002$) the multi-stream pile-up after the caustic agrees with a Newtonian shell code to $5$--$10\,\%$ in the mass inside $0.01$--$0.1\,R_{0}$ for $\tau \ge 1.05\,\tC$, and both codes bind $2\,\%$ of the mass inside $0.01\,R_{0}$ and $6\,\%$ inside $0.03\,R_{0}$ by $1.1\,\tC$: the post-caustic dynamics of the GR code is the Newtonian multi-stream physics, as it must be in the weak field.
+
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{F02_1d_convergence}
+\caption{Convergence of the spherical code: (a) the first horizon at $\mu = 0.1$ against the grid; (b) the first horizon at $\mu = 0.03$ against the number of shells per core cell and the core spacing, saturating at $\ge 32$ shells per cell.}
+\label{fig:1dconv}
+\end{figure}
+
+\subsection{The cold map}
+\label{sec:1d:cold}
+
+For every amplitude from $\mu = 0.10$ down to $0.010$ the cold spherical peak forms an apparent horizon shortly after the dust collapse time of its centre. The first horizon is tiny ($M_{\rm AH} \approx 10^{-3}\,\MH$, one core cell) and reaches $0.01\,\MH$ within $0.01$--$0.03\,\tC$; its time depends on the sampling of the core at low $\mu$, where the core lingers for many dynamical times at $2m/R \approx 0.1$--$0.5$ and the shell-crossing noise of a shell code drives a discreteness relaxation that is logarithmic in the shell number (the horizon time grows by $0.026\,\tC$ per doubling at $\mu = 0.03$ with 4--16 shells per cell) until it saturates once $\approx 1000$ shells sit in the core (identical results with 32 and 64 shells per cell inside $0.5\,r_{m}$); at $\mu \ge 0.05$ the trapping is as fast as in LTB and independent of the shell number. Halving the core cell at converged shell number moves the $\mu = 0.03$ horizon by $1.5\,\%$ (Fig.~\ref{fig:1dconv}). The converged result (Table~\ref{tab:1d}, Fig.~\ref{fig:1dmap}) is a horizon at $1.11$--$1.31\,\tC$ in far-field time (the shells' proper time is $3$--$8\,\%$ earlier), the factor rising slowly toward small $\mu$ and flat at $1.30$--$1.31$ below $\mu = 0.02$. There is no amplitude below which the spherical cold peak fails to trap, down to $\mu = 0.010$ ($\tC = 607\,\tH$); the pre-registered expectation of a spherical floor near $\mu \approx 0.3$ (Appendix~\ref{app:prereg}) is refuted. In this limit every orbit is radial and passes through the centre, the configuration most favourable to trapping; Secs.~\ref{sec:1d:dispersion} and \ref{sec:1d:profiles} show how far the statement extends, and no amplitude below $0.010$ was run.
+
+\begin{table}[t]
+\caption{Converged cold spherical results: first apparent horizon in units of $\tC$ (far-field time; the shells' proper time is $3$--$8\,\%$ earlier) and in $\tH$, and the time at which the horizon mass reaches $0.01\,\MH$. Core spacing $0.3/k$, 32 shells per cell in the core (8 at $\mu = 0.07$); $K = 2000$.}
+\label{tab:1d}
+\begin{ruledtabular}
+\begin{tabular}{lccccccc}
+$\mu$ & 0.10 & 0.07 & 0.05 & 0.04 & 0.03 & 0.02 & 0.010 \\
+$t_{\rm AH}/\tC$ & 1.120 & 1.110 & 1.115 & 1.15 & 1.18--1.21 & 1.28 & 1.31 \\
+$t_{\rm AH}/\tH$ & 28.2 & 43.6 & 68.3 & 95.5 & 146--150 & 284 & 793 \\
+$t(0.01\MH)/\tH$ & 28.8 & 44.3 & 69.1 & 96.3 & 149--151 & 285 & 796 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The spherical threshold is therefore a pure deadline effect. Setting $t_{\rm AH}(\mu) = D$ gives
+\begin{equation}
+\muth^{\rm sph}(D) \simeq 0.039\,(D/100)^{-2/3},
+\label{eq:musph}
+\end{equation}
+i.e.\ $0.039$, $0.019$ and $0.0084$ at $D = 100$, $300$ and $1000$ (the map gives $0.0086$ at $D = 1000$; since the smallest amplitude simulated, $\mu = 0.010$, traps at $793\,\tH$, the $D = 1000$ value is a short extrapolation). The exponent is that of the linear growth of a matter-era perturbation ($\tC \propto \mu^{-3/2}$); the content of the simulations is the normalisation, a factor $2.3$ below the linear top-hat estimate $1.91\,D^{-2/3}$ that follows from the mean density contrast $0.883\,\mu$ inside $r_{m}$ and $\delta_{\rm c} = 1.686$ (the exact collapse is faster because the centre of the peak is $2.4\,\mu$ overdense and the horizon forms around it), and the post-caustic factor $1.1$--$1.3$ with its convergence. Figure~\ref{fig:1dmap} shows the map with the dispersion and release variants discussed next.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{F03_cold_map}
+\caption{(a) First apparent horizon against the amplitude in the spherical code: cold converged runs on the dust line $1.1$--$1.3\,\tC$, runs with velocity dispersion at entry ($\sigma_{\rm ent}$) and with dispersion released at turnaround (Sec.~\ref{sec:1d:dispersion}); (b) the spherical threshold against the deadline, Eq.~(\ref{eq:musph}), with the top-hat estimate and the 3D holes at $e = 0.2$, $0.13$ and $0.065$ (Sec.~\ref{sec:results}): a point marks the far-field time of the first fully trapped sphere at that amplitude (eight levels), so the threshold lies below it for longer deadlines; the cross with an arrow is the $e = 0.2$ peak with no horizon by the end of its run.}
+\label{fig:1dmap}
+\end{figure}
+
+\subsection{Velocity dispersion and substructure}
+\label{sec:1d:dispersion}
+
+The cold limit is regular but idealised. We measured two departures from it. (i) An isotropic Maxwellian dispersion $\sigma_{\rm ent}$ (one-dimensional, in units of $c$) added in each shell's rest frame at horizon entry: with the core converged, $\sigma_{\rm ent} \le 10^{-2}$ makes the horizon $6$--$13\,\%$ \emph{earlier} than cold ($0.07$--$0.16\,\tC$) (the dispersion fills the core before the caustic and the first horizon is puffier), $3\times10^{-2}$ leaves it within $1.2\,\%$, and $10^{-1}$ moves it to $1.15$--$1.33\,\tC$ with a first mass of $0.04\,\MH$ behind the angular-momentum barrier (Table~\ref{tab:sigma}), the counterpart of the mass gap of warm Einstein--Vlasov collapse \cite{ReinRendallSchaeffer1998,OlabarrietaChoptuik2002}. The cold values of Table~\ref{tab:1d} are therefore not the small-dispersion limit of the warm ones: which of the two the physical dispersion ($\lesssim 2\times10^{-9}$) follows is not determined, and the difference is $5$--$9\,\%$ in the spherical threshold, downward. Read through the de Broglie map $\sigma_{\rm ent} = \sqrt{6}/q$, the whole range $q \ge 25$ moves the thresholds by $\le 15\,\%$ in $\mu$, upward only for $q \lesssim 30$: $\muth(D = 100) = 0.040$--$0.044$ at $\sigma_{\rm ent} = 0.1$ against $0.039$ cold. The same dispersion in 3D ($\sigma = 0.027$) leaves the growth of a horizon above $0.18\,\MH$ unchanged to $1\,\%$ (Sec.~\ref{sec:3d:validation}). (ii) Dispersion released during the collapse, modelling the virialisation of small-scale substructure as in the Newtonian analyses of \cite{Ebrahimian2025,Harada2023}: a kick $\sigma_{v} \sim \sqrt{m/R}\,(k_{0}/k)$ given to each shell at its turnaround (modes at $k = 3$--$30\,k_{0}$ with $\zeta_{k} = 0.05$) or $\sigma_{v}^{2} \simeq h\,\delta_{\rm ent}$ given when the interior reaches a virial density. Here the outcome depends on the amplitude and the timing of the release, not on the map: a kick of $\approx 0.03\,c$ at turnaround ($k/k_{0} = 3$) prevents trapping for at least $2.5$--$3.6\,\tC$ at every $\mu \le 0.05$ tried; $\approx 0.01\,c$ ($k/k_{0} = 10$) delays the horizon by $0.12$, $0.4$ and $1.0\,\tC$ at $\mu = 0.05$, $0.04$ and $0.03$ and by more than $1.7\,\tC$ at $0.025$ (no horizon by $450\,\tH$), giving $\muth(100\,\tH) \approx 0.045$ and $\muth(300\,\tH) \approx 0.028$; $\approx 0.003\,c$ delays by $\le 0.2\,\tC$; and the same kick released later (at $0.6$ or $0.3$ of the maximum radius) shortens the delay monotonically. A release at a virial density matters only when that density is reached near turnaround. A floor of the kind found in the Newtonian analysis of \cite{Ebrahimian2025} (whose tests start from an initially static Gaussian sphere rather than from a growing-mode cosmological peak, so that the comparison is qualitative) can therefore be manufactured in spherical symmetry by substructure released at the right time, and the cold ``no floor'' is fragile against it; the decisive measurement is three-dimensional with a small-scale spectrum, where the release is simulated rather than modelled (Appendix~\ref{app:newton} reports a Newtonian trial), and is left to a later paper.
+
+\begin{table}[t]
+\caption{First apparent horizon in far-field time ($\tH$, with $t/\tC$ in brackets) with an isotropic dispersion $\sigma_{\rm ent}$ added at horizon entry; 32 shells per cell in the core.}
+\label{tab:sigma}
+\begin{ruledtabular}
+\begin{tabular}{lcccc}
+$\mu$ & cold & $\sigma_{\rm ent} = 10^{-3}$ & $10^{-2}$ & $3\times10^{-2}$ \\
+0.04 & 95.5 (1.15) & 87.9 (1.059) & 89.5 (1.078) & 94.3 (1.136) \\
+0.03 & 150 (1.21) & 130.4 (1.051) & 132.8 (1.071) & --- \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Profile shape}
+\label{sec:1d:profiles}
+
+The Gaussian profile (\ref{eq:zeta}) is one member of a family. We repeated the cold map for the mean peak profiles of log-normal spectra of width $\Delta = 0.1$ and $0.5$ at $\nu = 4$ (BBKS conditioning on the height and the mean curvature of the peak \cite{BBKS1986}) and for a super-Gaussian flat core $\exp[-(r/2.5)^{4}]$. The narrow-spectrum profile behaves like the Gaussian one (Fig.~\ref{fig:profiles}; horizon at $1.09$--$1.16\,\tC$ for $\mu = 0.05$--$0.02$); the broad-spectrum profile, which is steep and whose outer shells collapse eight times later than the centre, traps at $1.48\,\tC$ ($\mu = 0.05$), $1.80$ ($0.03$) and not within $1.8\,\tC$ at $0.02$; the flat core has no central growing mode ($\tC = \infty$) and forms a near-horizon-mass black hole ($0.77$--$0.82\,\MH$) at once at $0.97$--$1.05$ of the collapse time of its edge (the classic top-hat collapse). The horizon time is set by how fast the collapse time grows outward from the centre, i.e.\ by the synchronisation of the collapse, and the profile is a first-order effect on the deadline map, comparable to the substructure axis: any threshold quoted for the matter era must state the profile, as emphasised for the radiation era by \cite{Escriva2026profiles}. 
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{F04_profiles}
+\caption{Profile dependence in the spherical code: (a) first-horizon time in units of the collapse time of the centre (of the edge for the flat core) and (b) mass of the first horizon, for the Gaussian, narrow- and broad-spectrum and flat-core profiles.}
+\label{fig:profiles}
+\end{figure}
+
+The remainder of this paper uses the Gaussian profile (\ref{eq:zeta}) of Yoo et al.

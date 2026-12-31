@@ -1,0 +1,30 @@
+Figure 9.1, 26 coefficients, max absolute error = 3.487e-17
+Base factor length = 48, slow a=0.8 factor length = 144
+mixed polynomial and exp   d= 2  rank= 2  size/channel= 79  max trace err=2.963e-16  max det err=9.155e-16
+phase boundary exp(pi*z)   d= 2  rank= 2  size/channel= 79  max trace err=6.661e-16  max det err=4.213e-15
+two layers exp(4z)         d= 2  rank= 4  size/channel=126  max trace err=7.361e-16  max det err=9.144e-15
+orders 3, 5 + three layers d= 2  rank= 8  size/channel=220  max trace err=1.499e-15  max det err=1.435e-14
+orders 3, 5 + one layer    d= 2  rank= 4  size/channel=126  max trace err=6.439e-15  max det err=8.426e-15
+pole 8, below limit        d= 2  rank= 2  size/channel= 79  max trace err=1.055e-15  max det err=2.776e-15
+pole 8, two-sided          d= 4  rank= 4  size/channel=127  max trace err=8.882e-16  max det err=1.677e-14
+pole 8, one-sided          d= 8  rank= 8  size/channel= 79  max trace err=6.415e-16  max det err=1.115e-14
+power 9/2, two-sided       d= 4  rank= 4  size/channel=127  max trace err=4.441e-16  max det err=7.134e-15
+power 9/2, one-sided       d= 6  rank= 6  size/channel= 79  max trace err=4.778e-16  max det err=4.061e-15
+pole 4, extra phase        d= 2  rank= 4  size/channel=366  max trace err=1.776e-15  max det err=3.827e-13
+Base factor length = 72, slow a=0.8 factor length = 216
+mixed polynomial and exp   d= 2  rank= 2  size/channel=103  max trace err=2.963e-16  max det err=9.155e-16
+phase boundary exp(pi*z)   d= 2  rank= 2  size/channel=103  max trace err=6.661e-16  max det err=4.213e-15
+two layers exp(4z)         d= 2  rank= 4  size/channel=174  max trace err=7.361e-16  max det err=9.144e-15
+orders 3, 5 + three layers d= 2  rank= 8  size/channel=316  max trace err=1.499e-15  max det err=1.435e-14
+orders 3, 5 + one layer    d= 2  rank= 4  size/channel=174  max trace err=6.439e-15  max det err=8.426e-15
+pole 8, below limit        d= 2  rank= 2  size/channel=103  max trace err=1.055e-15  max det err=2.776e-15
+pole 8, two-sided          d= 4  rank= 4  size/channel=175  max trace err=8.882e-16  max det err=1.677e-14
+pole 8, one-sided          d= 8  rank= 8  size/channel=103  max trace err=6.415e-16  max det err=1.115e-14
+power 9/2, two-sided       d= 4  rank= 4  size/channel=175  max trace err=4.441e-16  max det err=7.134e-15
+power 9/2, one-sided       d= 6  rank= 6  size/channel=103  max trace err=4.778e-16  max det err=4.061e-15
+pole 4, extra phase        d= 2  rank= 4  size/channel=534  max trace err=1.554e-15  max det err=3.827e-13
+Section 5.1, four scaled terms and limit: [0.17254928 0.17093959 0.17088041 0.17087573 0.17087523]
+Section 10.3, first omitted absolute error: 3.538892878029349e-17
+Relative error: 0.05634847900925642
+Overall maxima (trace and determinant): [6.43929354e-15 3.82682587e-13]
+All checks passed.

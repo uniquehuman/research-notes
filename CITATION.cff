@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "A citation is welcome and not required. Please name the note and its version or commit."
+title: "Research notes"
+abstract: "AI-assisted research notes and preprints on black holes, cosmology, mathematics and other topics, with sources, code and results."
+authors:
+  - family-names: Ivliev
+    given-names: Sergey
+    orcid: "https://orcid.org/0000-0003-1751-7623"
+license: CC-BY-4.0
+repository-code: "https://github.com/uniquehuman/research-notes"
+date-released: 2026-12-31

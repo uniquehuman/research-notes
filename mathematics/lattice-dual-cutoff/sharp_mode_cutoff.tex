@@ -1,0 +1,127 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={A sharp frequency cutoff for comparing a three-dimensional lattice with its dual},pdfauthor={Sergey Ivliev}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\dual}{\Lambda^\vee}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\emergencystretch}{1.2em}
+\begin{document}
+\title[A sharp frequency cutoff for three-dimensional lattices]{A sharp frequency cutoff for comparing a three-dimensional lattice with its dual}
+\author{Sergey Ivliev}
+\date{Research note, 30 December 2026}
+\begin{abstract}
+Let $r$ and $s$ be the shortest nonzero lengths in a lattice of covolume one in three dimensions and in its dual. Suppose that we know the dual vectors up to length $K$, including their relative directions. How far must we look to decide which length is smaller? We prove that the optimal universal cutoff is $K_*=(1+\sigma/4)^{1/2}=1.13951048\ldots$, where $\sigma$ is the root of $\sigma^3-4\sigma^2+4=0$ in $(1,4/3)$. It suffices to compare the smallest visible length with the least area spanned by a visible pair. Below this cutoff, identical vector lists can require opposite answers. Lengths alone, even with multiplicity, do not suffice at this cutoff.
+\end{abstract}
+\maketitle
+
+\section{What is observed}
+Let $\Lambda\subset\R^3$ have covolume one. Put
+\[
+ \dual=\{w:w\cdot v\in\Z\text{ for all }v\in\Lambda\},\qquad
+ r=\lambda_1(\Lambda),\qquad s=\lambda_1(\dual),
+\]
+where $\lambda_1$ denotes shortest nonzero length.
+On the flat torus $\R^3/\Lambda$, the shortest noncontractible loop has length $r$.
+The longest nonconstant plane wave $e^{2\pi i w\cdot x}$ has wavelength $1/s$.
+The ratio $rs$ is unchanged by exchanging the two lattices. We ask whether long waves can determine the sign of $r-s$.
+
+The data are the finite set $\mathcal V_K=\{w\in\dual:0<|w|\le K\}$ up to a common orthogonal transformation. In particular, we have lengths and relative directions. The Laplace eigenvalues $4\pi^2|w|^2$ alone give less data. For background on the full spectral problem see~\cite{NRR}. For a torus of volume $V$ the dimensionless cutoff on angular wave number $k$ is $kV^{1/3}/(2\pi)\le K$.
+
+\begin{theorem}\label{main}
+Let $\sigma\in(1,4/3)$ solve $\sigma^3-4\sigma^2+4=0$, and put $M=1+\sigma/4$, $K_*=\sqrt M$.
+At $K=K_*$ let $D$ be the smallest area $|w_1\times w_2|$ over all linearly independent pairs in $\mathcal V_K$, with $D=+\infty$ if no such pair exists.
+For a nonempty list the comparison of $D$ with the smallest visible length gives exactly the comparison of $r$ with $s$, including equality. An empty list would imply $r>s$.
+
+For every $0<K<K_*$ there are two lattices with identical $\mathcal V_K$ for which $r<s$ and $r>s$, respectively.
+\end{theorem}
+
+The cubic is strictly decreasing on the stated interval and changes sign. The theorem concerns exact data. It requires no choice of probability measure on lattices.
+
+\section{A basis in the plane of least area}
+If $a,b\in\dual$ are independent, then $a\times b$ is a nonzero vector of $\Lambda$. Indeed its pairing with every dual vector is an integer determinant in a unit-volume basis. Thus every such area is at least $r$.
+
+Choose $v\in\Lambda$ of length $r$. Since it is primitive, the map $w\mapsto v\cdot w$ from $\dual$ onto $\Z$ is surjective. Its kernel is a plane lattice $P$ of area $r$, because successive layers have spacing $1/r$ and the volume is one. Complete a shortest vector $a$ of $P$ to a basis $a,b$ of $P$. By subtracting a multiple of $a$ and reversing a sign, write
+\[
+ L=|a|^2,\quad R=r^2,\quad b=qa+b_\perp,\quad
+ 0\le q\le 1/2,\qquad
+ B=|b|^2=R/L+Lq^2\ge L .
+\]
+In particular $L^2\le4R/3$. The short vector $a$ of the plane need not be shortest in the full dual lattice.
+
+\begin{lemma}\label{plane}
+If $r\le s$ then $B\le M$.
+\end{lemma}
+\begin{proof}
+Suppose $B>M$. We have $R\le s^2\le L\le 4/3$ and $B\le 1+L/4$. Thus $L>\sigma$. Put $\delta=L-\sigma>0$. Then
+\[
+ R>L(M-L/4)=\sigma+\delta(1-L/4)\ge \sigma+2\delta/3.
+\]
+Also $q>\sqrt{\sigma}/(2\sqrt L)$ because $B>M$ and $R/L\le1$. Hence
+\[
+ B\le B'=|b-a|^2
+  <1+(\sqrt L-\sqrt{\sigma}/2)^2\le M+\delta.
+\]
+Squaring the strict lower bound for $R$ gives $R^2>\sigma L$ as well as $R^2>\sigma^2(1+\delta/M)$, the latter since $4M>3\sigma$. Therefore
+\begin{equation}\label{ratios}
+ L/R^2<1/\sigma,\qquad B/R^2\le B'/R^2<M/\sigma^2.
+\end{equation}
+
+Take a vector $c$ of the next layer so that $a,b,c$ form a basis of $\dual$. Write $c=ua+zb+n/r$ with $n$ a unit normal. For any integers $i,j$, the area spanned by $a$ and $c+ia+jb$ has square $L/R+R(z+j)^2$ and is at least $r$. Applying the same argument to $b$ and $b-a$ gives, with $d(x)=\dist(x,\Z)$,
+\[
+ d(z)^2\ge 1-L/R^2,\quad
+ d(u)^2\ge 1-B/R^2,\quad
+ d(u+z)^2\ge 1-B'/R^2.
+\]
+These are the three pairwise distances on the unit circle between the points $0,u,-z$ modulo one. Their sum is at most one, since each distance is at most the corresponding consecutive arc length. Yet~\eqref{ratios} gives
+\[
+ d(z)+d(u)+d(u+z)>
+ \sqrt{1-1/\sigma}+2\sqrt{1-M/\sigma^2}
+ =(1-\sigma/2)+2(\sigma/4)=1 .
+\]
+The two square-root identities follow from the cubic. This contradiction proves the lemma.
+\end{proof}
+
+If $r\le s$, the lemma puts the entire basis $a,b$ in the list and $D=r$. If $r>s$, every independent pair has area at least $r>s$. This proves the upper bound in Theorem~\ref{main}.
+
+It can be wrong to restrict the search to pairs containing a shortest vector. For example, take the dual lattice to be the orthogonal sum of $d\Z$ and a triangular lattice of area $1/d$, with $1<d<(2/\sqrt3)^{1/3}$. Its shortest vectors lie on the axis since the planar minimum is $\sqrt{2/(\sqrt3 d)}>d$. Every independent pair containing an axial minimum has area greater than $d=s$, while a planar basis has area $1/d<s$.
+
+\section{Why a smaller cutoff fails}
+Fix $K<K_*$. Choose $1<d<\sqrt{\sigma}$ near $\sqrt{\sigma}$. Use the following basis for the dual lattice, with a variable $t$.
+\[
+ a=(d,0,0),\qquad b=(d/2,d^{-2},t),\qquad c=(0,0,d),
+ \qquad t_0=\sqrt{1-d^{-4}}.
+\]
+Its determinant is one. The cubic is positive at $d^2$, so $0<t_0<d/2$. For $t$ close to $t_0$ the shortest vector with coefficient $\pm1$ on $b$ has squared length $d^2/4+d^{-4}+t^2$. At $t=t_0$ this tends to $M$ as $d\uparrow\sqrt\sigma$. Vectors with coefficient of absolute value at least two have squared length at least $4d^{-4}>M$.
+
+First take $d$ so close that $1+d^2/4>\max(K^2,d^2)$. Then choose $\epsilon>0$ small enough that both $t=t_0\pm\epsilon$ lie in $(0,d/2)$ and retain the same strict inequalities for the lengths. In both cases $s=d$ and every visible vector belongs to $\Z a+\Z c$, which is fixed.
+
+The direct vectors have the form
+\[
+ \left(i/d,\ d^2(j-i/2-kt/d),\ k/d\right),\qquad i,j,k\in\Z .
+\]
+When $i^2+k^2\ge2$ their squared length is at least $2/d^2>d^2$. For $i=k=0$ the least nonzero square is $d^4>d^2$. For $|i|=1,k=0$ the least square is $d^{-2}+d^4/4>d^2$, again by the cubic. For $i=0,|k|=1$ the minimum is $d^{-2}+d^2t^2$, equal to $d^2$ at $t=t_0$.
+Thus the two signs of $\epsilon$ give opposite comparisons. This proves sharpness.
+
+\subsection*{Robustness of the obstruction}
+The ambiguity below $K_*$ persists for a set of positive Haar measure, even though each individual vector list can have measure zero. Choose $d\ne K$ above, with $\sqrt2d>K$. In the two examples the only possible visible vectors are $\pm a,\pm c$. Both comparisons are strict, and no length equals $K$. Locally only finitely many vectors can meet the cutoff since the basis and its inverse stay bounded.
+
+Vary $a,c$ in a common open neighbourhood of their initial values. For each such pair, the determinant fixes the normal component of $b$. Its two in-plane coordinates are free. Take disjoint small open sets of these coordinates near the two original choices. By shrinking all neighbourhoods we preserve the opposite comparisons, with exactly the same visible list for each fixed $a,c$. In these local coordinates on determinant-one bases the Haar density is smooth and positive. Fubini's theorem now gives positive error measure for every measurable decision based only on the list. Passing to lattices preserves this conclusion since a change of integral basis acts discretely.
+
+\subsection*{A radial counterexample}
+Use instead $a=(4/5,0,0)$, $b=(p,h,0)$, $c=(0,0,5/(4h))$. Take $(p,h)=(0,\sqrt{129/128})$ or $(1/8,\sqrt{127/128})$. In either case only $\pm a,\pm b$ are visible up to $K_*$. Indeed $|c|>K_*$, $|b-a|^2\ge129/128+16/25-1/5>M$, and larger absolute coefficients give no shorter candidates. The visible lengths with multiplicity agree. But $s=4/5$ and $r=4h/5$ since the shortest nonzero horizontal projection in the direct lattice has length at least $\min(5/4,1/h)$. The sign of $r-s$ changes. Directions carry essential information at the stated cutoff.
+
+\subsection*{Scope}
+This is a working result on exact three-dimensional mode lists. No reconstruction from a sky map or claim of priority is made. ChatGPT assisted with the problem, proofs, numerical checks and drafting.
+\begin{thebibliography}{1}
+\bibitem{NRR}
+E.~Nilsson, J.~Rowlett and F.~Rydell,
+\emph{The isospectral problem for flat tori from three perspectives},
+\href{https://arxiv.org/abs/2110.09457}{arXiv:2110.09457}.
+\end{thebibliography}
+\end{document}

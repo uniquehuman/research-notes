@@ -1,0 +1,172 @@
+% Short note on S251112cm, version 2 (19 Dec 2026).  Numbers derived from the result files come from numbers.tex, written by ../scripts/note_numbers_v2.py.
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix,longbibliography]{revtex4-2}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\graphicspath{{fig/}}
+\input{numbers}
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+\newcommand{\msun}{M_\odot}
+\newcommand{\cand}{S251112cm}
+\newcommand{\flow}{f_{\rm low}}
+
+\begin{document}
+
+\title{Low-frequency LIGO data disfavor a circular binary as the origin of the subsolar-mass candidate \cand{}}
+
+\author{Sergey Ivliev}
+\email[Contact author: ]{sergey@ivliev.org}
+\affiliation{Independent researcher}
+
+\date{19 December 2026}
+
+\begin{abstract}
+\cand{} is the most significant public alert for a compact binary with a component below one solar mass, and it has been discussed as a merger of primordial black holes. Its strain data became public on 16 December 2026. We locate the candidate in the data of the two LIGO detectors, at a detector-frame chirp mass of $0.276\,\msun$ and a network signal-to-noise ratio (SNR) of $\nEvRho$ above 45~Hz, and test it with the band 30--45~Hz, which we did not use to find it. For a binary on a circular orbit the squared SNR should rise from $\nEvFF$ to about $\nExpSig$; it falls to $\nEvTT$. None of \nNLoc{} signals with the parameters of the candidate, injected into the same stretch of data, loses as much. The added band favors noise over a circular binary with aligned spins by a Bayes factor of \nRxHigh. With a faster version of this statistic, none of \nNvPost{} circular and \nNvPrecp{} precessing signals drawn from its posterior and found by the same search is as low (95\% upper limits \nUqPost\% and \nUqPrecp\%), and neither is any of \nNvNoise{} time-slid noise coincidences. For a slightly eccentric binary, $e\simeq0.02$ at 45~Hz, the added band is neutral. Our samples do not separate this reading from noise. The value of the candidate in the eccentric model is common for noise (\nFvNoise\%) and uncommon for simulated eccentric binaries (\nFvEcc\%), but its gain in the eccentric over the circular model is rare for noise (\nFdNoise\%) and common for eccentric binaries (\nFdEccf--\nFdEccho\%). Combined, noise is favored by a factor of about \nLrAbsLo--5, depending on the density estimator and conditional on a selection that differs from that of the alert. The data disfavor neutron stars relative to black holes, but \nFTno\% of the noise coincidences show the same preference, so it is not evidence for a primordial origin. The data are better explained by noise, or by an unusual, slightly eccentric binary, than by a circular one.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A black hole lighter than the Sun would point to new physics, because stellar evolution is not expected to make one. Searches for compact binaries with a subsolar-mass component in the data of LIGO, Virgo and KAGRA (LVK) have found none \cite{LVK:2022ydq,LIGOScientific:2026wxz,LIGOScientific:2026kef,Kacanja:2026byy,Kacanja:2026nwi}. On 12 November 2025 the subsolar-mass search of the MBTA pipeline \cite{Allene:2025saz} issued a significant alert, \cand{} \cite{GCN42650}. Its false-alarm rate was first given as one per 6.2 years and later as about one per four years \cite{GCN42690}. The alert places the source-frame chirp mass between 0.1 and $0.87\,\msun$ and the distance at $93\pm27$~Mpc. Follow-up campaigns have found no confirmed counterpart \cite{Vieira:2026eof,Hall:2026gov,Paek:2026kat,Liu:2026hmk,Smith:2026yff,Anand:2026lbz}. The candidate has been interpreted as a merger of primordial black holes \cite{Haque:2026yum,Magaraggia:2026jhk}.
+
+The strain data of the third part of the fourth observing run (O4c) were released together with the catalog GWTC-6.0 \cite{Authors:2026fov,LIGOScientific:2026kyr}. The searches of that catalog do not cover subsolar masses, and the LVK results for this range will be reported separately \cite{Authors:2026fov}. Thakur \cite{Thakur:2026bzp} has fixed in advance an analysis that compares neutron stars with primordial black holes for this candidate. That comparison assumes that there is a signal. Here we ask the prior question: do the public data behave as they should if \cand{} is a compact binary?
+
+\section{Data and method}
+
+\subsection{Templates}
+\label{sec:data}
+
+We use the public 4~kHz strain of LIGO Hanford (H1) and Livingston (L1) \cite{LIGOScientific:2026kyr}. All data-quality flags are passed at the time of the candidate. The noise spectra are medians over overlapping 16~s segments, without the 100~s before the candidate. The templates are TaylorF2 inspirals with the phase to 3.5 post-Newtonian (PN) order and aligned spins \cite{Buonanno:2009zt,Mishra:2016whh}, between a low-frequency cut-off $\flow$ and 1000~Hz. For eccentric orbits we add the leading-order phase of Ref.~\cite{Moore:2016qxz}, with the eccentricity $e$ given at 45~Hz. Between 30 and 1000~Hz our phase agrees with LALSimulation \cite{lalsuite} to 0.01~rad for component spins up to 0.1; for spins up to 0.9 the mismatch is at most 1.3\%, and the eccentric term agrees. Neighboring templates are filtered together by relative binning \cite{Zackay:2018qdy}.
+
+\subsection{Two measures of the added band}
+
+The candidate is selected above 45~Hz, the frequency at which the LVK subsolar template banks start \cite{LIGOScientific:2026kef}. We then lower the cut-off to 30~Hz, which adds about 420~s of inspiral before the binary reaches 45~Hz.
+
+The first measure is the loudness $\rho^2(\flow)=\rho_{\rm H1}^2+\rho_{\rm L1}^2$, maximized over the chirp mass, the mass ratio $q\ge0.5$, component spins $|\chi|\le0.1$, the time and, in each detector, the amplitude and phase. The spin range is that of the LVK banks for components below $0.5\,\msun$ \cite{LIGOScientific:2026kef}. For the measured noise spectra a signal should gain $\nExpGain\pm\nExpSigma$ when the band is added. For noise and a fixed template, $\rho^2$ would fall to about $\nExpNoise$; the new maximization recovers part of this.
+
+The second measure is the Bayes factor of the added band. Let $Z_M(\flow)$ be the evidence of a signal model $M$ relative to noise for the data between $\flow$ and 1000~Hz. For stationary Gaussian noise the two bands are independent, so
+\begin{equation}
+R_M = \frac{Z_M(30~{\rm Hz})}{Z_M(45~{\rm Hz})} = \frac{p(d_{30\text{--}45}\,|\,d_{45\text{--}1000},M)}{p(d_{30\text{--}45}\,|\,{\rm noise})}
+\end{equation}
+is the probability of the data in the added band predicted by $M$ after it has been fitted above 45~Hz, divided by the probability of the same data for noise. This holds when the two evidences use the same prior and the same noise spectra, as ours do. $R_M$ needs no threshold or window. It multiplies the odds that follow from the data above 45~Hz and from the search; it is not the odds themselves.
+
+Both models have a chirp mass uniform in a narrow window around the maximum, a prior uniform in the component masses at fixed chirp mass, and aligned spin components distributed as the projections of isotropic spins with magnitudes uniform up to $\chi_{\max}$. The circular model has $q\ge0.1$ and $\chi_{\max}=0.95$; we also give results for 0.05 and 0.4. The eccentric model has $q\ge0.1$, $\chi_{\max}=0.05$ (0.4 as a check) and $e$ uniform in 0--0.05.
+
+For the candidate we compute $Z_M$ with H1, L1 and Virgo. The likelihood is that of stationary Gaussian noise with the spectra of Sec.~\ref{sec:data}, which are not marginalized over; the phase is marginalized analytically. The distance is uniform in volume up to 500~Mpc, the sky position and orientation are isotropic, the chirp-mass window is $0.2753$--$0.2765\,\msun$, and the arrival time is uniform within $\pm12$~ms. The evidences are computed by importance sampling with \nIsDraws{} draws from the prior per model and cut-off. Their statistical errors come from independent batches of draws. The smallest effective sample size of any model and cut-off is \nEssMin. We repeat the calculations for the three main models (circular with $\chi_{\max}=0.95$, eccentric with 0.05 and 0.4) twice with new random numbers. The three runs of each model agree to within \nRepSpread{} in $\ln R_M$, up to twice the batch errors, so we take this spread as the numerical uncertainty.
+
+For the large samples below we use a faster version with the two LIGO detectors. For each set of intrinsic parameters $\theta$, $\rho^2(\theta)$ is maximized over the arrival times, within 3~ms of the trigger, and over the amplitude and phase in each detector. We then take $Z_M\propto\int\pi(\theta)\,e^{\rho^2(\theta)/2}\,d\theta$, with the prior $\pi$ of the model and draws restricted to within a mismatch of 0.25 of the main maxima above 45~Hz. The two cut-offs use the same draws. This is a proxy for the evidence that profiles the extrinsic parameters instead of marginalizing over them. For the candidate it differs from the full analysis by \nProxyLo--\nProxyHi{} in $\ln R_M$, and we have not compared the two for the samples, so we compare the fast values of the candidate only with fast values of the samples.
+
+The LVK applied a similar check to an earlier candidate, S241229bq, whose SNR decreased when the cut-off was lowered \cite{LIGOScientific:2026kef}. We do not know the cut-off of the online search in O4c; the offline MBTA search of the second part of the run filtered from 35~Hz \cite{LIGOScientific:2026kef}. If the online search used frequencies below 45~Hz, the selection favors upward fluctuations in part of the added band. This makes our test of the signal hypothesis conservative, but it would make noise coincidences like \cand{} rarer than we find.
+
+\subsection{Comparison samples}
+
+The noise sample consists of coincidences between H1 and L1 data shifted in time by more than 2~s, which no signal can produce. They come from the search of Sec.~\ref{sec:far}. Its cuts define the selection used for all samples: a lattice SNR above 8.6, less than 7.6 in each detector, and a trigger template with $m_1<0.5\,\msun$, $q>0.5$ and a chirp mass of 0.2722--$0.2798\,\msun$. Each 2~s of data is used at most three times.
+
+Simulated signals go through the same steps. They are added to the data within one day of the candidate, at random times that pass the data-quality cuts of Sec.~\ref{sec:far}, with network SNR distributed as $\rho^{-4}$ between 8.2 and 11 and a random H1--L1 delay. The SNR is split between the detectors as for the candidate, with an H1/L1 ratio of 0.79--1.27. Each signal is then found by a lattice search with the 68\,087 templates of the bank of Sec.~\ref{sec:far} that lie within $0.006\,\msun$ of the chirp mass of the candidate (the noise search used the whole bank), with the arrival times free within $\pm20$~ms of a guess that is off by up to 15~ms and the delay free within $\pm10$~ms. It must pass the cuts above, and all statistics are computed at its trigger's own times and delay, as for the candidate and for noise. Finally, we keep only objects with $8.7\le\rho(45~{\rm Hz})\le10.2$; the candidate has $\nEvRho$. Of the \nInjPost, \nInjPrecp, \nInjEccf{} and \nInjEccho{} simulated signals of the four sets below, \nPassPost, \nPassPrecp, \nPassEccf{} and \nPassEccho\% pass the cuts, before the window in $\rho$. Most of the others are found with a trigger template with $m_1\ge0.5\,\msun$ or $q\le0.5$ (\nFailMass\% of the eccentric ones). This selection depends on the eccentricity: of the eccentric signals with $e<0.01$ at 45~Hz \nPassLowE\% pass, of those with $e>0.03$ only \nPassHighE\%, and the selected eccentric set of the first kind has a median $e$ of \nEselEccf.
+
+There are four sets of signals:
+\begin{itemize}
+\item \emph{circular}: aligned spins, with masses and spins drawn from the posterior of the candidate above 45~Hz in the circular model with $\chi_{\max}=0.95$;
+\item \emph{precessing}: masses from the same posterior and isotropic spins with magnitudes up to 0.95, generated with IMRPhenomXP \cite{Pratten:2020ceb};
+\item \emph{eccentric}: masses and spins from the posterior of the eccentric model, with $e$ uniform in 0--0.05, the prior of that model;
+\item \emph{eccentric, high order}: as before with $e=0.01$--0.03, but generated with the TaylorF2Ecc model of LALSimulation \cite{lalsuite} at its highest eccentric PN order, to test our leading-order phase.
+\end{itemize}
+The loudness test of Sec.~\ref{sec:loud} also uses an earlier set of slowly spinning circular signals with $q=0.7$--1, analyzed at their known times. A further \nNLoc{} circular signals have the masses and spins of the posterior of the candidate and its SNR in each detector. They are injected 15 to 560~s before and after the candidate, into the same stretch of data.
+
+\section{Results}
+
+\subsection{The candidate above 45 Hz}
+
+The candidate is clearly present at the time of the alert, with an SNR of 6.5 in H1 and 6.8 in L1. The $\chi^2$ test \cite{Allen:2004gu} with eight frequency bands gives 0.6 and 1.4 per degree of freedom. \emph{If} it is a circular binary with spins up to 0.4, the component masses are $\nMone$ and $\nMtwo\,\msun$ in the detector frame and the effective spin is $\nChieff$ (90\% intervals).
+
+\subsection{Loudness below 45 Hz}
+\label{sec:loud}
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{cutoff}
+\caption{Change of the squared network SNR when the low-frequency cut-off is lowered from 45~Hz, with circular templates. Points: \cand{}. Bands: central 68\% of simulated circular binaries with $q=0.7$--1 and small spins, analyzed at their known times (blue), and of time-slid noise coincidences (gray) of similar loudness; the lines are medians.}
+\label{fig:cutoff}
+\end{figure}
+
+With circular templates $\rho^2$ falls from $\nEvFF$ to $\nEvTT$ (Fig.~\ref{fig:cutoff}). None of \nNCirc{} simulated circular binaries analyzed at their known times loses as much. Such a loss is large for noise, too: the median change is $\nMedNoise$, \nFNoise\% of the noise coincidences lose as much at 30~Hz, and none does at 40~Hz.
+
+The loss is not caused by the local state of the detectors. For the \nNLoc{} signals injected into the same stretch we use templates with $|\chi|\le0.4$ and $q\ge0.3$, with which \cand{} changes by $\nEvLoc$. None of the injected signals loses as much (below \nULoc\% at 95\% confidence), and their median change is $\nMedLoc$. Five choices of the noise spectrum give changes between $\nRobLo$ and $\nRobHi$. After the new maximization the loss appears in H1, between 40 and 45~Hz. It is not due to a spectral line, because removing any one of the five 1-Hz intervals leaves at least half of it. It is also not special to H1: for the template that fits best above 45~Hz, the normalized overlaps with the data in three 5-Hz bands and two detectors add up to $\nOvCirc$, and both detectors contribute negative values. Noise gives $0\pm\nOvSig$, and a signal described exactly by this template gives $\nOvExp$. The errors of the parameters lower the value expected for a signal, so this check is only indicative.
+
+\subsection{Bayes factor of the added band}
+
+\begin{table}
+\caption{Bayes factor $R$ of the band 30--45~Hz for the circular and the eccentric model. First four rows: \cand{}, with the full analysis (statistical error from batches of draws, and two repetitions with new random numbers; we take their spread, up to \nRepSpread, as the numerical uncertainty) and with the fast version used for the samples. Other rows: number $N$ of objects that pass the selection, median of $\ln R$, and number $n$ of objects with the same or a lower value than \cand{}.}
+\label{tab:bf}
+\begin{ruledtabular}
+\begin{tabular}{lccccc}
+ & & \multicolumn{2}{c}{circular model} & \multicolumn{2}{c}{eccentric model} \\
+ & $N$ & $\ln R$ & $n$ & $\ln R$ & $n$ \\
+\hline
+\cand{}, full & & $\nRHighP\pm\nRHighErr$ & & $\nREccP\pm\nREccErr$ & \\
+\quad repetition 1 & & $\nRHighRepA$ & & $\nREccRepA$ & \\
+\quad repetition 2 & & $\nRHighRepB$ & & $\nREccRepB$ & \\
+\cand{}, fast & & $\nXQ$ & & $\nXE$ & \\
+\hline
+circular & \nNvPost & $\nMqPost$ & \nKqPost & $\nMvPost$ & \nKvPost \\
+precessing & \nNvPrecp & $\nMqPrecp$ & \nKqPrecp & $\nMvPrecp$ & \nKvPrecp \\
+eccentric & \nNvEccf & $\nMqEccf$ & \nKqEccf & $\nMvEccf$ & \nKvEccf \\
+eccentric, high order & \nNvEccho & $\nMqEccho$ & \nKqEccho & $\nMvEccho$ & \nKvEccho \\
+noise & \nNvNoise & $\nMqNoise$ & \nKqNoise & $\nMvNoise$ & \nKvNoise \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{samples}
+\caption{Bayes factors $R$ of the band 30--45~Hz for the circular (horizontal) and the eccentric (vertical) model, fast version: (a) noise, (b) simulated binaries drawn from the posterior of the candidate and passed through the same search; triangles: eccentric binaries generated at higher eccentric PN order. Star: \cand{}. Positive values favor the signal model over noise. \nNOff{} of the \nNAll{} objects lie beyond the axes, mostly with a disturbance in the added band, and are not shown. (c) Log-likelihood ratio between black holes and neutron stars with the APR4 equation of state, with circular templates; the noise row uses the coincidences of the loudness test of Sec.~\ref{sec:loud}. The dashed line is \cand{}; bars span 5--95\%, thick ticks are medians. Three neutron-star binaries lie below $-60$.}
+\label{fig:samples}
+\end{figure*}
+
+For the circular model the full analysis gives $\ln R=\nRHighP\pm\nRHighErr$, and the repetitions give $\nRHighRep$. The added band favors noise by a factor of \nRxHigh. With $\chi_{\max}=0.05$ and 0.4 the factors are \nRxLow{} and \nRxMid. Table~\ref{tab:bf} and Fig.~\ref{fig:samples} show the fast version for the samples. Among the circular and precessing signals drawn from the posterior of the candidate and found by the same search, \nKqPost{} of \nNvPost{} and \nKqPrecp{} of \nNvPrecp{} have a value as low as \cand{}.
+
+An eccentric orbit changes the Bayes factor of the candidate. For the eccentric model the Bayes factor of the band is $\ln R=\nREccP\pm\nREccErr$ (repetitions $\nREccRep$): the band neither supports nor disfavors it. With spins up to 0.4 in this model, $\ln R=\nREccS$. The added band also fixes the eccentricity, $e=\nEffTT$ ($\nEffWideTT$ with the larger spins). Above 45~Hz alone the data do not require it when the spins may reach 0.4: then any value between \nEffWideLo{} and \nEffWideHi{} is allowed (90\% interval). With the same spin prior in both orbit models, $\chi_{\max}=0.05$, the eccentric model is preferred by $e^{\nMsLowFF}$ above 45~Hz and by $e^{\nMsLowTT}$ from 30~Hz. With $\chi_{\max}=0.4$ in both the numbers are $e^{\nMsMidFF}$ and $e^{\nMsMidTT}$. Above 45~Hz the preference for an eccentric orbit thus depends on the spin prior; from 30~Hz the eccentric model is preferred under both. For the best eccentric template all six overlaps in the added band are positive and add up to $\nOvEcc$, though the fit includes these data. These values assume our leading-order eccentric phase. For the signals generated at higher eccentric PN order, the fit with this phase recovers $e$ with a median error of $\nEhoBias$ (90\% of the errors between $\nEhoBiasLo$ and $\nEhoBiasHi$) and gives Bayes factors of the eccentric model similar to those of the leading-order signals with the same eccentricities, 0.01--0.03 (medians $\nMvEccho$ and $\nMvEccfMid$).
+
+Does \cand{} then look more like an eccentric binary or like noise? No object of any sample is as low as \cand{} in both models (Fig.~\ref{fig:samples}). In one respect it looks like noise: a neutral band is typical of noise but not of eccentric binaries. Simulated eccentric binaries usually gain from the added band, with median fast values of $\nMvEccf$ and $\nMvEccho$ in the eccentric model, as a signal should; \cand{} has $\nXE$. In the eccentric model alone, \nFvNoise\% of the noise coincidences have a value as low as \cand{}, but only \nKvEcc{} of the \nNvEcc{} eccentric binaries of both sets, or \nFvEcc\% (90\% interval \nFvEccLo--\nFvEccHi\%). In another respect \cand{} does resemble an eccentric binary: its eccentric value exceeds its circular one by \nDiffEv, as for \nFdNoise\% of the noise coincidences, but for \nFdEccf\% and \nFdEccho\% of the two eccentric sets. In the circular model \cand{} lies at the edge of every sample: none of the noise coincidences is as low, and \nKqEccAll{} of the eccentric binaries are. The pieces of evidence point in opposite directions, and only a joint estimate can weigh them. Within 2 of it in both values there are \nNbNoise{} of \nNvNoise{} noise coincidences and \nNbEcc{} of \nNvEcc{} eccentric binaries; within 1.5 there are \nNbNoiseB{} and \nNbEccB. Enlarging the eccentric samples did not add objects close to \cand{}, so the joint estimate rests on few of them. A Gaussian kernel of width 1 in $\ln R$ gives a ratio of the noise density to the density of eccentric binaries of \nLrEcc, with a 90\% bootstrap interval of \nLrEccLo--\nLrEccHi; the bootstrap does not account for the reuse of data in the noise sample. With the two eccentric sets taken separately it is \nLrEccfOne{} and \nLrEcchoOne. For widths of 0.5--2 the ratio lies between \nLrEccMin{} and \nLrEccMax; distances to the 3rd to 10th nearest neighbors give \nLrKnnLo--\nLrKnnHi. For the \nNvEccMid{} eccentric binaries injected with $e=0.015$--0.025 the kernel ratio is \nLrMidLo--\nLrMidHi{} for widths of 0.75--2. If the fast $R$ were an exact likelihood ratio of the band, the ratio would be $1/R=e^{\nXEneg}\approx\nInvFast$ for the fast value of \cand{}, and \nInvFullLo--\nInvFullHi{} for its full value. Our estimates are of this order; the differences reflect the proxy, the non-Gaussian noise and the selection. For the circular and precessing sets the kernel ratio is at least \nLrCirc{} for widths of 0.5--2. All these ratios are conditional on our samples, and they do not separate noise from a slightly eccentric binary. The eccentric sets are drawn from the posterior of \cand{}; other populations of eccentric binaries could fill the two Bayes factors differently. The noise comes from a search that ranks only by SNR (Sec.~\ref{sec:far}), and the selection that found \cand{} also tests the consistency of times, phases and amplitudes between detectors. That selection could change how noise and signals populate the two Bayes factors, and we cannot reproduce it.
+
+\subsection{Black holes or neutron stars?}
+
+Neutron stars of $0.3\,\msun$ have tidal deformabilities of $(4$--$13)\times10^5$ for the equations of state APR4, SLy and H4 \cite{Read:2008iy,Hinderer:2009ca}, large enough to change the phase by many radians \cite{Flanagan:2007ix}. Assuming a circular binary, templates with the tides \cite{Vines:2011ud} of APR4 and SLy fit \cand{} above 45~Hz worse than black-hole templates by $\Delta\ln L=\nTidEv$ and $\nTidEvS$. With eccentric templates from 30~Hz the differences are $\nTidEccA$ and $\nTidEccS$, but we have not calibrated the test with eccentric neutron-star signals, so for the eccentric reading this result is only indicative. The test recognizes neutron stars: none of \nNTns{} simulated binaries with these tides prefers black holes (Fig.~\ref{fig:samples}c). But \nFTno\% of the noise coincidences prefer black holes at least as strongly as \cand{}, not much less than the \nFTbh\% of simulated black-hole binaries. The coincidences were selected with black-hole templates, and noise that resembles such a template does not resemble a tidal one. For a candidate found in this way the preference for black holes says little about whether the signal is real.
+
+\subsection{Rate of similar coincidences in one day of data}
+\label{sec:far}
+
+We searched the coincident H1 and L1 data within one day of the candidate (1.00~day) with 551\,196 circular templates of chirp mass 0.25--$0.35\,\msun$, spins up to 0.1 below and 0.9 above $0.5\,\msun$, and estimated the background with time slides \cite{Usman:2015kfa} of 0.1~s. Seconds with an excess of triggers are removed, about 4\% of the data of each detector. In a random subset of slides worth \nFarT{} years we refined all \nFarClusters{} coincidences above a lattice SNR of 8.6 in the same way as the candidate. After coincidences with more than 7.6 in one detector are dropped, \nFarN{} are louder than \cand{}. This is \nFarSub{} per year in this mass range, or about \nFarTot{} per year after a factor 3.39 for the size of the full subsolar bank. Both cuts were chosen with the candidate known and favor it. The rate is some \nFarRatio{} times the LVK value. This does not contradict the LVK: our ranking uses only the SNR, while the LVK searches also use the consistency of times, phases and amplitudes between detectors and a longer background. It means that our noise sample is drawn from a less selective search than the one that found \cand{}.
+
+\section{Discussion}
+
+The band 30--45~Hz disfavors the simplest reading of \cand{}, a binary on a circular orbit, for the populations we tested: aligned spins up to 0.95 and precessing spins up to 0.95, with the masses of the posterior of the candidate. Two readings fit better. One is noise. The LVK false-alarm rate of one per four years and the 107 days in which both LIGO detectors observed in O4c give about 0.07 expected false alarms of this significance; with the 349 days of the whole fourth run it is about 0.24. The chance of such a false alarm is therefore not negligible. The other reading is a binary with $e\simeq0.02$ at 45~Hz. It fits the added band as well as noise in the full analysis, and our samples favor noise over it by a factor of a few, which does not separate the two. Binaries lose their eccentricity during the inspiral, so such a value requires an origin shortly before the merger. It has been proposed for subsolar-mass neutron stars that merge one after another in the disk of a collapsing star \cite{Wu:2026hth}; the tidal test disfavors neutron stars, but it is not calibrated for eccentric signals. We see no observation that singles out primordial black holes.
+
+Several limits apply. We chose the added band after we had located the candidate in the open data, but before we looked below 45~Hz. The eccentric model and the Bayes factor were added after we had seen the loss with circular templates. The eccentric phase is of leading order; the test with higher-order signals covers $e\le0.03$ and small spins. Binaries that are both eccentric and precessing are not covered, and neither are precessing models in the evidence. The comparison samples are selected by the cuts of our search, not by the alert pipeline; the eccentric samples hold a few hundred objects, few of them close to the candidate; and the fast statistic was compared with the full evidence only for the candidate. About a tenth of all objects contain a disturbance in the added band that raises both Bayes factors; they do not affect the low values discussed here. The noise spectra are fixed estimates, and calibration errors are not modeled. The background comes from a single day.
+
+Two practical points do not depend on the fate of this candidate. A tidal preference for black holes in a subsolar candidate should be calibrated on noise coincidences before it is read as evidence for a primordial origin. And lowering the cut-off costs little for a single candidate and tests the signal hypothesis, including the shape of the orbit, with data that the search did not use. The LVK results for O4c subsolar masses and the analysis fixed in advance in Ref.~\cite{Thakur:2026bzp}, which starts at 25~Hz, will test our conclusions.
+
+\section{Conclusions}
+
+In open LIGO data \cand{} is a coincidence of SNR $\nEvRho$ above 45~Hz that does not continue to lower frequencies as a circular binary would. The added band favors noise over a circular binary by a factor of \nRxHigh, and none of the tested circular signals drawn from its posterior behaves like it. The band does not separate noise from a binary with an eccentricity of 0.02 at 45~Hz: our comparison samples favor noise by a factor of about \nLrAbsLo--5, a number that depends on the density estimator and on how the samples are selected. The data give no evidence that \cand{} is a merger of primordial black holes.
+
+\begin{acknowledgments}
+This research has made use of data or software obtained from the Gravitational Wave Open Science Center (gwosc.org), a service of the LIGO Scientific Collaboration, the Virgo Collaboration, and KAGRA. This material is based upon work supported by NSF's LIGO Laboratory which is a major facility fully funded by the National Science Foundation, as well as the Science and Technology Facilities Council (STFC) of the United Kingdom, the Max-Planck-Society (MPS), and the State of Niedersachsen/Germany for support of the construction of Advanced LIGO and construction and operation of the GEO600 detector. Additional support for Advanced LIGO was provided by the Australian Research Council. Virgo is funded, through the European Gravitational Observatory (EGO), by the French Centre National de Recherche Scientifique (CNRS), the Italian Istituto Nazionale di Fisica Nucleare (INFN) and the Dutch Nikhef, with contributions by institutions from Belgium, Germany, Greece, Hungary, Ireland, Japan, Monaco, Poland, Portugal, Spain. KAGRA is supported by Ministry of Education, Culture, Sports, Science and Technology (MEXT), Japan Society for the Promotion of Science (JSPS) in Japan; National Research Foundation (NRF) and Ministry of Science and ICT (MSIT) in Korea; Academia Sinica (AS) and National Science and Technology Council (NSTC) in Taiwan. LALSuite \cite{lalsuite} and Bilby \cite{Ashton:2018jfp} were used for cross-checks, and LALSuite for the precessing signals.
+\end{acknowledgments}
+
+\section*{Data availability}
+
+The strain data are public \cite{LIGOScientific:2026kyr}. The analysis code (MIT-0 license) and the template banks and result tables (CC0) are archived on Zenodo, \href{https://doi.org/10.5281/zenodo.25361772}{doi:10.5281/zenodo.25361772}; version 2 of the archive belongs to this version of the note. With them the figures and the numbers derived from the samples and evidence calculations are regenerated by one script, and the searches and samples are rerun from the strain data with the same code.
+
+\section*{Conflicts of interest}
+
+The author declares no conflict of interest.
+
+\section*{AI use disclosure}
+
+AI tools were used substantively in this work. AI agents (Anthropic's Claude Opus 5.5 through Claude Code, 16--19 December 2026) proposed the tests, wrote the codes, carried out the runs and the analysis, and drafted the text. They worked under the direction of the author, who set the question, approved the analysis plan and its cost, and takes full responsibility for the results and the text. The codes were checked against LALSimulation and Bilby and with simulated signals, and the numbers derived from the result files are inserted into the text by a script.
+
+\bibliography{refs}
+
+\end{document}

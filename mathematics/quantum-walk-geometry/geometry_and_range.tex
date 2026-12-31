@@ -1,0 +1,671 @@
+% Standalone companion note. Compile with Tectonic or XeLaTeX.
+\documentclass[11pt]{amsart}
+\usepackage[hmargin=1.15in,vmargin=1.11in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,tikz}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Geometry, channels, and range in an inverse problem for quantum walks},
+ pdfauthor={Sergey Ivliev},pdfsubject={Research note on exact realizations of trace differences}}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\newcommand{\ZZ}{\mathbf{Z}}
+\newcommand{\CC}{\mathbf{C}}
+\newcommand{\RR}{\mathbf{R}}
+\newcommand{\TT}{\mathbf{T}}
+\newcommand{\NN}{\mathbf{N}_0}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\DF}{\det\nolimits_{\mathrm F}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Ran}{ran}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\re}{Re}
+\newcommand{\unit}{\overline{\mathbb D}}
+\newcommand{\sect}[1]{\clearpage\section{#1}}
+\begin{document}
+\title[Geometry, channels, and range]{Geometry, channels, and range\\in an inverse problem for quantum walks}
+\author{Sergey Ivliev}
+\address{Independent Researcher, Vienna, Austria}
+\date{Research note, 30 December 2026}
+\begin{abstract}
+Suppose we know the change in the total return amplitude after every
+number of steps. How much space does a quantum walk need to reproduce
+these data? For a sitewise antiunitary symmetry squaring to minus one,
+we give three sharp choices of dimension, channel count and step range
+when the reference walk is free to vary. Fixing it to a translation
+changes the answer. We also construct an exact one-channel model when
+the symmetry may mix sites, and find its sharp power law in two examples.
+\end{abstract}
+\maketitle
+\section{What is given and what can be chosen?}
+After $m$ steps, compare two unitary walks $A$ and $B$. The data are
+$c_m=\Tr(A^m-B^m)$ for every $m\ge1$. We require $A-B$ to have finite
+rank. The data are equivalent to a single function
+\begin{equation}\label{D}
+ D(z)=\DF\!\big((I-zA)(I-zB)^{-1}\big)
+ =\exp\!\left(-\sum_{m\ge1}c_m z^m/m\right),\qquad |z|<1 .
+\end{equation}
+This is the perturbation determinant identity \cite{Krein}. The trace
+is taken after subtraction. Assume throughout that the target $D$ is
+nonconstant, analytic and zero-free near the closed unit disk $\unit$, has real Taylor
+coefficients and satisfies $D(0)=1$. Reality is necessary since the
+symmetry below conjugates the trace and preserves both walks.
+
+Sites form a set $X\subset\RR^s$ with mutual distances at least one.
+There are $d<\infty$ complex amplitudes at each site. The Hilbert space
+is $\ell^2(X,\CC^d)$. The range $R$ is the largest distance allowed for
+a nonzero block of either $A$ or $B$ in one complete step. A common
+antiunitary $J$ obeys $J^2=-I$, $JA=AJ$ and $JB=BJ$. Initially $J$
+preserves each site. We allow independent parts on the same line.
+\begin{theorem}\label{main}
+When both walks can be chosen for the target, the coordinatewise
+minimal triples $(s,d,R)$ are $(1,2,2)$, $(1,4,1)$ and $(2,2,1)$.
+\end{theorem}
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Construction & Dimension $s$ & Channels $d$ & Step range $R$\\
+\midrule
+Line & 1 & 2 & 2\\
+Line with paired sites & 1 & 4 & 1\\
+Zigzag in the plane & 2 & 2 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every feasible triple is at least one of these rows in all three coordinates. Here $s$ measures Euclidean
+embedding dimension. The planar example uses just two parallel rows.
+For elementary gates, two layers of nearest-neighbour gates on a line
+with two channels suffice. A complete step can travel twice as far.
+
+\sect{Why a two-channel line needs range two}
+\label{lower}
+A sitewise $J$ pairs any unit vector with an orthogonal partner.
+Consequently $d$ is even. A finite set of sites cannot realize our data.
+In finite dimension \eqref{D} is a ratio of two polynomials whose zeros
+are on the unit circle. All zeros and poles must cancel, giving $D=1$.
+This also rules out $s=0$.
+
+A finite-rank matrix of bounded range on a separated set has only
+finitely many nonzero blocks. Indeed, finitely many columns span its
+range. Each is finitely supported, and the same argument applies to
+the adjoint. Thus $R<1$ would give only a finite change of independent
+sites, again forcing $D=1$.
+
+It remains to exclude $s=1$, $d=2$, $R<2$. Put the sites in order and
+fill missing ends with idle sites. A step $U$ is block tridiagonal.
+Choose a basis at each site in which $J(u,v)=(-\bar v,\bar u)$.
+Each block has the form
+\[
+ T=\begin{pmatrix}a&b\\-\bar b&\bar a\end{pmatrix},
+ \qquad T^*T=(|a|^2+|b|^2)I.
+\]
+Every nonzero block is invertible. Set
+$a_i=\norm{U_{i+1,i}}^2$ and $b_i=\norm{U_{i,i+1}}^2$.
+Row and column norms give $a_i-b_i=a_{i-1}-b_{i-1}$.
+Columns $i$ and $i+2$ overlap in at most one row, so $a_i b_{i+1}=0$.
+If the constant difference is positive, all $a_i$ are positive and
+all $b_i$ vanish. Orthogonality of consecutive columns then kills
+every diagonal block. This is a weighted right shift. A negative
+difference gives a left shift. At difference zero the edges with
+$a_i=b_i>0$ are disjoint. Only single sites and isolated pairs remain.
+
+The two walks agree outside a finite region, hence have the same
+constant difference. Two shifts in the same direction have zero trace
+differences. In the last case, cut on common missing edges on either
+side of the change and use the finite-dimensional argument. This
+proves the lower bounds in Theorem~\ref{main}.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=0.99cm,y=0.99cm,every node/.style={font=\small}]
+\definecolor{ink}{RGB}{25,61,100}
+\definecolor{rust}{RGB}{164,65,21}
+\begin{scope}[shift={(0,0)}]
+\draw[ink,thick] (0,0)--(5,0);
+\foreach \x in {0,...,3}{\draw[rust,semithick] (\x,0) to[bend left=42] (\x+2,0);}
+\foreach \x in {0,...,5}{\fill[ink] (\x,0) circle (2pt);\node[below] at (\x,-.03) {\x};}
+\node at (2.5,-1.05) {Line, range two};
+\end{scope}
+\begin{scope}[shift={(8.3,-.25)}]
+\foreach \x in {0,...,7}{\coordinate (P\x) at ({0.5*\x},{0.8660254*mod(\x,2)});}
+\foreach \x in {1,...,7}{\pgfmathtruncatemacro{\pr}{\x-1}\draw[ink,thick] (P\pr)--(P\x);}
+\foreach \x in {2,...,7}{\pgfmathtruncatemacro{\pr}{\x-2}\draw[rust,thick] (P\pr)--(P\x);}
+\foreach \x in {0,...,7}{\fill[ink] (P\x) circle (2pt);}
+\foreach \x in {0,2,4,6}{\node[below] at (P\x) {\x};}
+\foreach \x in {1,3,5,7}{\node[above] at (P\x) {\x};}
+\node at (1.75,-.8) {Plane, range one};
+\end{scope}
+\end{tikzpicture}
+\caption{Permitted links of length one and two in the site ordering.
+The zigzag makes both Euclidean lengths equal to one. Edges indicate
+possible transitions, with no assertion that all are used.}
+\label{zig}
+\end{figure}
+
+\sect{Constructing the three walks}
+\label{make}
+We first construct a scalar pair with determinant $G=\sqrt D$, using
+the branch $G(0)=1$. Then we use two identical real copies. Both
+walks commute with $J(u,v)=(-\bar v,\bar u)$, and the determinant
+squares. The following two building blocks can occupy opposite
+half-lines of $\ZZ$, with no link across the cut.
+
+\subsection{The building blocks}
+For a probability measure $\mu$ of infinite support on the unit
+circle, write $C_\mu$ for the matrix of multiplication by $w$. Its basis is found
+by orthonormalizing $1,w,w^{-1},w^2,w^{-2},\ldots$.
+This is the CMV matrix \cite{CMV,Simon}. It is real for a
+conjugation-invariant measure, and has range at most two.
+The factorization $C_\mu=LM$ uses one layer of disjoint two-site
+unitaries on even bonds and one on odd bonds. In the real case the
+matrices take the form
+\[
+ \Theta(a)=\begin{pmatrix}a&\sqrt{1-a^2}\\ \sqrt{1-a^2}&-a\end{pmatrix},
+ \qquad
+ \begin{aligned}
+ L&=\Theta(\alpha_0)\oplus\Theta(\alpha_2)\oplus\cdots,\\
+ M&=1\oplus\Theta(\alpha_1)\oplus\Theta(\alpha_3)\oplus\cdots .
+ \end{aligned}
+\]
+Here $|a|<1$. Each layer has range one and the product has range at
+most two. We use the standard compression formula \cite[Theorem 5.3]{Simon}
+\[
+ \det(w I_n-C_\mu^{(n)})=\Phi_n(w),
+\]
+where the superscript means the first $n$ rows and columns, and $\Phi_n$
+is the monic orthogonal polynomial. Write $\dd m=\dd t/(2\pi)$.
+
+\smallskip\noindent\textbf{A positive real part.}
+For $F$ analytic near $\unit$ with $F(0)=1$, real coefficients and $\re F>0$ on $\unit$,
+take $\dd\mu(e^{it})=\re F(e^{it})\,\dd m$. Put $B=C_\mu$ and
+$A=B(I-2P_0)$, where $P_0$ projects onto site zero. The rank-one
+determinant is
+\[
+ 1+2\sum_{j\ge1}z^j\ip{e_0}{B^j e_0}
+ =1+2\sum_{j\ge1}z^j\int e^{ijt}\,\dd\mu(e^{it})=F(z).
+\]
+The sign flip fits into the unpaired site of the first layer.
+
+\smallskip\noindent\textbf{A polynomial.}
+Let $P$ be real of degree $k$, $P(0)=1$, with no zero on $\unit$.
+Use $A=C_\nu$ with $\dd\nu=c|P|^{-2}\dd m$ normalized, and $B=C_m$.
+For $n\ge k$, $\Phi_n(w)=w^n P(1/w)$. This polynomial is monic
+and orthogonal to $w^j$ for $j<n$ since $w^{n-j}/P(w)$ has zero
+mean. The CMV parameters $-\overline{\Phi_{n+1}(0)}$ thus vanish
+for $n\ge k$. Only finitely many blocks change. The two compressed
+determinants of $I-zU$ are $P(z)$ and $1$. For any fixed power,
+the trace difference stabilizes as the compression grows. A path
+contributing to the difference must reach the changed blocks.
+Thus \eqref{D} gives $P$ exactly.
+
+\subsection{Assembly}
+Choose a real Taylor polynomial $P$ of $G$ with
+$\max_{\unit}|P-G|<\tfrac13\min_{\unit}|G|$. Then $F=G/P$ has
+$|F-1|<1/2$. The two blocks give $PF=G$ exactly.
+Doubling gives $(1,2,2)$. Group adjacent sites into pairs to obtain
+$(1,4,1)$. Alternatively put site $n$ at
+$(n/2,(\sqrt3/2)(n\bmod 2))$ as in Figure~\ref{zig}. This gives
+$(2,2,1)$ and completes the proof of Theorem~\ref{main}.
+
+\sect{Fixing the reference walk changes the answer}
+\label{shift}
+Let $B$ be the translation by $e_1$ on $\ZZ^s$ with $d$ channels.
+Keep $A-B$ of finite rank. Write $V=B^*A$, $Q=V-I$, $E=\Ran Q$.
+The unitary $V$ acts first and $B$ then translates the result.
+Normality of $Q$ gives $Q=P_EQP_E$. Using the finite-rank
+determinant identity $\det(I+XY)=\det(I+YX)$ yields
+\begin{equation}\label{M}
+ D(z)=\det\nolimits_E M(z),\qquad
+ M(z)= I_E-\sum_{m\ge1} z^m QB^m|_E .
+\end{equation}
+The symmetry leaves $E$ invariant. Here it may even mix sites.
+
+\begin{theorem}\label{shiftt}
+A realization of bounded step range exists precisely when $D$ is a
+polynomial with all real zeros of even multiplicity. For such a target,
+on the unit line with sitewise symmetry the minimum channel count is
+two, the minimum range of $V$ is one and that of $A$ is two. These
+minima are attained together. If the criterion fails, no finite number
+of transverse lattice directions or channels gives bounded range.
+\end{theorem}
+
+\begin{proof}
+Bounded range of either $A$ or $V$ implies bounded range of the other.
+Then $E$ has finite site support by Section~\ref{lower}.
+The translates of that support eventually leave it, so $M$ is polynomial.
+For real $x$, $M(x)$ commutes with $J|_E$. Its nonreal eigenvalues
+occur in conjugate pairs and its real generalized eigenspaces have
+even dimension. Hence $D(x)\ge0$ on the whole real axis.
+
+For sufficiency, write the polynomial as a product of pairs
+$(1-az)(1-\bar a z)$ with $|a|<1$. On one channel change two consecutive
+columns of the scalar shift $S$ according to
+\[
+ A_+e_0=b e_1-\bar a e_2,\qquad A_+e_1=a e_1+b e_2,
+ \qquad b=\sqrt{1-|a|^2}.
+\]
+The changed columns are orthonormal. Use a distinct disjoint pair
+of input sites for each factor pair, translating the rule accordingly.
+All paths are nondecreasing. Each changed pair contributes $a^m$
+to the return trace at time $m$. Take $A_+$ and its complex conjugate
+on the two channels, with $J$ as in Section~\ref{make}. This realizes
+the full product. The range of $S^*A_+$ is one.
+
+If $V$ acts site by site, $A$ is a weighted shift and $D=1$. If $A$
+has range one on the line, start at the first changed column. Earlier
+columns fill all outputs up to that site. Unitarity leaves only the
+next site for this column. Repeating gives a weighted shift again.
+\end{proof}
+For instance, take the normalized denominators of the Euler factors
+of $\zeta_{\mathbb Q(i)}$ at $5$ and $7$, writing $p^{-\sigma}=z/\sqrt p$
+\cite{MIT}. They are $D_5=(1-z/\sqrt5)^2$ and $D_7=1-z^2/7$.
+Only the first passes this test. Both pass Theorem~\ref{main}.
+
+\subsection{An arithmetic test}
+More generally let $D_p(z)=\det(I-p^{-1/2}zU_p)$, where $U_p$ is an
+$n$ by $n$ unitary matrix with real characteristic polynomial. Only
+the eigenvalues $1$ and $-1$ can give real zeros. Every other
+eigenvalue is paired with its conjugate. Consequently the test for
+bounded range with the fixed shift reduces to
+\[
+                    n \text{ even}\qquad\text{and}\qquad \det U_p=1.
+\]
+Indeed the determinant tests the parity of the number of copies of
+$-1$. Even dimension then gives even multiplicity at $1$ too.
+The size $n$ is an arithmetic input, distinct from $d$.
+For $5$ take $U_5=I_2$. For $7$ take $U_7=\operatorname{diag}(1,-1)$.
+
+\sect{How strongly must distant sites interact?}
+\label{how}
+Here the reference is the right shift on the unit line. We measure
+the generator of the extra operation $V$, keeping the shift itself
+separate. Set $\hbar=1$ and absorb a fixed duration into a bounded
+self-adjoint $H$ with $V=e^{-iH}$. For $r\ge0$ put
+\[
+ b_H(r)=\sup_{|i-j|=r}\norm{H_{ij}},\qquad
+ h(r)=a^r(1+r)^{-\gamma},\qquad 0<a\le1,\quad \gamma>1 .
+\]
+This measures coupling strength at a given separation. A power law
+is included by setting $a=1$.
+
+\begin{proposition}\label{coupling}
+For a fixed walk, all $v\in E$ satisfy $\norm{v_n}=O_v(h(|n|))$
+if and only if there is such an $H$ with $b_H(r)=O(h(r))$.
+The same equivalence holds with little $o$ throughout.
+\end{proposition}
+
+\begin{proof}
+Take a self-adjoint logarithm on $E$ and zero on $E^\perp$. In a
+finite orthonormal basis the entries are sums of outer products, so
+$\norm{H_{ij}}\le C h(|i|)h(|j|)\le C h(|i-j|)$. For little $o$,
+at least one of $|i|,|j|$ tends uniformly to infinity as $|i-j|$ grows.
+
+For the converse extend $h$ evenly to $\ZZ$. It satisfies
+\[
+ \sum_k h(|i-k|)h(|k-j|)\le C_\gamma h(|i-j|),
+ \qquad C_\gamma=2^{\gamma+1}\sum_{n\in\ZZ}(1+|n|)^{-\gamma}.
+\]
+Indeed, at least one distance is at least half the total separation,
+and the exponential factors have product at most $a^{|i-j|}$.
+Thus matrices with finite norm $\sup_{i,j}\norm{H_{ij}}/h(|i-j|)$
+are closed under products, with this constant. The exponential
+series converges in that norm. The little-$o$ class is the closure
+of the finite-band matrices in the same norm, hence also closed under
+products. This proves the claimed bound for $Q=e^{-iH}-I$.
+Finitely many columns span $E$ and a fixed translation of $h$ costs
+only a constant. This gives the bound for every $v\in E$.
+\end{proof}
+
+For $D_7$ the simple-zero theorem of \cite{Ivliev} gives, with two
+channels, the sharp envelope
+\[
+                       h(r)=7^{-r/2}(1+r)^{-3/2}.
+\]
+The next section gives a direct proof. The input bound transfers to the couplings by Proposition~\ref{coupling}.
+One can achieve $O(h)$. No exact model can have $b_H=o(h)$.
+This leaves room for gaps at individual distances. For $D_5$ a
+logarithm of the two-site unitary in Section~\ref{shift} has range one.
+The statement concerns a one-particle generator of $V$ on the specified
+line. A different reference dynamics can remove the obstruction.
+
+\subsection{A time-dependent check}
+Even a time-dependent bounded generator $H(t)$ of fixed finite
+range $r_0\ge1$ cannot implement the required $V$ for $D_7$ in a
+finite time $T$ if $K=\int_0^T\norm{H(t)}\,\dd t<\infty$.
+In the time-ordered exponential, reaching distance $r$ takes
+at least $\lceil r/r_0\rceil$ factors. Therefore
+\[
+ \norm{V_{ij}}\le\sum_{\ell\ge\lceil r/r_0\rceil}
+                     \frac{K^\ell}{\ell!},\qquad r=|i-j|>0 .
+\]
+This is $o(h(r))$ for the displayed envelope, contradicting the
+spanning-column argument. This conclusion requires the original
+distance and the specified translation.
+
+\sect{Why the power is three halves for a simple real zero}
+\label{half}
+We give a self-contained verification of the estimate used above
+for $D_7$. This specializes the argument in \cite[Sections 3--4]{Ivliev}.
+Write $R_0=\sqrt7$ and $h(n)=R_0^{-|n|}(1+|n|)^{-3/2}$ here.
+
+\subsection{Existence on the original line}
+Set $G(w)=\sqrt{1-w^2/7}=\sum g_n w^n$ with $G(0)=1$. By the
+binomial expansion, $g_{2j+1}=0$ and
+\[
+ g_{2j}=-\frac{\binom{2j}{j}}{4^j(2j-1)7^j}\quad(j\ge1).
+\]
+Thus $g_n=O(h(n))$. On the circle put $W(w)=\re G(w)>0$.
+Its mean is one. Since $W$ is real analytic and even in the angle,
+$\log W=\sum_{j\in\ZZ}\ell_j w^j$ with real, exponentially decaying
+coefficients $\ell_j=\ell_{-j}$. Define
+\[
+ v(w)=\exp\left(\ell_0/2+\sum_{j\ge1}\ell_j w^j\right),\qquad
+           1/v(w)=\sum_{j\ge0}\gamma_j w^j .
+\]
+Both functions are analytic past the circle. We have
+$v(w)v(1/w)=W(w)$ there. Divide by $v(1/w)$ and compare
+coefficients to obtain $v_n=\tfrac12\sum_{j\ge0}\gamma_j g_{n+j}$
+for $n\ge1$. This gives $v_n=O(h(n))$. The vector has norm one
+and vanishes for negative indices. For the scalar shift $S$,
+the pair $S(I-2P_v),S$ has determinant $G$ by the rank-one formula
+in Section~\ref{make}, since $|v|^2=W$. Doubling gives $D_7$.
+
+\subsection{Obstruction at the first positive zero}
+Suppose every vector of $E$ has coefficients $o(h(n))$. For a finite
+orthonormal basis $u_j$ put $w_n=R_0^{|n|}\max_j\norm{(u_j)_n}$.
+Then $w\in\ell^1$ and $w_n=o(|n|^{-3/2})$. The coefficients in
+\eqref{M} obey
+\[
+ R_0^m\norm{QB^m|_E}\le C\sum_{n\in\ZZ}w_n w_{n-m}=o(m^{-3/2}).
+\]
+At least one index has size at least $m/2$. Bound that factor by
+its tail supremum and sum the other. The matrix series now converges
+at $R_0$ and agrees in determinant with $D_7$ up to that point.
+Since $1-(1-t)^m\le\min(mt,1)$, splitting the series at $m=1/t$
+gives $\norm{M((1-t)R_0)-M(R_0)}=o(\sqrt t)$.
+
+The kernel of $M(R_0)$ contains an orthonormal pair $u,Ju$. In a
+basis starting with this pair the first two columns near the zero
+are both $o(\sqrt t)$. All other columns stay bounded. Their
+determinant is $o(t)$, whereas the target is $2t-t^2$. This
+contradiction proves the optimality claim for any finite rank.
+
+\sect{Finite observations and the length of the changed interval}
+\label{samples}
+A test with finitely many return traces can miss an infinite tail.
+The following calculation measures how much space is needed to
+reproduce a prescribed number of observations. Keep the unit shift
+and a sitewise $J$. We now count the length of an interval containing
+the input support of $E$. There is no separate bound on the rank or
+on the range within this interval.
+
+\begin{theorem}\label{sampleth}
+For the data of $D_7=1-z^2/7$, let $M\ge2$ and let $d\ge2$ be even.
+The fewest consecutive input sites needed to reproduce the first $M$
+traces exactly is
+\[
+ N_{\min}=1+\left\lceil\frac{2\lfloor M/2\rfloor+2}{d}\right\rceil .
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose the input interval is $0,\ldots,W$. A closed path contributing
+to a trace must stay in $1,\ldots,W$. Site zero cannot be revisited
+and an exit to the right is permanent. If $T$ is the compression of
+$A$ to these $W$ sites, the trace differences are $\Tr T^m$. Thus
+the realized determinant is $\det(I-zT)$ of degree at most $dW$.
+It is nonnegative on the real axis by \eqref{M}. Its first $M$
+Taylor coefficients agree with those of $D_7$ by \eqref{D}.
+Since $D_7$ changes sign, the degree is strictly greater than $M$,
+and it must be even. Write $k=\lfloor M/2\rfloor+1$.
+
+For equality, put $x=z^2/7$ and use the degree-$2k$ polynomial
+\[
+                            1-x+x^k .
+\]
+It is positive for real $z$, with no zero on $\unit$ because
+$1/7+7^{-k}<1$. Distribute its $k$ conjugate factor pairs among
+$d/2$ channel pairs, with at most $\lceil 2k/d\rceil$ factors per
+scalar channel. A scalar list $a_1,\ldots,a_\ell$ fits on
+$0,\ldots,\ell$. Start with $c=u_0$. For $j=1,\ldots,\ell$ map
+the two amplitudes by the unitary rule
+\[
+ \binom{y_j}{c_{\rm new}}=
+ \begin{pmatrix}b_j&a_j\\-\bar a_j&b_j\end{pmatrix}
+ \binom{c}{u_j},\qquad b_j=\sqrt{1-|a_j|^2}.
+\]
+Carry $c_{\rm new}$ forward and send the last carry to $y_{\ell+1}$.
+Elsewhere use the free shift. The compression is triangular with
+diagonal $a_j$. Pairing with its conjugate gives the required factors.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Channels per site & 2 & 4 & 6 & 10 & 34 & 102\\
+Minimum sites for $M=100$ & 52 & 27 & 18 & 12 & 4 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+With two channels, $M=100$ needs exactly 52 sites. The polynomial
+above matches through step 101. At step 102 its trace differs from
+the target by $-102/7^{51}$. All statements concern exact traces.
+No noise tolerance is implicit in this calculation.
+
+\sect{Can a single channel work?}
+\label{single}
+Keep the scalar right shift on $\ZZ$. Allow $J$ to mix sites and put
+no decay requirement on $E$. The construction uses a prescribed
+phase for a rank-one perturbation \cite{Liaw,Polt}.
+
+\begin{theorem}\label{scalar}
+Every target in Section 1 has a one-channel realization in this class.
+Write $L=\log D$ with $L(0)=0$, $\psi(t)=\im L(e^{it})$ and
+$N=\lceil\norm{\psi}_\infty/\pi\rceil$. The realization has rank $2N$,
+the minimum over all finite ranks and channel counts.
+\end{theorem}
+
+\begin{proof}
+The rank lower bound is the phase argument of \cite[Theorem 8.1]{Ivliev}.
+Indeed, diagonalize $V$ on $E$ and insert its $h=\dim E$ eigenphases
+one at a time. An eigenvalue $e^{i\theta}$, $0<\theta<2\pi$, contributes
+a determinant $(1+e^{i\theta}+(1-e^{i\theta})C)/2$ with $\re C>0$,
+$C(0)=1$. Its argument lies between $\theta/2-\pi$ and $\theta/2$.
+The conjugate pairing gives $\sum\theta=h\pi$, with $h$ even, hence
+$\norm{\psi}_\infty\le h\pi/2$ by passage to the boundary.
+
+For the converse, $\psi$ is odd, real analytic and nonzero as a
+function. Thus $\Omega=\{t:\psi(t)>0\}$ and $-\Omega$ partition the
+circle up to a null set. Define
+\[
+ f=\max(\psi,0)/N,\quad \alpha=\int f\,\dd m,\qquad
+ g(z)=\exp\!\left(i\left[\int\frac{1+ze^{-it}}{1-ze^{-it}}
+                 f(t)\,\dd m-\alpha\right]\right).
+\]
+Here $0<\alpha<\pi$ and $0\le f\le\pi$. The Fourier coefficients
+of $f$ are $O((1+|n|)^{-2})$ by piecewise smoothness and continuity.
+Thus $g$ and $1/g$ are continuous on $\unit$. The boundary phase
+of $g$ is $f-\alpha$. With $g^\#(z)=\overline{g(\bar z)}$, we have
+\[
+ N\im\log(gg^\#)(e^{it})=N(f(t)-f(-t))=\psi(t).
+\]
+The two normalized analytic logarithms agree by harmonic uniqueness
+and their values at zero, so $(gg^\#)^N=D$.
+
+Put $C=(e^{i\alpha}g-\cos\alpha)/(i\sin\alpha)$. Its real part on
+the circle is $W=|g|\sin f/\sin\alpha$. This vanishes off $\Omega$
+and is positive almost everywhere on $\Omega$, even at the phase
+threshold since $f=\pi$ only at isolated points. Also $C(0)=1$.
+On $L^2(\Omega,\dd m)$ set $Uu(t)=e^{-it}u(t)$ and $v=\sqrt W$.
+Then $\norm v=1$. By the Poisson formula $C=\ip{v}{(I+zU)(I-zU)^{-1}v}$.
+With $\lambda=e^{-2i\alpha}$ and $U'=U(I+(\lambda-1)P_v)$ the
+rank-one determinant is $(1+\lambda+(1-\lambda)C)/2=g$.
+
+The vector $v$ is cyclic for $U$ and $U'$ since it is nonzero almost
+everywhere and either orbit span reduces the other operator.
+For $U'$ write $\widetilde C$ for the analogous function. The resolvent identity gives
+\[
+ 1+\widetilde C(z)=2\ip{v}{(I-zU')^{-1}v}=\frac{1+C(z)}{g(z)},\qquad
+ \re\widetilde C(e^{it})=\frac{W(t)}{|g(e^{it})|^2}.
+\]
+Continuity up to the boundary rules out a singular part. The two
+spectral measures are equivalent, so $U'$ is unitarily equivalent
+to $U$. If $U'=TUT^*$, use the sequence $T^j U(T^*)^j$ for
+$j=0,\ldots,N$. The consecutive determinants all equal $g$ and
+telescope to $g^N$. On $-\Omega$ take the reflected complex conjugate
+construction. The two pieces give the scalar shift in Fourier
+coordinates. Explicitly, take
+\[
+     (Ju)(t)=\operatorname{sgn}(\psi(t))\overline{u(-t)}
+     \quad\text{almost everywhere}.
+\]
+Oddness of the sign gives $J^2=-I$. By construction $J$ commutes
+with both walks. The paired determinant is $D$, at rank
+at most $2N$. The lower bound forces equality.
+\end{proof}
+
+\sect{The price of using one channel}
+\label{price}
+In the Fourier representation $Bu(t)=e^{-it}u(t)$. Write
+$u^\#(t)=\overline{u(-t)}$. Since $J$ composed with $\#$ is a
+linear unitary commuting with $B$, it is multiplication by a
+unimodular function. For $u\in E$ put $v=Ju$. Then $Jv=-u$ and
+eliminating the multiplier gives
+\begin{equation}\label{scalaridentity}
+                      v v^\#=-u u^\# .
+\end{equation}
+For continuous profiles this gives $u(0)=u(\pi)=0$. Exponential
+decay of all site coefficients in $E$ would extend \eqref{scalaridentity}
+to an annulus in $w=e^{-it}$. At real $w$ near one it would read
+$|v(w)|^2=-|u(w)|^2$, forcing $E=0$ \cite[Section 5.2]{Ivliev}.
+
+\begin{proposition}\label{sharp}
+For either $D_5$ or $D_7$ the best common one-channel envelope for
+the coefficients of vectors in $E$ is $(1+|n|)^{-3/2}$. The bound
+with $O$ is attainable. The bound with $o$ is impossible.
+\end{proposition}
+\begin{proof}
+Here $N=1$ in Theorem~\ref{scalar}. Indeed
+$2\arcsin(1/\sqrt5)<\pi$ and $\arcsin(1/7)<\pi$.
+The zeros of the respective phases are simple, as is seen from
+$2\arg(1-e^{it}/\sqrt5)$ and $\arg(1-e^{2it}/7)$.
+The spanning profile on $\Omega$ is
+$\sqrt W=|g|^{1/2}\sqrt{\sin f}/\sqrt{\sin\alpha}$.
+The Fourier coefficients of $|g|^{1/2}$ are $O((1+|n|)^{-2})$.
+Indeed its logarithm has this bound by the formula for $g$, and
+the convolution estimate of Section~\ref{how} preserves it under
+exponentiation. The second factor is smooth inside each arc and
+behaves as the square root of distance times a smooth factor at
+each endpoint. Its coefficients are $O((1+|n|)^{-3/2})$.
+To see this, integrate directly within $1/|n|$ of each endpoint
+and integrate by parts twice on the remainder. The second derivative
+is $O(x^{-3/2})$ at distance $x$. Convolution and reflection give
+the asserted bound for all of $E$.
+
+Conversely, suppose every coefficient sequence is $o(|n|^{-3/2})$.
+Each profile is continuous, vanishes at zero and is $o(|t|^{1/2})$
+there. Indeed for any $\epsilon>0$ the tail after a fixed cutoff is
+bounded in the Fourier difference by
+\[
+ C\epsilon\left(|t|\sum_{n\le1/|t|,\ n\ge1}n^{-1/2}
+        +\sum_{n>1/|t|} n^{-3/2}\right)
+     \le C'\epsilon |t|^{1/2}.
+\]
+The finite part is $O(|t|)$. Put $V_E=V|_E$ and
+$C_E=P_E(I+zB)(I-zB)^{-1}|_E$. The matrix has continuous boundary
+values by absolute Fourier summability of the products of profiles. Its Hermitian part at $e^{it}$
+is the Gram matrix of the point evaluations of an orthonormal basis
+of $E$, by the Poisson formula. Hence it is $o(|t|)$.
+
+The formula \eqref{M} gives
+\[
+ M(z)=\frac{I-V_E}{2}\big[(I-V_E)^{-1}(I+V_E)+C_E(z)\big].
+\]
+The first factor has real determinant by symmetry. Its inverse exists
+since $V_E$ has no eigenvalue one. Omitting the Hermitian part of
+$C_E$ leaves a skew-Hermitian bracket of even size, with real
+determinant. The omission costs $o(|t|)$ in the determinant. Thus
+$\im D(e^{it})=o(|t|)$, contradicting $D'(1)\ne0$ in both examples.
+\end{proof}
+
+\subsection{If the reference is free and the symmetry can mix sites}
+For $D_5$ and $D_7$, or whenever $\re\sqrt D>0$ on $\unit$, one scalar
+half-line in Section~\ref{make} gives $\sqrt D$. Put identical copies
+at sites $n$ and $-1-n$ for $n\ge0$. On these two halves take
+$J(u,v)=(-\bar v,\bar u)$. Each site carries just one channel.
+The walks have range two while $J$ pairs sites arbitrarily far apart.
+Grouping neighbours or using the zigzag gives the three minimal
+triples $(1,1,2)$, $(1,2,1)$ and $(2,1,1)$ in this case.
+The exclusion of $(1,1,R)$ for $R<2$ follows from Section~\ref{lower}
+since every nonzero scalar block is invertible, even without symmetry.
+
+\sect{What the examples test}
+\label{check}
+In the first two rows below, $G=\sqrt D$ already has positive real
+part on the disk. Section~\ref{make} needs just one active half-line
+and a sign flip at its end, repeated on two channels. For the last row
+we use both half-lines with $P=(1-4z/5)^4$ and $F=\sqrt{1-z^2/7}$.
+The examples test the trace identity for actual matrices.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Target & Predicted $c_m$ & Maximum error\\
+\midrule
+$(1-z/\sqrt5)^2$ & $2\cdot 5^{-m/2}$ & $<10^{-80}$\\
+$1-z^2/7$ & $b_m=(1+(-1)^m)7^{-m/2}$ & $<10^{-80}$\\
+$(1-4z/5)^8(1-z^2/7)$ & $8(4/5)^m+b_m$ & $<10^{-80}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The script \texttt{check\_geometry.py} uses 86-digit decimal arithmetic
+and unitary matrices of size 80 per scalar half-line. It checks all powers
+from 1 through 32. The terminal boundary lies outside every contributing
+path of those lengths. Separate Fourier quadratures test the one-channel
+formula. Rational arithmetic checks the first mismatch in Section~\ref{samples}.
+The proofs apply to the infinite walks.
+At $32{,}768$ quadrature points the maximum absolute error in Taylor
+coefficients of orders zero through 16 was below $10^{-14}$ in both
+one-channel tests. This is a numerical consistency check.
+
+\subsection{Which resource is being counted?}
+The choice of $B$ is crucial. A CMV background can store target data
+in its coefficients arbitrarily far along a half-line. The size of the
+modified region alone does not count this information. The embedding
+in Figure~\ref{zig} has linear volume growth. It provides no evidence
+for a second large spatial dimension. Our claims concern exact return
+traces, with no inference about the zeros of a global $L$-function.
+The constructions use classical results on CMV matrices and rank-one
+perturbations. No claim of priority is made.
+
+\smallskip\noindent\textbf{Status.}
+This is a research draft for independent review. OpenAI's ChatGPT
+assisted with the arguments, literature search, calculations and writing.
+
+\begin{thebibliography}{9}
+\bibitem{CMV} M. J. Cantero, L. Moral and L. Vel\'azquez,
+\href{https://doi.org/10.1016/S0024-3795(02)00457-3}{Five-diagonal matrices and zeros of orthogonal polynomials on the unit circle},
+Linear Algebra Appl. \textbf{362} (2003), 29--56.
+\bibitem{Ivliev} S. Ivliev, \emph{How localized can a perturbation of a shift be?
+An inverse problem for unitary operators with $J^2=-I$}, research manuscript,
+version 3, 30 December 2026.
+\bibitem{Krein} M. G. Krein, On perturbation determinants and a trace formula for
+unitary and self-adjoint operators, Dokl. Akad. Nauk SSSR \textbf{144} (1962), 268--271.
+\bibitem{Liaw} C. Liaw and S. Treil, General Clark model for finite-rank
+perturbations, Anal. PDE \textbf{12} (2019), 449--492.
+\href{https://arxiv.org/abs/1706.01993}{arXiv:1706.01993}.
+\bibitem{Polt} A. G. Poltoratski, \href{https://msp.org/pjm/2000/194-1/pjm-v194-n1-p11-s.pdf}{Equivalence up to a rank one perturbation},
+Pacific J. Math. \textbf{194} (2000), 175--188.
+\bibitem{Simon} B. Simon, OPUC on one foot, Bull. Amer. Math. Soc.
+\textbf{42} (2005), 431--460. \href{https://arxiv.org/abs/math/0502485}{arXiv:math/0502485}.
+\bibitem{MIT} A. V. Sutherland, \href{https://math.mit.edu/classes/18.785/2019fa/LectureNotes18.pdf}{Number Theory I, Lecture 18},
+MIT 18.785, Fall 2019, p.~4.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,10 @@
+sigma = 1.193936566475   K* = 1.139510483330
+lattices 4000, r < s in 2046; wrong at K*: 0; wrong at K = 1: 637
+cutoff K   same list   order at t0+eps / t0-eps
+1.050000   True        +1 / -1   |r-s| = 5.6e-08, 5.6e-08
+1.100000   True        +1 / -1   |r-s| = 5.6e-08, 5.6e-08
+1.130000   True        +1 / -1   |r-s| = 5.6e-08, 5.6e-08
+1.139000   True        +1 / -1   |r-s| = 5.6e-08, 5.6e-08
+1.139500   True        +1 / -1   |r-s| = 6.1e-09, 6.1e-09
+radial example: lengths [0.8, 1.003898650263] [0.8, 1.003898650263]  r-s: +0.003119 -0.003131
+All checks passed.

@@ -1,0 +1,1868 @@
+% Standalone manuscript, version 3. Compile with Tectonic or XeLaTeX.
+% The three diagrams, four tables and bibliography are all in this source.
+\documentclass[11pt]{amsart}
+
+\usepackage[hmargin=1.15in,vmargin=1.11in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={How localized can a perturbation of a shift be?},
+ pdfauthor={Sergey Ivliev},
+ pdfsubject={Version 3. An inverse problem for unitary operators with antiunitary symmetry},
+ pdfkeywords={bilateral shift, perturbation determinant, exponential localization,
+ antiunitary symmetry, inverse problem, minimum rank}}
+\setlength{\emergencystretch}{1.2em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+
+\numberwithin{equation}{section}
+\numberwithin{table}{section}
+\numberwithin{figure}{section}
+
+\newcommand{\ZZ}{\mathbf{Z}}
+\newcommand{\CC}{\mathbf{C}}
+\newcommand{\RR}{\mathbf{R}}
+\newcommand{\HH}{\mathcal H}
+\DeclareMathOperator{\Ran}{ran}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\re}{Re}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\DF}{\det\nolimits_{\mathrm F}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Rodd}{R_{\mathrm{odd}}}
+\newcommand{\Rstar}{R_*}
+
+\begin{document}
+
+\title[How localized can a perturbation of a shift be?]{How localized can a perturbation of a shift be?\\
+An inverse problem for unitary operators with \(J^2=-I\)}
+
+\author{Sergey Ivliev}
+\address{Independent Researcher, Vienna, Austria}
+
+\date{Version 3, 30 December 2026}
+\subjclass[2020]{Primary 47A55; Secondary 47A68, 47B37}
+\keywords{Bilateral shift, perturbation determinant, exponential localization, antiunitary symmetry, minimum rank}
+
+\begin{abstract}
+Let \(B\) shift a state one site to the right. Given the trace differences
+\(\Tr(A^m-B^m)\) for \(m\ge1\), how tightly can we confine the
+perturbation that produces them? We require \(A\)
+and \(B\) to be unitary, \(A-B\) to have finite rank, and both
+operators to commute with one antiunitary \(J\) satisfying \(J^2=-I\).
+The data define a determinant \(D\), assumed analytic and zero-free
+near the closed unit disk, with real coefficients and \(D(0)=1\).
+The best exponential rate is the logarithm of the smaller of the
+Taylor radius and the distance to the first real zero of odd order.
+When a simple real zero at distance \(R\) sets the limit, the sharp
+common bound is \(R^{-|n|}(1+|n|)^{-3/2}\).
+The power becomes \(1+k/2\) for the least odd order \(k\) on that circle.
+Below the limiting rate and at these odd zeros, two channels suffice.
+In both cases the minimum rank is \(2\lceil T/\pi\rceil\), where \(T\)
+is the maximum absolute value of the continuous phase of \(D\)
+on the unit circle, with \(\log D(0)=0\).
+At a singularity, both minima can jump. We compute them for
+\(D=(1-az)^{-\lambda}\), \(0<a<1\), \(\lambda>0\).
+\end{abstract}
+
+\maketitle
+
+% --------------------------------------------------------------------------
+\section{Introduction}\label{sec:problem}
+% --------------------------------------------------------------------------
+
+One zero makes a difference.
+At step \(m\), sum the changes in the amplitude to return to the
+starting site and channel. This sum is the trace difference. Fix
+\(0<q<1\) and compare the sequences \(q^m\) and \(2q^m\) for \(m\ge1\). Their determinants are \(1-qz\) and \((1-qz)^2\).
+Two adjacent input sites suffice for the second sequence.
+The first requires an infinite tail.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}[c]{.48\linewidth}\centering
+\begin{tikzpicture}[x=3.63cm,y=2.40cm]
+  \draw[thin,black!16] (0,1)--(1,1);
+  \draw[black!40,dashed] (1,0)--(1,1);
+  \draw[->] (0,0)--(1.57,0) node[right] {$x$};
+  \draw[->] (0,-.52)--(0,1.19);
+  \draw (0,1)--(-.02,1) node[left,font=\small] {$1$};
+  \node[below left,font=\small] at (0,0) {$0$};
+  \node[below left,font=\small] at (1,0) {$1$};
+  \draw[blue!55!black,very thick] (0,1)--(1,0);
+  \draw[orange!65!black,very thick] (1,0)--(1.45,-.45);
+  \fill[blue!55!black] (1,0) circle[radius=1.8pt];
+  \node[blue!55!black,font=\small] at (.62,.75) {$1-x$};
+  \node[orange!65!black,font=\small] at (.50,-.37) {Changes sign};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.48\linewidth}\centering
+\begin{tikzpicture}[x=3.63cm,y=2.40cm]
+  \draw[thin,black!16] (0,1)--(1,1);
+  \draw[black!40,dashed] (1,0)--(1,1);
+  \draw[->] (0,0)--(1.57,0) node[right] {$x$};
+  \draw[->] (0,-.52)--(0,1.19);
+  \draw (0,1)--(-.02,1) node[left,font=\small] {$1$};
+  \node[below left,font=\small] at (0,0) {$0$};
+  \node[below,font=\small] at (1,0) {$1$};
+  \draw[teal!55!black,very thick] plot[domain=0:1.45,samples=85] (\x,{(1-\x)^2});
+  \fill[teal!55!black] (1,0) circle[radius=1.8pt];
+  \node[teal!45!black,font=\small] at (.64,.75) {$(1-x)^2$};
+  \node[teal!45!black,font=\small] at (.80,-.37) {Stays nonnegative};
+\end{tikzpicture}
+\end{minipage}
+\caption{Here \(x=qz\) is real.
+The symmetry keeps the determinant of the finite matrix nonnegative
+along any real interval of analytic continuation from zero.
+On the left, this continuation of the matrix must stop at or before
+\(x=1\), although the determinant is a polynomial.}
+\label{fig:zeros}
+\end{figure}
+
+\subsection*{Motivation}
+For a prime \(p\), set \(q=p^{-1/2}\). After removing \(\log p\),
+the prime weights in the explicit formula for the Riemann zeta function
+are \(-q^m\) \cite{Kuipers,Srednicki}. This convention corresponds to
+\(\Tr(B^m-A^m)\). The proofs work for every \(0<q<1\).
+
+\subsection*{The inverse problem and its answer}
+Imagine a line of sites indexed by the integers. At each site there are
+\(d\) complex amplitudes, called channels. A state \(v=(v_n)_{n\in\ZZ}\)
+belongs to \(\HH=\ell^2(\ZZ,\CC^d)\) when
+\(\sum_n\norm{v_n}^2<\infty\). The free shift \(B\) moves the entry at
+site \(n\) to \(n+1\), so \((Bv)_n=v_{n-1}\).
+
+\subsection*{What can change?}
+We choose a unitary \(A\) such that \(A-B\) has finite rank. One
+antiunitary \(J\), a conjugate-linear surjective isometry, must satisfy
+\begin{equation}\label{eq:sym}
+J^2=-I,\qquad JA=AJ,\qquad JB=BJ .
+\end{equation}
+We may choose \(J\), and it may mix sites. Put \(Q=B^*A-I\) and \(E=\Ran Q\).
+Thus \(A=B(I+Q)\). The operator \(Q\) is normal since \(I+Q\) is
+unitary. Hence \(Q\) vanishes on \(E^\perp\). Only the component of a
+state in the finite-dimensional space \(E\) feels the change before the shift.
+
+\subsection*{What is given?}
+We prescribe the perturbation determinant
+\begin{equation}\label{eq:D}
+D(z)=\DF\!\left((I-zA)(I-zB)^{-1}\right),\qquad |z|<1 .
+\end{equation}
+The operator inside the determinant differs from the identity by finite
+rank, so an ordinary finite determinant suffices. Section~\ref{sec:matrix}
+shows that \(D\) records exactly the numbers
+\(c_m=\Tr(A^m-B^m)\) for \(m\ge1\).
+We assume that the given \(D\) is analytic near the closed unit disk,
+has real Taylor coefficients, satisfies \(D(0)=1\), and has no zeros
+in the closed unit disk.
+
+\subsection*{What is optimized?}
+A realization has rate \(\beta>0\) if each \(v\in E\) satisfies
+\begin{equation}\label{eq:decay}
+\norm{v_n}\le C_v e^{-\beta |n|}\qquad(n\in\ZZ).
+\end{equation}
+Let \(\beta_*(D)\) be the supremum of these rates. We may choose any
+finite number of channels and any finite rank. They may depend on the
+desired rate. The sites and the shift rule stay fixed.
+
+\begin{theorem}[Optimal exponential rate]\label{th:radius}
+Let \(\rho\) be the radius of the Taylor series of \(D\) at zero. Let
+\(\Rodd\) be the smallest \(|x|\) among real zeros of odd order in
+\(|x|<\rho\). Set \(\Rodd=\infty\) if there is no such zero. Then
+\begin{equation}\label{eq:rate}
+\boxed{\quad \beta_*(D)=\log\Rstar,\qquad \Rstar=\min\{\rho,\Rodd\}.\quad}
+\end{equation}
+If \(\Rodd<\rho\), the supremum is attained. A realization supported on
+finitely many sites exists exactly when \(D\) is a polynomial and every
+real zero of \(D\) has even order.
+\end{theorem}
+
+\begin{theorem}[Sharp power at a simple zero]\label{th:power}
+Suppose \(R=\Rodd<\rho\) and at least one of \(R,-R\) is a simple zero.
+Define \(h_n=R^{-|n|}(1+|n|)^{-3/2}\).
+There is a realization with \(\norm{v_n}=O_v(h_n)\) for every \(v\in E\).
+No realization has \(\norm{v_n}=o(h_n)\) as \(|n|\to\infty\) for every \(v\in E\).
+\end{theorem}
+
+In plain terms, one can achieve this bound for the whole space \(E\).
+One cannot divide the bound by any factor tending to infinity and still
+cover the whole space. A particular vector may decay faster.
+
+\subsection*{Reading guide}
+Sections~\ref{sec:matrix}--\ref{sec:power} prove both theorems.
+Section~\ref{sec:example} works out \(1-qz\) and
+Section~\ref{sec:higher} treats higher odd orders. Section~\ref{sec:guide} summarizes the rank and channel bounds.
+
+\subsection{How many channels and directions do we need?}\label{sec:guide}
+
+Two integers enter the answer. The channel count \(d\) is the number of
+amplitudes at \emph{each site}. The rank \(h=\dim E=\rank(A-B)\)
+counts independent input directions changed on the \emph{whole line}.
+Many such directions can share a channel. Our question is whether
+keeping either number small makes localization worse.
+
+\subsection*{The phase test}
+Take the logarithm \(L=\log D\) near the closed unit disk with \(L(0)=0\).
+Follow its imaginary part continuously around the circle. For example,
+\(D=e^{4z}\) has \(L=4z\), so this phase reaches \(4\) at \(i\).
+Reducing each angle to the interval \((-\pi,\pi]\) would lose information.
+Set
+\[
+  T=\max_{|z|=1}|\im L(z)|,\qquad
+  h_{\rm ph}=2\left\lceil T/\pi\right\rceil .
+\]
+Here \(\lceil x\rceil\) is the smallest integer at least \(x\).
+Each conjugate pair of rank-one changes can account for at most
+\(\pi\) of phase. The main construction shows that this count suffices
+while keeping the required spatial decay.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=3.15cm,y=.50cm]
+  \foreach \y in {2,4,6} {
+    \draw[black!15] (0,\y)--(3,\y);
+    \node[left,font=\small] at (0,\y) {$\y$};
+  }
+  \foreach \x/\y in {1/4,2/6,3/6}
+    \draw[black!40,dashed] (\x,0)--(\x,\y);
+  \draw[->] (0,0)--(3.21,0) node[right] {$c$};
+  \draw[->] (0,0)--(0,7.15) node[above,font=\small] {Rank};
+  \node[below left,font=\small] at (0,0) {$0$};
+  \foreach \x/\l in {1/{\pi},2/{2\pi},3/{3\pi}}
+    \draw (\x,0)--(\x,-.12) node[below,font=\small] {$\l$};
+  \fill[blue!55!black] (0,0) circle[radius=2pt];
+  \foreach \a/\b/\h in {0/1/2,1/2/4,2/3/6} {
+    \draw[blue!55!black,very thick] (\a,\h)--(\b,\h);
+    \draw[blue!55!black,thick,fill=white] (\a,\h) circle[radius=2pt];
+    \fill[blue!55!black] (\b,\h) circle[radius=2pt];
+  }
+\end{tikzpicture}
+\caption{Minimum rank for \(D(z)=e^{cz}\),
+\(0\le c\le3\pi\), at any prescribed finite positive rate.
+Filled points include the endpoint. At \(c=\pi\), rank two still works.}
+\label{fig:phase}
+\end{figure}
+
+\subsection*{When the test is exact}
+For nonconstant \(D\), two channels and rank \(h_{\rm ph}\) suffice
+together at every \(0<\beta<\beta_*(D)\). If a real zero of odd
+order sets the limit, the same pair of minima gives the sharp power at
+the limit itself. In both cases the input can be supported on \(n\ge0\).
+See Theorems~\ref{th:channels} and~\ref{th:rank}.
+
+\subsection*{What changes at a singularity?}
+For \(D(z)=(1-z/4)^{-8}\), the rate cannot exceed \(\log 4\).
+Theorem~\ref{th:powers} gives the exact counts in Table~\ref{tab:pole}.
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Requested decay & Minimum channels & Minimum rank\\
+\midrule
+Any rate strictly between \(0\) and \(\log 4\) & 2 & 2\\
+Rate \(\log 4\), both sides allowed & 4 & 4\\
+Rate \(\log 4\), only \(n\ge0\) allowed & 8 & 8\\
+\bottomrule
+\end{tabular}\par\medskip
+\caption{Least channel count and rank for \(D(z)=(1-z/4)^{-8}\).}
+\label{tab:pole}
+\end{table}
+
+The change is caused by the growth at the pole. Even arbitrarily high
+rank cannot compensate for too few channels there.
+
+% --------------------------------------------------------------------------
+\section{Why a real zero can stop localization}\label{sec:matrix}
+% --------------------------------------------------------------------------
+
+There are two steps. Fast decay lets us evaluate a small matrix far
+outside the unit disk. The symmetry controls the sign of its determinant
+at every real point we can reach.
+
+\subsection{From trace data to a finite matrix}
+
+Write \(P_E\) for the orthogonal projection onto \(E\). Normality gives
+\(Q=P_EQP_E\), and \eqref{eq:sym} gives \(JQ=QJ\), so \(JE=E\).
+For a finite-rank \(T\), compute \(\DF(I+T)\) by restricting \(I+T\)
+to any finite-dimensional space containing \(\Ran T\) and taking the usual determinant. The remaining
+diagonal block is the identity. Now \(A-B=BQ\), so
+\begin{align}
+ D(z)&=\DF\!\left(I-zBQ(I-zB)^{-1}\right)
+       =\det\nolimits_E M(z),\label{eq:small}\\
+ M(z)&=I_E-\sum_{m\ge1} z^m QB^m|_E .\label{eq:M}
+\end{align}
+For the second equality, conjugate the operator by \(B\), placing \(B\)
+on the right. Expand \((I-zB)^{-1}\) as a geometric series. The change
+from the identity now takes values in \(E\).
+
+The trace data determine the same function by
+\begin{equation}\label{eq:log}
+\log D(z)=-\sum_{m\ge1}\Tr(A^m-B^m)\frac{z^m}{m},
+\qquad \log D(0)=0 .
+\end{equation}
+This is the perturbation determinant identity \cite{Bornemann,Krein}.
+To check it directly, put \(U=I-zA\), \(W=I-zB\) and \(T=UW^{-1}\).
+The derivative of the logarithm is
+\[
+  \Tr(T^{-1}T')=\Tr\!\left(W(U^{-1}U'-W^{-1}W')W^{-1}\right)
+  =\Tr(U^{-1}U'-W^{-1}W').
+\]
+Here one can use the finite determinant derivative since \(T-I\) has
+range in the fixed space \(BE\). The difference inside the last trace
+is of trace class. Expanding it and integrating gives \eqref{eq:log}.
+Indeed, a telescoping sum gives \(\norm{A^m-B^m}_1\le m\norm{A-B}_1\),
+where the subscript denotes the sum of singular values.
+We always use the full complex trace of the difference. The two
+operators need not have traces on their own.
+
+For example, the data \(c_m=q^m\) give
+\(\log D(z)=-\sum_{m\ge1}(qz)^m/m=\log(1-qz)\).
+Doubling every \(c_m\) doubles this logarithm, so it squares the determinant.
+This explains the two examples in Figure~\ref{fig:zeros}.
+
+\subsection{How far can the matrix go?}
+
+For \(u,v\in E\), the decay bound \eqref{eq:decay} gives, for \(m\ge1\),
+\begin{align}
+ |\ip{u}{B^mv}|
+ &\le C_uC_v\sum_{j\in\ZZ}e^{-\beta(|j|+|j-m|)}\notag\\
+ &= C_uC_v e^{-\beta m}\left(m+1+\frac{2}{e^{2\beta}-1}\right).
+ \label{eq:conv}
+\end{align}
+The \(m+1\) terms from \(0\) to \(m\) are equal. The two tails are
+geometric series. Apply the estimate to \(Q^*u\in E\) and \(v\).
+In a fixed basis every entry of \eqref{eq:M} therefore extends analytically
+to \(|z|<e^\beta\). This continuation concerns the finite matrix.
+We never continue the full resolvent of the shift through its spectrum.
+
+\subsection{Why the determinant stays nonnegative}
+
+The smallest example shows what the symmetry does. On two coordinates
+take \(J(u,v)=(-\bar v,\bar u)\). A direct check shows that the matrices
+commuting with this \(J\) have the form
+\[
+  T=\begin{pmatrix}a&b\\-\bar b&\bar a\end{pmatrix},
+  \qquad \det T=|a|^2+|b|^2.
+\]
+If the determinant is zero, the entire matrix vanishes. In higher
+dimensions the same symmetry still forces at least two null directions.
+
+\begin{lemma}[Sign on the real axis]\label{lem:sign}
+If a complex matrix \(T\) commutes with an antiunitary \(J\) whose square
+is \(-I\), then \(\det T\ge0\). If \(T\) is singular, its kernel has
+complex dimension at least two.
+\end{lemma}
+
+\begin{proof}
+Any finite-dimensional subspace invariant under \(J\) has even
+dimension. Take a unit vector \(v\) in it. The vectors \(v\) and
+\(Jv\) are orthogonal since \(J^2v=-v\) and \(J\) conjugates inner
+products. Their span and its orthogonal complement are invariant.
+Repeat on the complement.
+
+Now \(J\) sends the generalized eigenspace at \(\lambda\) to the one
+at \(\bar\lambda\), since \(J(T-\lambda I)=(T-\bar\lambda I)J\).
+Each nonreal pair contributes a positive factor to the determinant.
+Every real eigenvalue has even algebraic multiplicity. The kernel itself
+is invariant, so it too has even dimension. This proof includes matrices
+with nontrivial Jordan blocks \cite{WuZhang}.
+\end{proof}
+
+\begin{proof}[Upper bound in Theorem~\ref{th:radius}]
+For real \(x\) with \(|x|<e^\beta\), the matrix \(M(x)\) commutes with
+\(J|_E\). By Lemma~\ref{lem:sign}, its determinant is nonnegative.
+By uniqueness of analytic continuation, this determinant agrees with
+the given \(D\) throughout their common disk. Thus
+\[
+ e^\beta\le\rho,\qquad e^\beta\le\Rodd .
+\]
+The first inequality follows from analyticity throughout the disk.
+For the second, a real zero of odd order strictly inside the disk
+would force a sign change, contradicting the lemma.
+
+If every vector in \(E\) is supported on sites \(a,\ldots,b\), then
+\(B^mE\perp E\) for \(m>b-a\), so \(QB^m|_E=0\). In this case \(M\)
+is a polynomial matrix, and \(D\) is a polynomial nonnegative on the
+whole real line. This proves the necessity of the finite-support criterion.
+\end{proof}
+
+\subsection{Why the determinant alone can hide a singularity}
+
+Consider \(D(z)=1-qz\) and \(R=1/q\). The matrix
+\begin{equation}\label{eq:sqrt}
+ M(z)=\begin{pmatrix}\sqrt{1-qz}&0\\[2pt]0&\sqrt{1-qz}\end{pmatrix}
+\end{equation}
+has this determinant. Each diagonal entry tends to zero like a square
+root as \(z\) approaches \(R\) from the left. Both entries reach zero
+together, while their product has a simple zero. The entries fail to be
+analytic at \(R\). Their product is entire.
+
+Two questions remain. Can this matrix arise from an actual unitary
+perturbation? Could a larger matrix make the entries smoother at \(R\)?
+We give a construction for the first question and a bound valid in
+every finite dimension for the second.
+% --------------------------------------------------------------------------
+\section{How to build a prescribed determinant}\label{sec:build}
+% --------------------------------------------------------------------------
+
+We start with one channel, where \(S\) denotes the free shift and \(e_j\)
+is the unit vector at site \(j\). Two elementary operations let us
+combine simple examples.
+
+\subsection*{Putting systems side by side}
+Direct sums multiply determinants and add trace data. They also combine
+the channel spaces. A common decay bound holds for the sum whenever
+it holds for each of the finitely many parts.
+
+\subsection*{Adding the symmetry}
+Let \(K\) be coordinatewise conjugation, \((Kf)_j=\overline{f_j}\).
+For any one-channel unitary \(A_+\) differing from \(S\) by finite rank, set
+\begin{equation}\label{eq:doubling}
+ B=S\oplus S,\qquad A=A_+\oplus KA_+K,\qquad
+ J(f,g)=(-Kg,Kf).
+\end{equation}
+Since \(KS=SK\), this gives \eqref{eq:sym}. If the first channel has
+determinant \(G\), the pair has determinant \(GG^\#\), where
+\(G^\#(z)=\overline{G(\bar z)}\).
+For a real Taylor series the result is \(G(z)^2\).
+
+\subsection{Two sites for a pair of zeros}\label{sec:loop}
+
+Let \(a\in\CC\) with \(|a|<1\), and put \(b=\sqrt{1-|a|^2}\).
+Change two columns of the shift by the rule
+\begin{equation}\label{eq:loop}
+ A_a e_0=b e_1-\bar a e_2,\qquad
+ A_a e_1=a e_1+b e_2,\qquad
+ A_a e_j=e_{j+1}\quad (j\ne0,1).
+\end{equation}
+The new columns are orthonormal and span the same output space as
+the old ones. Thus \(A_a\) is unitary. A path can only stay at its site
+or move to the right. The only way to return after \(m\) steps is to
+stay at site 1 at each step. The resulting weight is \(a^m\).
+Summing the diagonal of the finite-rank difference gives
+\[
+  \Tr(A_a^m-S^m)=a^m,\qquad D_a(z)=1-az
+\]
+by \eqref{eq:log}. Pairing the channels as in \eqref{eq:doubling} realizes
+\((1-az)(1-\bar a z)\) with input sites \(0,1\).
+This handles two conjugate zeros or two copies of a real zero.
+
+\subsection{A reflection for one analytic factor}
+
+For a unit vector \(v\), let \(P_v f=v\ip{v}{f}\), with the inner product
+linear in the second argument. Set \(A_+=S(I-2P_v)\). This unitary
+reflects the component along \(v\) and then shifts. Now \(Q=-2P_v\),
+so the matrix \eqref{eq:M} has just one entry,
+\begin{equation}\label{eq:reflect}
+ D_+(z)=1+2\sum_{m\ge1}z^m\ip{v}{S^m v}.
+\end{equation}
+For example, take \(v=(e_0+2e_1)/\sqrt5\). After one shift, only
+site 1 contributes to the overlap and \(\ip{v}{Sv}=2/5\). After two
+or more shifts the original vector and its translate have disjoint support. Equation~\eqref{eq:reflect}
+therefore gives \(D_+(z)=1+4z/5\).
+
+This example suggests how to reverse the calculation. Given
+\(G\), we want the overlaps to equal half its nonconstant Taylor
+coefficients. The next lemma finds such a vector while preserving
+the rate at which the coefficients decay.
+
+\subsection{Turning coefficients into a vector}\label{sec:factor}
+
+Use the Fourier representation \(v(w)=\sum_{n\in\ZZ}v_n w^n\) on
+\(w=e^{it}\). The shift becomes multiplication by \(w\). In particular,
+\[
+ \ip{v}{S^m v}=\int_0^{2\pi} e^{imt}|v(e^{it})|^2\,\frac{\dd t}{2\pi}.
+\]
+Only the squared modulus matters here. We can choose the phase so
+that the vector lives entirely on sites \(n\ge0\).
+
+\begin{lemma}[A one-sided reflection]\label{lem:factor}
+Let \(G(z)=1+\sum_{n\ge1}g_nz^n\) be analytic near the closed unit disk
+with \(\re G\ge0\) on the circle. There is a unit vector \(v\) supported
+on \(n\ge0\) for which \eqref{eq:reflect} equals \(G\). If the \(g_n\)
+are real, we may take \(v\) real. For any \(r>1\) and \(\alpha\ge0\),
+\begin{equation}\label{eq:transfer}
+ |g_n|\le C r^{-n}(1+n)^{-\alpha}\quad(n\ge1)
+ \quad\Longrightarrow\quad
+ |v_n|\le C' r^{-n}(1+n)^{-\alpha}\quad(n\ge0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put \(W(w)=(G(1/w)+G^\#(w))/2\) in an annulus about the circle.
+On the circle this equals \(\re G(e^{-it})\), with mean one.
+The sign of \(t\) ensures that the coefficient of \(w^{-m}\) is
+\(g_m/2\) for \(m\ge1\). This is exactly the overlap we need.
+
+\smallskip\noindent\textbf{Remove any zeros on the circle.} \ignorespaces
+There are finitely many, each of even order \(2m_\zeta\) by real
+analyticity and nonnegativity. Put
+\[
+ P(w)=\prod_{\zeta}(1-\bar\zeta w)^{m_\zeta},\qquad
+ W_0(w)=\frac{W(w)}{P(w)P^\#(1/w)} .
+\]
+An empty product equals one. After the removable singularities are
+filled in, \(W_0\) is strictly positive on the circle and has positive
+real part on a thin annulus.
+
+Expand its logarithm there and set
+\begin{equation}\label{eq:outer}
+ \log W_0=\ell_0+\sum_{j\ge1}(\ell_jw^j+\bar\ell_j w^{-j}),\qquad
+ v(w)=P(w)\exp\left(\ell_0/2+\sum_{j\ge1}\ell_jw^j\right).
+\end{equation}
+The coefficients have this symmetry because \(\log W_0\) is real on
+the circle. They decay exponentially by Cauchy's estimates. Thus
+\(v\) is analytic past the circle and has no zeros in the open disk.
+On the circle \(|v|^2=W\), so \(\norm v=1\) and \eqref{eq:reflect}
+gives \(G\). For real \(g_n\), the zeros come in conjugate pairs or are real.
+Then \(P\) has real coefficients, \(\log W_0\) is even on the circle,
+and the \(\ell_j\) and the coefficients of \(v\) are real.
+
+\smallskip\noindent\textbf{Transfer the decay.} \ignorespaces
+Write \(1/v(w)=\sum_{j\ge0}\gamma_jw^j\) for \(|w|<1\). The identity
+\(v(w)v^\#(1/w)=W(w)\) holds throughout a thin annulus. On a circle
+of radius slightly \emph{larger} than one, divide by \(v^\#(1/w)\)
+and compare coefficients. This gives
+\begin{equation}\label{eq:tail}
+ v_n=\tfrac12\sum_{j\ge0}\overline{\gamma_j}\,\overline{g_{n+j}},
+ \qquad n\ge1 .
+\end{equation}
+Now \(\sum_j|\gamma_j|r^{-j}<\infty\), even if \(v\) has zeros on the
+circle. Substitution proves \eqref{eq:transfer}.
+\end{proof}
+
+This form of scalar spectral factorization \cite{Dritschel,SimonRank}
+keeps the exponent and the power at the specified radius.
+
+\subsection{Solving the inverse problem}\label{sec:inverse}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{th:radius}]
+Fix any \(1<r<\Rstar\). Choose \(s\) with \(r<s<\Rstar\) so that
+\(D\) has no zero on \(|z|=s\). We construct a realization with
+\(\norm{v_n}=O_v(r^{-|n|})\).
+
+\smallskip\noindent\textbf{Step 1. Remove the zeros.} \ignorespaces
+There are finitely many zeros in \(|z|\le s\), counted with multiplicity.
+Since the Taylor coefficients are real, the nonreal zeros occur in
+conjugate pairs. The real zeros all have even order. The normalized
+factor for each pair is \((1-az)(1-\bar a z)\), where \(a\) is the
+reciprocal of one zero. We have \(|a|<1\) because \(D\) has no zero
+in the closed unit disk. Use \eqref{eq:loop} and \eqref{eq:doubling} for each pair.
+
+\smallskip\noindent\textbf{Step 2. Split the remaining factor.} \ignorespaces
+Divide by the paired factors and fill in the values at their zeros
+by continuity. The quotient \(D_0\) is analytic and zero-free near
+\(|z|\le s\), with \(D_0(0)=1\). It has an analytic logarithm \(L\)
+there with \(L(0)=0\) and real Taylor coefficients. Choose an integer
+\(N\) so large that
+\[
+ G(z)=\exp\big(L(z)/(2N)\big)
+ \qquad\text{satisfies}\qquad |G(z)-1|<1/2\quad(|z|\le r).
+\]
+This is possible since \(L\) is bounded on that disk. The real part
+of \(G\) is positive on the unit circle. Its coefficients are
+\(O(r^{-n})\) by Cauchy's estimate.
+
+\smallskip\noindent\textbf{Step 3. Assemble the channels.} \ignorespaces
+Lemma~\ref{lem:factor} gives a reflection with determinant \(G\) and the
+desired decay. A pair of copies gives \(G^2\). Put \(N\) pairs side by
+side to obtain \(G^{2N}=D_0\). Adding the blocks from Step 1 gives \(D\).
+This proves \eqref{eq:rate} since \(r\) was arbitrary. If \(D\) is a
+polynomial with all real zeros of even order, Step 1 alone handles all
+zeros by taking \(s\) sufficiently large. The constant \(D=1\) is realized
+by \(A=B\) on two channels.
+
+\smallskip\noindent\textbf{What happens at the endpoint?} \ignorespaces
+Suppose \(R=\Rodd<\rho\). Now choose \(s>R\) so close to \(R\) that
+\(s<\rho\) and no zero has modulus in \((R,s]\). Pair as many zeros
+as possible. At most one unpaired factor remains at each of \(R\) and
+\(-R\). Each has the form \(1-az\) with \(a=\pm R^{-1}\).
+Use Lemma~\ref{lem:factor} with
+\begin{equation}\label{eq:binom}
+ G(z)=\sqrt{1-az},\qquad
+ g_n=-\frac{\binom{2n}{n}}{4^n(2n-1)}a^n
+     \sim-\frac{a^n}{2\sqrt{\pi}\,n^{3/2}}\quad(n\to\infty).
+\end{equation}
+The branch with \(G(0)=1\) has positive real part on the unit circle.
+The coefficients follow from the binomial series and Stirling's formula.
+Doubling gives \(1-az\). The remaining zero-free quotient can be handled
+with any \(R<r<s\). Its vectors decay strictly faster. This proves
+attainment in Theorem~\ref{th:radius} and the construction in
+Theorem~\ref{th:power}.
+\end{proof}
+
+\subsection*{A worked example}
+Take \(D(z)=(1+z^2/4)(1-z/3)e^z\). Its nearest zeros are \(2i\)
+and \(-2i\). They cost only two sites by Step 1, with \(a=i/2\).
+A pair of reflections with \(G=e^{z/2}\) realizes \(e^z\), since
+\(|\operatorname{Im}z|\le1\) on the unit circle implies \(\re(e^{z/2})>0\).
+Use a second pair of reflections with \(G(z)=\sqrt{1-z/3}\).
+In total this gives three pairs of channels. The simple zero at \(3\) sets the rate \(\log 3\), despite the two closer zeros.
+
+% --------------------------------------------------------------------------
+\section{Why the power is exactly three halves}\label{sec:power}
+% --------------------------------------------------------------------------
+
+The square root in \eqref{eq:binom} explains the power in one construction.
+We now show that no choice of rank, channels or basis for \(E\) can
+improve this power for all the vectors. The argument uses two columns
+of a matrix.
+
+\begin{proof}[Proof of the obstruction in Theorem~\ref{th:power}]
+Let \(x_0\) be a simple real zero with \(|x_0|=R=\Rodd<\rho\).
+Suppose, for a contradiction, that every vector in \(E\) satisfies
+\[
+  \norm{v_n}=o\!\left(R^{-|n|}(1+|n|)^{-3/2}\right).
+\]
+Choose an orthonormal basis \(u_1,\ldots,u_k\) of \(E\). Set
+\(w_j=R^{|j|}\max_i\norm{(u_i)_j}\). Then \(w_j=o((1+|j|)^{-3/2})\)
+and \(\sum_j w_j<\infty\).
+
+\smallskip\noindent\textbf{First, the entries approach their limits too fast.} \ignorespaces
+Since \(m\le |j|+|j-m|\), the coefficients of \eqref{eq:M} satisfy
+\begin{equation}\label{eq:fast}
+ \norm{x_0^m QB^m|_E}
+ \le C\sum_{j\in\ZZ}w_j w_{j-m}
+ =o(m^{-3/2}).
+\end{equation}
+Indeed, at least one of \(|j|\) and \(|j-m|\) is at least \(m/2\).
+Use the tail supremum for that factor and sum the other factor in
+\(\ell^1\). The constant \(C\) accounts for \(Q^*|_E\) and the finite
+basis. Thus the series for \(M(x_0)\) converges absolutely. Write
+\(M_t=M((1-t)x_0)\), \(0<t<1\), and \(M_0=M(x_0)\). We get
+\begin{equation}\label{eq:mod}
+ \norm{M_t-M_0}
+ \le \sum_{m\ge1}\norm{x_0^m QB^m|_E}\min\{mt,1\}
+ =o(\sqrt t).
+\end{equation}
+For the last step use \(1-(1-t)^m\le\min\{mt,1\}\) and split at \(1/t\).
+The comparison sum satisfies
+\[
+ t\sum_{m\le1/t}m^{-1/2}+\sum_{m>1/t}m^{-3/2}=O(\sqrt t).
+\]
+By \eqref{eq:fast} its tail can be multiplied by an arbitrarily small
+constant. A fixed number of initial terms contributes only \(O(t)\).
+
+\smallskip\noindent\textbf{Next, two columns must vanish together.} \ignorespaces
+Continuity gives \(\det M_0=D(x_0)=0\), and \(M_0\) still commutes
+with \(J|_E\). By Lemma~\ref{lem:sign}, its kernel contains two orthonormal
+vectors. Choose them as the first two basis vectors. By \eqref{eq:mod},
+the first two columns of \(M_t\) have norms \(o(\sqrt t)\).
+The remaining columns are bounded. By Hadamard's inequality,
+the absolute determinant is at most
+the product of the column norms, so \(|\det M_t|=o(t)\).
+
+But \(x_0\) is a simple zero. Thus
+\[
+ \det M_t=D((1-t)x_0)=-x_0D'(x_0)t+O(t^2),\qquad x_0D'(x_0)\ne0 .
+\]
+This is the desired contradiction.
+\end{proof}
+
+\subsection*{Where the exponent comes from}
+A determinant vanishing linearly can have two columns of size
+\(\sqrt t\). If both columns were smaller, their product would be
+too small. The sum in \eqref{eq:mod} shows why coefficients of order
+\(m^{-3/2}\), after the exponential is removed, are exactly at this
+threshold.
+
+% --------------------------------------------------------------------------
+\section{The simplest example in detail}\label{sec:example}
+% --------------------------------------------------------------------------
+
+Take \(D(z)=1-qz\), with \(0<q<1\). Equation~\eqref{eq:log} gives
+\(c_m=q^m\) for every \(m\ge1\). Theorems~\ref{th:radius}
+and~\ref{th:power} give
+\[
+ \beta_*=-\log q,\qquad h_n=q^{|n|}(1+|n|)^{-3/2}.
+\]
+In this case a single reflection and its conjugate suffice.
+Their compressed matrix is exactly \eqref{eq:sqrt}. The perturbation
+has rank two, uses two channels, and can be supported on \(n\ge0\).
+
+\subsection{An explicit leading coefficient}
+
+Take \(v\) from \eqref{eq:outer} with \(G(z)=\sqrt{1-qz}\).
+For each fixed \(j\), the ratio \(g_{n+j}/g_n\) tends to \(q^j\).
+Its absolute value is at most \(q^j\), by the binomial coefficients
+in \eqref{eq:binom}. Since \(\sum_j|\gamma_j|q^j<\infty\)
+in \eqref{eq:tail}, we may pass to the limit term by term. We obtain
+\[
+ \lim_{n\to\infty}\frac{v_n}{g_n}
+   =\frac12\sum_{j\ge0}\gamma_j q^j=\frac{1}{2v(q)},\qquad
+ v_n\sim -\frac{q^n}{4\sqrt{\pi}\,v(q)\,n^{3/2}} .
+\]
+Here \(v(q)>0\) by \eqref{eq:outer}. This coefficient belongs to the
+chosen one-sided vector. The exponent in Theorem~\ref{th:power}
+applies to the whole class of realizations.
+
+\subsection*{Numerical illustration}
+For \(q=1/\sqrt2\), the quantity \(s_n=-n^{3/2}v_n/q^n\) approaches
+a nonzero constant. Table~\ref{tab:scale} illustrates the scale.
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\(n\) & \(10\) & \(100\) & \(1{,}000\) & \(10{,}000\) & Limit\\
+\midrule
+\(s_n\) & 0.172549 & 0.170940 & 0.170880 & 0.170876 & 0.170875\\
+\bottomrule
+\end{tabular}\par\medskip
+\caption{Scaled coefficients \(s_n\) and their limit for \(q=1/\sqrt{2}\).}
+\label{tab:scale}
+\end{table}
+
+We used 1,024 equally spaced points to compute the Fourier coefficients
+of \(\log W\), retained 64 positive modes in \eqref{eq:outer}, and used
+\eqref{eq:tail} with \(q^n\) canceled before summation. With 4,096 points
+and 128 modes the displayed digits were unchanged. The source file
+includes a short script to reproduce the table.
+
+\subsection{Why two channels really are needed}\label{sec:one}
+
+The rank must be even because \(E\) is \(J\)-invariant. There is also
+an independent restriction on the channel count. In one channel, no
+nonzero finite-rank change with exponential decay can satisfy
+\eqref{eq:sym}, even if \(J\) is allowed to mix the sites.
+
+To see this, write \(f^\#(w)=\overline{f(\bar w)}\). This is coordinate
+conjugation \(K\) in the Fourier representation. The linear unitary
+\(JK\) commutes with multiplication by \(w\), so \(Jf=u f^\#\)
+for a function \(u\) of modulus one almost everywhere.
+Indeed, let \(u=(JK)1\). Then \(JK\) acts by multiplication by \(u\)
+on every \(w^j\). Unitarity makes the Fourier coefficients of
+\(|u|^2\) equal those of \(1\), and the monomials span a dense subspace.
+
+If \(f\in E\) and \(g=Jf\), then \(g\in E\) and \(Jg=-f\).
+Eliminating \(u\) gives
+\[
+ g g^\#=-f f^\# \quad\text{almost everywhere on the circle}.
+\]
+By exponential decay, both sides are analytic on a common annulus
+around the circle. The identity theorem extends the equality to that
+annulus.
+
+On a real interval around \(1\) it says
+\(|g(x)|^2=-|f(x)|^2\). Hence \(f\) vanishes identically.
+This proves the claim without any regularity assumption on \(u\).
+
+% --------------------------------------------------------------------------
+\section{What if the first odd zero has higher order?}\label{sec:higher}
+% --------------------------------------------------------------------------
+
+The simple case used two columns that vanish together. A triple zero
+needs a finer test. A column could vanish linearly and still contribute
+to a determinant of order three. We therefore ask how well a
+polynomial matrix can approximate the true matrix near the zero.
+
+\begin{theorem}[Higher odd orders]\label{th:odd}
+Suppose \(R=\Rodd<\rho\). Let \(k\) be the smallest odd multiplicity
+among real zeros at distance \(R\). Then the two statements of
+Theorem~\ref{th:power} hold with
+\[
+ h_n=R^{-|n|}(1+|n|)^{-1-k/2}.
+\]
+\end{theorem}
+
+\begin{proof}
+Write \(k=2s+1\) and \(\nu=k/2\). Assume all vectors have the improved
+little-\(o\) bound. Choose a real zero \(x_0\) of order \(k\) at distance
+\(R\). The convolution argument of \eqref{eq:fast} gives
+\(\norm{x_0^m QB^m|_E}=o(m^{-1-\nu})\). In the series for
+\(M_t=M((1-t)x_0)\), replace each \((1-t)^m\) by its Taylor polynomial
+of degree \(s\) at \(t=0\). The resulting matrix polynomial \(P(t)\)
+is well defined since \(\sum m^s m^{-1-\nu}<\infty\). We have
+\begin{equation}\label{eq:taylor}
+ \norm{M_t-P(t)}=o(t^\nu).
+\end{equation}
+In fact, for \(mt\le1\) the scalar remainder is at most
+\(C_s(mt)^{s+1}\) by Taylor's theorem. For \(mt>1\) it is at most
+\(C_s(mt)^s\). The resulting sums are bounded by constants times
+\(t^{s+1}\sum_{m\le1/t}m^{-1/2}\) and
+\(t^s\sum_{m>1/t}m^{-3/2}\). Both are \(O(t^\nu)\).
+As in \eqref{eq:mod}, first fix a finite number of terms and then use
+the arbitrarily small bound on the remaining coefficients. This gives
+the little-\(o\) estimate.
+
+\smallskip\noindent\textbf{Comparing two determinants.} \ignorespaces
+The difficulty is that the error in \eqref{eq:taylor} is measured
+on the scale \(t^{k/2}\), while the determinant itself has size \(t^k\).
+We need an estimate quadratic in the matrix error. Nonnegativity
+supplies just such an estimate. For matrices \(X,Y\) in a bounded
+set commuting with \(J|_E\),
+\begin{equation}\label{eq:mid}
+ 0\le \det Y\le 2\det X+C\norm{Y-X}^2 .
+\end{equation}
+Indeed, \(\det Y+\det(2X-Y)=2\det X+O(\norm{Y-X}^2)\) because the
+linear terms cancel in the polynomial expansion. Both determinants
+on the left are nonnegative. All coefficients of \(P\) commute with
+\(J|_E\) because \(x_0\) and the Taylor weights are real.
+Since \(x_0\) is a zero of order \(k\) and \(\det M_t\ge0\), we have
+\(\det M_t\sim c t^k\) with \(c>0\). Applying \eqref{eq:mid} in both
+directions and using \eqref{eq:taylor} yields
+\[
+  \tfrac12\det M_t-o(t^k)\ \le\ \det P(t)\
+  \le\ 2\det M_t+o(t^k).
+\]
+Thus \(\det P(t)\) lies between positive multiples of \(t^k\) for
+small \(t>0\). Yet this polynomial is nonnegative for \emph{all}
+real \(t\). The two bounds force its first nonzero
+term to have degree \(k\), which is odd. This contradiction proves the
+obstruction.
+
+\smallskip\noindent\textbf{Why the construction needs a change.} \ignorespaces
+A factor \((1-az)^k\) suggests the square root \((1-az)^{k/2}\).
+For \(k>1\) its real part can become negative on the unit circle.
+An exponential factor will correct the phase without moving the zero.
+
+\smallskip\noindent\textbf{Construction.} \ignorespaces
+At each real zero of odd order \(l\) on this radius, retain the entire
+factor \((1-az)^l\), where \(a=\pm R^{-1}\). Put \(\mu=l/2\).
+Choose a real polynomial \(p\), \(p(0)=0\), approximating
+\(-\mu\log(1-az)\) uniformly on the closed unit disk, by truncating its
+Taylor series. For example, choose \(N\) so large that
+\[
+ p(z)=\mu\sum_{j=1}^N \frac{(az)^j}{j},
+ \qquad
+ \mu\sum_{j>N}\frac{|a|^j}{j}<\tfrac12 .
+\]
+Then \(|\mu\log(1-az)+p(z)|<1/2\) on that disk. Its exponential
+\(G(z)=(1-az)^\mu e^{p(z)}\) has positive real part. Its coefficients are
+\(O(R^{-n}(1+n)^{-1-\mu})\), as we now check.
+
+Let \(b_n\) be the coefficient of \(z^n\) in \((1-az)^\mu\). For all sufficiently
+large \(n\), the binomial recurrence gives
+\[
+ \frac{|b_{n+1}|}{|b_n|}=R^{-1}\left(1-\frac{1+\mu}{n+1}\right).
+\]
+Using \(1-u\le e^{-u}\) in this product and comparing
+the harmonic sum to \(\log n\) gives
+\(|b_n|=O(R^{-n}(1+n)^{-1-\mu})\). Multiplication by the entire
+function \(e^p=\sum d_j z^j\) preserves the bound. Indeed,
+\((1+n)\le(1+n-j)(1+j)\) for \(0\le j\le n\), and
+\(\sum_j |d_j|R^j(1+j)^{1+\mu}<\infty\).
+
+Lemma~\ref{lem:factor} and doubling realize \(G^2\).
+The correction \(e^{-2p}\) is entire and never zero, so we may include
+it in the zero-free quotient of Section~\ref{sec:inverse}.
+Equation~\eqref{eq:loop} handles the remaining pairs. Each retained order \(l\) is
+at least \(k\), so the claimed bound follows.
+\end{proof}
+
+% --------------------------------------------------------------------------
+\section{When two channels suffice}\label{sec:channels}
+% --------------------------------------------------------------------------
+
+The construction in Section~\ref{sec:build} opens new channels for
+each factor. We can put all the factors on one line and then add its
+conjugate. The rank may still be large. We optimize it in
+Section~\ref{sec:rank}.
+
+\begin{theorem}[Two channels]\label{th:channels}
+Under the assumptions of Section~\ref{sec:problem}, two channels suffice
+for each of the following requirements.
+\begin{enumerate}
+\renewcommand{\labelenumi}{(\alph{enumi})}
+\item Any prescribed rate \(0<\beta<\log\Rstar\).
+\item The sharp bound of Theorem~\ref{th:odd} when \(R=\Rodd<\rho\).
+\item Finite support when \(D\) is a polynomial and every real zero
+has even order.
+\end{enumerate}
+We may use \eqref{eq:doubling} and support \(E\) on \(n\ge0\).
+For nonconstant \(D\), one channel is impossible at any positive rate.
+\end{theorem}
+
+The last assertion was proved in Section~\ref{sec:one}. In this
+section a one-channel system means a unitary \(A=S(I+Q)\) with \(Q\)
+of finite rank, before imposing any symmetry. Its space is \(E=\Ran Q\).
+Equations~\eqref{eq:small}--\eqref{eq:log} still hold. Conjugation by a
+power of \(S\) translates the space and leaves the determinant unchanged.
+
+The distinction between a supremum and a maximum matters here.
+If the Taylor radius sets the limit, part (a) reaches every smaller
+rate. Section~\ref{sec:boundary} will show why the endpoint
+needs a separate analysis.
+
+\subsection{Placing factors on separate sites}
+
+\begin{lemma}[Separate sites]\label{lem:sites}
+Let \(S(I+Q_1)\) and \(S(I+Q_2)\) have determinants \(G_1,G_2\)
+and spaces \(E_1,E_2\). Suppose \(E_1\) is supported on \(n\le j_0\)
+and \(E_2\) on \(n>j_0\). Then \(S(I+Q_1+Q_2)\) is a one-channel
+system with determinant \(G_1G_2\) and space \(E_1\oplus E_2\).
+\end{lemma}
+
+\begin{proof}
+Each \(Q_i\) maps \(E_i\) onto itself and vanishes on \(E_i^\perp\).
+Since \(E_1\perp E_2\), we have \(Q_1Q_2=0\). Thus
+\(I+Q_1+Q_2=(I+Q_1)(I+Q_2)\) is unitary with the claimed perturbation
+space. For \(m\ge1\), the space \(S^m E_2\) stays to the right of
+\(j_0\). Hence \(Q_1S^m|_{E_2}=0\). The matrix \eqref{eq:M} is block
+triangular with the original matrices on its diagonal.
+\end{proof}
+
+This combines any number of finite blocks with one infinite tail to
+the right. Two such tails might overlap. We handle this by changing
+coordinates.
+
+\subsection{Adding a factor without opening a channel}\label{sec:wave}
+
+\begin{lemma}[An intertwining unitary]\label{lem:stack}
+Let \(s>1\). Suppose \(F\) has real Taylor coefficients, is analytic
+and zero-free near \(|z|\le s\), satisfies \(F(0)=1\) and has
+\(\re F\ge0\) on the unit circle. There exist a unitary \(\Omega\)
+and a unit vector \(v\) supported on \(n\ge0\), with \(v_n=O(s^{-n})\),
+such that the following hold.
+\begin{enumerate}
+\renewcommand{\labelenumi}{(\roman{enumi})}
+\item If \(A'\) is a one-channel system with determinant \(G'\)
+and space \(E'\), then \(\Omega A'\Omega^*\) has determinant \(FG'\)
+relative to \(S\). Its space lies in
+\(\operatorname{span}\{v\}+\Omega E'\).
+\item Suppose \(b_n>0\) for \(n\ge0\) and for some \(C\) and
+\(1\le\tau<s\),
+\begin{equation}\label{eq:weight}
+ b_{n+j}\le Cb_n,\qquad b_n\le C\tau^j b_{n+j}
+   \qquad(n,j\ge0).
+\end{equation}
+If \(f\in\ell^2(\ZZ)\) and \(f_n=O(b_n)\) for \(n\ge0\), then
+\((\Omega f)_n=O(b_n)\) there. For \(n\le0\), \((\Omega f)_n=f_n\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:factor} and Cauchy's estimates, \(A_1=S(I-2P_v)\)
+has determinant \(F\) for such a vector \(v\). Write
+\(1/F(z)=\sum_{k\ge0}\delta_kz^k\), so \(\delta_k=O(s^{-k})\).
+For \(x=(I-zS)^{-1}Sv\) and \(|z|<1\), \eqref{eq:reflect} gives
+\[
+  (I-zA_1)x=Sv+2z\ip v x Sv=F(z)Sv .
+\]
+Thus \((I-zA_1)^{-1}Sv=x/F(z)\). Comparing coefficients gives
+\begin{equation}\label{eq:orbit}
+  u_n:=A_1^n Sv=\sum_{k=0}^n\delta_k S^{n+1-k}v .
+\end{equation}
+Each \(u_n\) is supported on \(j\ge1\). At site \(j\) the terms have
+\(k\ge\max(0,n+1-j)\) and size at most \(Cs^{-k}s^{-(j-n-1+k)}\).
+Summing this geometric bound yields
+\begin{equation}\label{eq:orbitdecay}
+  |(u_n)_j|\le Cs^{-|j-n-1|}.
+\end{equation}
+
+\smallskip\noindent\textbf{The change of coordinates.} \ignorespaces
+Set \(\Omega_n=A_1^n S^{-n}\). Using \(A_1-S=-2Sv\ip v\cdot\), we get
+\begin{equation}\label{eq:increments}
+ \begin{aligned}
+ \Omega_{n+1}-\Omega_n&=-2u_n\ip{S^{n+1}v}{\cdot},\\
+ \Omega_{n+1}^*-\Omega_n^*&=-2S^{n+1}v\ip{u_n}{\cdot}.
+ \end{aligned}
+\end{equation}
+For a finitely supported \(f\), the first difference applied to
+\(f\) vanishes for large \(n\), since \(S^{n+1}v\) lives on sites
+\(j\ge n+1\). In the second, \eqref{eq:orbitdecay} gives
+\(\ip{u_n}f=O_f(s^{-n})\). Thus both \(\Omega_n f\) and
+\(\Omega_n^*f\) converge.
+
+The operators are unitary and finitely supported vectors are dense,
+so both sequences converge strongly on \(\ell^2(\ZZ)\). Their limits
+are adjoints of each other. Since the sequences are uniformly bounded,
+we may pass to the limit in both products
+\(\Omega_n^*\Omega_n=\Omega_n\Omega_n^*=I\).
+The first limit \(\Omega\) is therefore unitary. Passing to the limit
+in \(A_1\Omega_n=\Omega_{n+1}S\) gives
+\begin{equation}\label{eq:intertwine}
+ A_1=\Omega S\Omega^* .
+\end{equation}
+
+\smallskip\noindent\textbf{Proof of (i).} \ignorespaces
+For \(A'=S(I+Q')\), we have
+\[
+ A=\Omega A'\Omega^*=S(I-2P_v)(I+\Omega Q'\Omega^*).
+\]
+The range of \(S^*A-I\) lies in
+\(\operatorname{span}\{v\}+\Omega E'\). For the determinant, split
+\[
+ (I-zA)(I-zS)^{-1}
+ =\big[(I-zA)(I-zA_1)^{-1}\big]\big[(I-zA_1)(I-zS)^{-1}\big].
+\]
+The first factor is \(\Omega(I-zA')(I-zS)^{-1}\Omega^*\) and has
+determinant \(G'\). The second has determinant \(F\). Multiplicativity
+gives the claim.
+
+\smallskip\noindent\textbf{Proof of (ii).} \ignorespaces
+For each fixed \(f\), summing \eqref{eq:increments} gives a series
+converging in the Hilbert space norm,
+\[
+ \Omega f=f-2\sum_{n\ge0}\ip{S^{n+1}v}f u_n .
+\]
+In fact \(\norm{\Omega_{n+1}-\Omega_n}=2\) at every step.
+Only the values of \(f\) on sites \(j\ge1\) enter the sum, and only
+those sites change. By \eqref{eq:weight},
+\[
+ |\ip{S^{n+1}v}f|\le C\sum_{i\ge0}s^{-i}b_{n+1+i}\le C'b_n .
+\]
+At site \(j\ge1\), \eqref{eq:orbitdecay} now bounds the change by
+\[
+ C\sum_{n\ge0} b_n s^{-|j-n-1|}
+ \le C'b_j\left(\sum_{0\le n<j}\tau^{j-n}s^{-(j-n-1)}
+                 +\sum_{n\ge j}s^{-(n+1-j)}\right).
+\]
+Both sums are uniformly bounded since \(\tau<s\) and \(s>1\).
+\end{proof}
+
+The operator \(\Omega\) is a wave operator. The explicit estimate
+above lets us use it repeatedly without losing the power of \(n\).
+
+\subsection{Proof of Theorem~\ref{th:channels}}\label{sec:split}
+
+\subsection*{Finite support}
+For part (c), write \(D=\prod_i(1-a_i z)(1-\bar a_i z)\).
+Use \eqref{eq:loop} for one factor of each pair. Translate the blocks
+to successive disjoint pairs of sites starting at zero.
+Lemma~\ref{lem:sites} multiplies their determinants in a single channel.
+Doubling by \eqref{eq:doubling} gives \(D\). For \(D=1\) use \(A=B\).
+
+\subsection*{Choosing a factor for the first channel}
+In parts (a) and (b), write the desired tail as
+\(b_n=r^{-n}(1+n)^{-\alpha}\) for \(n\ge0\). Choose \(s>r\) as follows.
+\begin{itemize}
+\item In (a), let \(r=e^\beta\), \(\alpha=0\) and
+\(r<s<\Rstar\), with no zeros on \(|z|=s\).
+\item In (b), let \(r=R\), \(\alpha=1+k/2\) and \(R<s<\rho\),
+with no zeros having modulus in \((R,s]\).
+\end{itemize}
+In \(|z|\le s\), pair nonreal zeros with their conjugates and real
+zeros of even order in identical pairs. Include one factor \(1-z/\xi\)
+per pair in \(P\), choosing one member \(\xi\) of each pair.
+Keep each real zero \(x\) of odd order \(l_x\) with its full multiplicity.
+These occur only in (b) and only at \(R\) or \(-R\). After cancelling the zeros, write
+\[
+  D(z)=P(z)P^\#(z)\prod_x(1-z/x)^{l_x}\,e^{L_0(z)} .
+\]
+The remaining factor is zero-free near \(|z|\le s\), so its logarithm
+\(L_0\) exists there with real coefficients and \(L_0(0)=0\).
+Thus the function
+\begin{equation}\label{eq:H}
+ H(z)=P(z)e^{L_0(z)/2}\prod_x(1-z/x)^{l_x/2}
+ \quad\text{satisfies}\quad HH^\#=D
+\end{equation}
+near the closed unit disk, with all branches starting at one.
+
+\subsection*{The tail of this factor}
+Each odd factor has coefficients \(O(b_n)\) by Section~\ref{sec:higher}.
+If there are two, their convolution keeps this bound. Indeed, one index
+is at least \(n/2\), so
+\[
+ \sum_{j=0}^n b_j b_{n-j}\le
+  2^{1+\alpha}b_n\sum_{j=0}^\infty(1+j)^{-\alpha}=O(b_n)
+\]
+because \(\alpha>1\) in (b). Multiplication by any function
+analytic past \(r\) preserves the bound by the same weighted sum used
+in Section~\ref{sec:higher}.
+
+\subsection*{Making the real parts positive}
+Take \(B_0=\log H\) near the closed unit disk with \(B_0(0)=0\).
+Choose a Taylor polynomial \(U\) of \(B_0\) so
+\(|B_0-U|<1/2\) there. Then \(G=He^{-U}\) has positive real part
+on the unit circle. Put \(U_{\rm r}=(U+U^\#)/2\), and choose an
+integer \(N\ge1\) so large that \(F=e^{U_{\rm r}/N}\) also has
+positive real part on the circle. We have
+\[
+  (F^N G)(F^N G)^\#=D .
+\]
+Lemma~\ref{lem:factor} realizes \(G\) with the required tail.
+Apply Lemma~\ref{lem:stack} with \(F\) a total of \(N\) times.
+Both \(F\) and \(1/F\) are entire, and \(s^{-n}=O(b_n)\).
+Condition~\eqref{eq:weight} holds for any \(r<\tau<s\), since
+\(b_n/b_{n+j}\le r^j(1+j)^\alpha\).
+Doubling now gives \(D\) with the claimed bound.\qed
+
+% --------------------------------------------------------------------------
+\section{Minimum rank from the phase}\label{sec:rank}
+% --------------------------------------------------------------------------
+
+Let \(L=\log D\) near the closed unit disk, normalized by \(L(0)=0\).
+The phase used here is the continuous function \(\im L\). Its value
+may exceed \(\pi\) in absolute value. Put
+\begin{equation}\label{eq:phase}
+ T=\max_{|z|=1}|\im L(z)|,\qquad
+ N=\left\lceil T/\pi\right\rceil,\qquad h_{\rm ph}=2N .
+\end{equation}
+
+\begin{theorem}[Minimum rank]\label{th:rank}
+Every realization has rank \(h\ge h_{\rm ph}\).
+For each of the following requirements the minimum is exactly
+\(h_{\rm ph}\), attained on two channels with \(E\) supported on \(n\ge0\).
+\begin{itemize}
+\item Rate \(\beta\) for any prescribed \(0<\beta<\log\Rstar\).
+\item Rate \(\log R\) when \(R=\Rodd<\rho\), even with the sharp
+power \(1+k/2\) of Theorem~\ref{th:odd}.
+\end{itemize}
+In either case, for any fixed \(d\ge2\), the possible ranks are exactly
+the even integers at least \(h_{\rm ph}\).
+\end{theorem}
+
+The theorem prescribes a decay bound. Requiring finite support is
+a separate constraint. The minimum need not stay the same at the
+Taylor radius itself.
+
+\subsection{The lower bound}
+
+Diagonalize \(B^*A\) on \(E\). For orthonormal eigenvectors \(u_j\)
+corresponding to the nontrivial eigenvalues, write
+\[
+  B^*A=\prod_{j=1}^h V_j,\qquad
+  V_j=I+(e^{i\theta_j}-1)P_{u_j},\qquad 0<\theta_j<2\pi .
+\]
+The eigenvalues occur in conjugate pairs and the eigenspace at
+\(-1\) has even dimension by the argument of Lemma~\ref{lem:sign}.
+Thus \(h\) is even and \(\sum_j\theta_j=h\pi\).
+For \(h=0\) the claim is immediate. Otherwise let \(U_0=B\) and
+\(U_j=U_{j-1}V_j\). The determinants of consecutive pairs multiply
+to \(D\). For \(U=U_{j-1}\), \(u=u_j\) and \(\theta=\theta_j\), the
+rank-one determinant formula gives
+\begin{align}
+ C_j(z)&=\ip u{(I+zU)(I-zU)^{-1}u},\notag\\
+ d_j(z)&=\DF\!\left((I-zU_j)(I-zU)^{-1}\right)\notag\\
+ &=1+\tfrac12(1-e^{i\theta})(C_j(z)-1)
+   =\tfrac{1-e^{i\theta}}2\big(C_j(z)+i\cot(\theta/2)\big).
+ \label{eq:angle}
+\end{align}
+For \(|z|<1\), \(\re C_j=(1-|z|^2)\norm{(I-zU)^{-1}u}^2>0\).
+To see the equality, put \(x=(I-zU)^{-1}u\) and take the real part
+of \(\ip{(I-zU)x}{(I+zU)x}\). The prefactor in the last expression
+of \eqref{eq:angle} has argument \(\theta/2-\pi/2\).
+The other factor lies in the open right half-plane. With
+\(\log d_j(0)=0\), this gives
+\[
+  \theta_j/2-\pi<\im\log d_j(z)<\theta_j/2 .
+\]
+Summing yields \(|\im L(z)|<h\pi/2\) inside the disk. Only \(L\)
+needs to extend to the boundary. Continuity gives \(T\le h\pi/2\).
+Since \(h\) is even, \(h\ge 2N\).
+
+The half-plane argument is classical in rank-one perturbation theory
+\cite{Poltoratski,SimonRank}. The issue is to attain this bound with
+the specified shift, symmetry and spatial decay.
+
+\subsection{Attaining the bound even at a phase threshold}
+
+When \(N=0\), \(\im L\) vanishes by the maximum principle. An analytic
+real-valued function is constant, so \(L=0\) and \(A=B\) works.
+Assume \(N\ge1\). We want one reflection followed by exactly \(N-1\)
+applications of Lemma~\ref{lem:stack}, before doubling.
+
+\subsection*{The ideal split}
+If each of these \(N\) factors were \(e^f\), where \(f=L/(2N)\),
+its argument would lie between \(-\pi/2\) and \(\pi/2\).
+But \(e^f\) might fail to extend through zeros that lie between the
+unit circle and the desired radius. We keep all these zeros in
+\(H\) from \eqref{eq:H} and adjust its phase.
+
+\subsection*{Why ordinary approximation can fail}
+When \(T<N\pi\), the desired phase stays a positive distance from
+\(\pm\pi/2\). A sufficiently accurate Taylor polynomial is enough.
+When \(T=N\pi\), even a small error of the wrong sign at a point of
+contact can give a negative real part. We need the error to go to
+zero at least as fast as the distance to the phase limit.
+
+\begin{lemma}[Polynomial approximation at the contact points]\label{lem:contact}
+Let \(f,u\) be analytic near the closed unit disk, both with real
+Taylor coefficients and vanishing at zero. Assume
+\(\delta(z)=\pi/2-|\im f(z)|\ge0\) on the unit circle.
+For every \(\varepsilon>0\) there is a real polynomial \(p\),
+\(p(0)=0\), with \(|p-u|\le\varepsilon\delta\) on the circle.
+\end{lemma}
+
+\begin{proof}
+The functions \(\pi/2\pm\im f(e^{it})\) are real analytic and
+each has mean \(\pi/2\). Their zeros are isolated and finite.
+At a zero of \(\delta\), one of these functions gives \(\delta\)
+locally. Let \(Z(z)\) be the monic polynomial with these circle zeros
+at their respective orders and one simple zero at \(0\).
+Conjugation preserves this list, so \(Z\) has real coefficients.
+Along the circle \(|Z|\le C\delta\) by the matching orders and compactness.
+
+Choose the Hermite interpolation polynomial \(I\) that matches the
+derivatives of \(u\) through order \(m-1\) at each zero of \(Z\) of
+multiplicity \(m\). It has real coefficients by conjugation and
+uniqueness. The quotient \((u-I)/Z\) is analytic past the circle.
+Approximate it uniformly on the disk by a real Taylor polynomial
+\(Q\) with error at most \(\varepsilon/C\).
+Take \(p=I+ZQ\).
+\end{proof}
+
+\subsection*{Sharing the phase}
+Write \(B_0=\log H\) as in Section~\ref{sec:split}. Since
+\(B_0+B_0^\#=L\), we have \(B_0=Nf+iV\), where
+\(V=(B_0-B_0^\#)/(2i)\) has real coefficients. Apply
+Lemma~\ref{lem:contact} to \(f\) and \(V\) with
+\(\varepsilon=1/(N+1)\), obtaining polynomials \(p,q\) with
+\[
+ |p-f|\le\delta/(N+1),\qquad |q-V|\le\delta/(N+1).
+\]
+The polynomial \(p\) determines the \(N-1\) identical factors.
+The second polynomial \(q\) corrects the asymmetric choice of zeros
+in \(P\). Put
+\[
+  F=e^p,\qquad G=H\exp(-(N-1)p-iq).
+\]
+Using the logarithms normalized at zero gives
+\begin{equation}\label{eq:sharing}
+ \log G-f=(N-1)(f-p)+i(V-q),\qquad
+ (F^{N-1}G)(F^{N-1}G)^\#=D .
+\end{equation}
+The second equality uses \((e^{-iq})^\#=e^{iq}\). Thus the correction
+involving \(q\) disappears when we add the conjugate channel.
+Both logarithms differ from \(f\) by at most \(\delta\) on the
+circle, so \(\re F,\re G\ge0\) there. This includes the case
+\(T=N\pi\), when \(\delta\) vanishes at some points.
+
+\subsection*{Attaining the minimum}
+The entire multiplier in \(G\) preserves the coefficient estimate
+for \(H\) in Section~\ref{sec:split}. Lemma~\ref{lem:factor} gives a
+one-channel reflection with determinant \(G\) and the desired decay.
+Apply Lemma~\ref{lem:stack} with \(F\) a total of \(N-1\) times.
+Both \(F\) and \(1/F\) are entire and \eqref{eq:weight} holds as before.
+Each application increases rank by at most one. After doubling,
+\eqref{eq:sharing} gives \(D\) with rank at most \(2N\).
+The lower bound forces equality.
+
+\subsection*{Larger ranks and additional channels}
+To add \(2j\) to the rank, first translate the constructed single
+channel \(j\) sites to the right. Put a reflection in each of
+\(e_0,\ldots,e_{j-1}\). Each has determinant one by \eqref{eq:reflect}.
+Lemma~\ref{lem:sites} adds their ranks before doubling. Translation
+by a fixed number of sites preserves the tail estimate.
+For each extra free channel use \(A=B=S\) and, in Fourier coordinates,
+\[
+   Jf(w)=\operatorname{sgn}(\im w)\,\overline{f(\bar w)} .
+\]
+This antiunitary commutes with \(S\) and squares to \(-I\) almost
+everywhere. We allow \(J\) to mix sites. This proves
+Theorem~\ref{th:rank}.\qed
+
+\subsection{Three examples of the rank formula}\label{sec:rankex}
+
+\subsection*{A conjugate pair and a simple real zero}
+Return to \(D=(1+z^2/4)(1-z/3)e^z\) from Section~\ref{sec:inverse}.
+That construction used six channels and rank eight. We can put a
+nonreal zero and a square root into the same reflection. One reflection
+per channel then suffices. Choose
+\[
+ G=(1-iz/2)\sqrt{1-z/3}\,e^{z/2}.
+\]
+Then \(GG^\#=D\). A tangent from zero to the circle with centre \(1\)
+and radius \(a<1\) gives \(\max_{|z|=1}|\arg(1-az)|=\arcsin a\).
+Thus on the unit circle
+\[
+  |\im\log G|\le\arcsin(1/2)+\tfrac12\arcsin(1/3)+1/2<1.194<\pi/2.
+\]
+Only the square root fixes the coefficient bound. By \eqref{eq:binom}
+and Lemma~\ref{lem:factor} we get rank two after doubling, with the sharp
+bound \(3^{-n}(1+n)^{-3/2}\).
+
+\subsection*{A phase threshold}
+For \(D=e^{cz}\), \(c>0\), we have \(T=c\). At \(c=\pi\), the
+real part of \(G=e^{\pi z/2}\) vanishes at \(\pm i\). The zero
+removal in Lemma~\ref{lem:factor} still gives rank two after doubling.
+For \(c=4\), the least rank is four. Use \(G=F=e^z\) in
+\eqref{eq:sharing}.
+
+\subsection*{Two different odd orders}
+For \(D=(1-z/2)^3(1+z/2)^5 e^{4z}\),
+\(\im L(i)=4+2\arctan(1/2)>\pi\). This forces rank at least four.
+Rank four suffices with
+\[
+ F=e^{3z/2},\qquad G=(1-z/2)^{3/2}(1+z/2)^{5/2}e^{z/2}.
+\]
+Indeed \((FG)^2=D\). On the upper semicircle \(z=e^{it}\), set
+\(u=-\arg(1-z/2)\) and \(v=\arg(1+z/2)\).
+Both lie in \([0,\pi/6]\), and
+\(u\ge\sin u=\sin t/(2|1-z/2|)\ge\sin t/3\).
+Hence \(-\pi/4\le\im\log G=-3u/2+5v/2+\sin(t)/2\le5\pi/12\).
+Conjugation handles the other semicircle. Since \(3/2<\pi/2\), the
+real part of \(F\) is positive too. We reflect once for \(G\), apply
+Lemma~\ref{lem:stack} once with \(F\), and double. The zero of order
+three fixes the sharp power at \(5/2\).
+
+\clearpage
+% --------------------------------------------------------------------------
+\section{When the Taylor radius sets the limit}\label{sec:boundary}
+% --------------------------------------------------------------------------
+
+Near a singularity of \(D\), the rate may demand more channels or
+more rank than the phase test detects. The reason is that large terms
+in the finite matrix \eqref{eq:M} have to pass through the \(d\) site
+coordinates. This limits how fast the determinant can grow.
+
+\subsection{A growth bound that counts channels}
+
+\begin{lemma}[Growth at the boundary]\label{lem:growth}
+Suppose a realization has rate \(\log R\), \(R>1\), rank \(h\) and
+\(d\) channels. Let
+\(b=\min\{h,\,2\lfloor d/2\rfloor\}\).
+Uniformly as \(|z|\uparrow R\), with \(t=1-|z|/R\),
+\begin{equation}\label{eq:growth}
+  |D(z)|=O(t^{-2b}).
+\end{equation}
+If all vectors in \(E\) are supported on \(n\ge0\), the bound
+improves to \(O(t^{-b})\).
+\end{lemma}
+
+\begin{proof}
+Let \(C_j:E\to\CC^d\) be evaluation at site \(j\). Using a fixed
+orthonormal basis of \(E\), we have \(\norm{C_j}\le C R^{-|j|}\).
+On \(R^{-1}<|z|<R\) introduce the matrix
+\begin{align}
+  W(z)&=\sum_{m\in\ZZ}z^m P_E B^m|_E \notag\\
+      &=\left(\sum_{j\in\ZZ}C_j^*z^j\right)
+        \left(\sum_{k\in\ZZ}C_k z^{-k}\right).
+        \label{eq:cross}
+\end{align}
+Indeed, \(P_E B^m|_E=\sum_j C_j^*C_{j-m}\).
+Both sums on the right converge absolutely on the annulus. The
+product factors through \(\CC^d\), so its rank is at most \(d\).
+
+For real \(z\) in the annulus, \(W(z)\) commutes with \(J|_E\). Indeed,
+each compressed shift does, since \(J\) preserves \(E\) and \(E^\perp\).
+Thus the range has even dimension. All minors of order \(b+1\)
+vanish on a real interval and hence on the annulus by analyticity.
+It follows that \(\rank W(z)\le b\) throughout.
+
+Put \(Q_E=Q|_E\). In \(1<|z|<R\), \eqref{eq:M} reads
+\[
+  M(z)=\underbrace{I_E+Q_E\sum_{m\le0}z^mP_EB^m|_E}_{K(z)}
+       -Q_E W(z) .
+\]
+The term \(K(z)\) stays bounded as \(|z|\uparrow R\), since the
+compressed shifts have norm at most one. Each factor in
+\eqref{eq:cross} is \(O(t^{-1})\) by a geometric sum.
+For support on \(n\ge0\) the second factor is bounded.
+
+Expand the determinant by multilinearity in its columns. Any term
+using more than \(b\) columns from \(Q_EW\) vanishes by linear
+dependence. The other terms use at most \(b\) columns of size
+\(O(t^{-2})\), or \(O(t^{-1})\) in the one-sided case.
+This proves both bounds.
+\end{proof}
+
+For a pole of order eight, \eqref{eq:growth} forces at least four
+channels regardless of rank. One-sided support forces at least eight.
+We next show that these inequalities can both be sharp.
+
+\subsection{Exact minima for inverse powers}
+
+\begin{theorem}[Inverse powers at their limiting rate]\label{th:powers}
+Let \(0<a<1\), \(\lambda>0\), and \(D(z)=(1-az)^{-\lambda}\),
+with the branch equal to one at zero. At rate \(\log(1/a)\),
+the least channel count and least rank are attained together and equal
+\begin{equation}\label{eq:minima}
+ d_{\min}=2\left\lceil\frac{\lambda}{4}\right\rceil,\qquad
+ h_{\min}=\max\left\{d_{\min},
+  2\left\lceil\frac{\lambda\arcsin a}{\pi}\right\rceil\right\}.
+\end{equation}
+If \(E\) must be supported on \(n\ge0\), both minima equal
+\(2\lceil\lambda/2\rceil\).
+\end{theorem}
+
+\begin{proof}
+The Taylor radius is \(R=1/a\) and the limiting rate is \(\log R\)
+by Theorem~\ref{th:radius}. Along \(z=(1-t)R\), we have
+\(D(z)=t^{-\lambda}\). Lemma~\ref{lem:growth} requires \(2b\ge\lambda\),
+or \(b\ge\lambda\) with one-sided support. Since \(b\) is even,
+this gives the stated size bounds. The phase maximum is
+\(T=\lambda\arcsin a\) by the tangent argument in
+Section~\ref{sec:rankex}. Theorem~\ref{th:rank} gives the additional
+lower bound on rank.
+
+\smallskip\noindent\textbf{One-sided support.} \ignorespaces
+Let \(j=\lceil\lambda/2\rceil\), \(\mu=\lambda/(2j)\le1\).
+The function \(G=(1-az)^{-\mu}\) has strictly positive real part on
+the unit circle. Its coefficients are \(O(a^n)\), since the ratio of
+consecutive coefficients is \(a(n+\mu)/(n+1)\le a\).
+Use \(j\) copies of the reflection in Lemma~\ref{lem:factor} and
+double them. This realizes \(G^{2j}=D\) with both sizes equal to \(2j\).
+
+\smallskip\noindent\textbf{Both sides allowed.} \ignorespaces
+Put \(m=\lceil\lambda/4\rceil\), \(N=h_{\min}/2\) and
+\(\mu=\lambda/(2m)\le2\). We want \(m\) channels before doubling,
+with \(N-m\) extra reflections distributed among them.
+Write \(L=-\lambda\log(1-az)\) and \(f=L/(2N)\).
+By Lemma~\ref{lem:contact} choose a real polynomial \(p\),
+\(p(0)=0\), with
+\[
+ |p-f|\le\frac{\pi/2-|\im f|}{N+1}\qquad(|z|=1).
+\]
+Set
+\begin{equation}\label{eq:Fpole}
+  F=e^p,\qquad G=(1-az)^{-\mu}\exp\big(-(N-m)p/m\big).
+\end{equation}
+Then \((G^m F^{N-m})^2=D\). Since
+\(\log G-f=(N-m)(f-p)/m\), both \(G\) and \(F\) have nonnegative
+real part on the unit circle. When \(N=m\) only \(G\) is needed.
+
+\smallskip\noindent\textbf{Why the one-sided vector may be too long.} \ignorespaces
+If \(\mu>1\), the coefficients of \((1-az)^{-\mu}\) carry a growing
+factor of order \(n^{\mu-1}\). The one-sided estimate of
+Lemma~\ref{lem:factor} alone would lose the exact rate.
+We will change the phase of its vector on the unit circle, preserving
+the entire determinant.
+
+\begin{figure}[htb]
+\centering
+\begin{minipage}[c]{.48\linewidth}\centering
+\begin{tikzpicture}[x=.395cm,y=.86cm]
+  \node[anchor=south,font=\small] at (0,3.8) {One-sided \(\lvert v_n\rvert/a^{|n|}\)};
+  \foreach \h in {1,2,3} {
+    \draw[black!15] (-7,\h)--(6.7,\h);
+    \node[left,font=\footnotesize] at (-7,\h) {$\h$};
+  }
+  \draw[->] (-7,0)--(7.6,0) node[right] {$n$};
+  \draw[->] (-7,0)--(-7,3.72);
+  \foreach \k in {-6,-3,0,3,6}
+    \draw (\k,0)--(\k,-.08) node[below,font=\footnotesize] {$\k$};
+  \foreach \k/\h in {0/0.96770717,1/0.93541435,2/1.41980675,3/1.90419915,4/2.38859155,5/2.87298395,6/3.35737635}
+    \draw[blue!55!black,line width=4.2pt] (\k,0)--(\k,\h);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.48\linewidth}\centering
+\begin{tikzpicture}[x=.395cm,y=.86cm]
+  \node[anchor=south,font=\small] at (0,3.8) {Two-sided \(\lvert u_n\rvert/a^{|n|}\)};
+  \foreach \h in {1,2,3} {
+    \draw[black!15] (-7,\h)--(6.7,\h);
+    \node[left,font=\footnotesize] at (-7,\h) {$\h$};
+  }
+  \draw[->] (-7,0)--(7.6,0) node[right] {$n$};
+  \draw[->] (-7,0)--(-7,3.72);
+  \foreach \k in {-6,-3,0,3,6}
+    \draw (\k,0)--(\k,-.08) node[below,font=\footnotesize] {$\k$};
+  \foreach \k/\h in {-6/0.96770717,-5/0.96770717,-4/0.96770717,-3/0.96770717,-2/0.96770717,-1/0.96770717,0/0.96770717,2/0.51668523,3/0.51668523,4/0.51668523,5/0.51668523,6/0.51668523}
+    \draw[orange!65!black,line width=4.2pt] (\k,0)--(\k,\h);
+\end{tikzpicture}
+\end{minipage}
+\caption{Two vectors giving the same determinant
+\(G=(1-az)^{-2}\) with \(a=1/4\). After removing \(a^{|n|}\), the
+amplitudes in the left panel grow linearly for \(n\ge2\).
+Those in the right panel stay bounded.}
+\label{fig:tails}
+\end{figure}
+
+\smallskip\noindent\textbf{Moving part of the tail to the other side.} \ignorespaces
+Let \(v\) be the one-sided vector constructed for \(G=\sum g_nz^n\)
+in Lemma~\ref{lem:factor}. Define
+\begin{equation}\label{eq:move}
+ y(w)=(1-aw)v(w),\qquad
+ u(w)=\frac{y(w)}{1-a/w}\quad (|w|=1).
+\end{equation}
+The quotient \((1-aw)/(1-a/w)\) has modulus one on the circle.
+Hence \(|u|^2=|v|^2\), so \(u\) is a unit vector and its reflection
+has the same determinant \(G\).
+
+We claim \(y_n=O(a^n)\) for \(n\ge0\). The coefficients of
+\((1-az)G(z)\) satisfy \(g_n-a g_{n-1}=O(a^n)\) for \(n\ge1\).
+Indeed, the coefficients \(c_n\) of \((1-az)^{1-\mu}\) satisfy
+\[
+ c_0=1,\qquad c_{n+1}=a\frac{n+\mu-1}{n+1}c_n .
+\]
+The fraction has absolute value at most one for \(0<\mu\le2\).
+Multiplication by the entire factor in \eqref{eq:Fpole} preserves
+this bound up to a constant. The coefficients here are real.
+For \(n\ge2\), subtracting two copies of \eqref{eq:tail} gives
+\[
+ y_n=v_n-av_{n-1}
+   =\tfrac12\sum_{j\ge0}\gamma_j(g_{n+j}-ag_{n+j-1})=O(a^n)
+\]
+because \(\sum_j|\gamma_j|a^j<\infty\). The two initial terms
+can be absorbed into the constant.
+
+Expanding \(1/(1-a/w)\) in \eqref{eq:move} gives, for every integer \(n\),
+\[
+  |u_n|\le C\sum_{j\ge\max(0,-n)}a^j a^{n+j}
+   =\frac{C a^{|n|}}{1-a^2}.
+\]
+Thus a single direction with two tails can handle an exponent as
+large as two. A one-sided direction handled an exponent up to one.
+
+\smallskip\noindent\textbf{Assembling the channels.} \ignorespaces
+Take \(m\) copies of the reflection in \(u\).
+On the first channel only, use Lemma~\ref{lem:stack} with \(F\)
+a total of \(N-m\) times. Take \(s>1/a\) and \(b_n=a^n\).
+The lemma preserves the positive tail and leaves the negative one
+unchanged. Doubling these \(m\) channels gives \(D\) on \(2m\)
+channels with rank at most \(2N\). Both bounds are sharp.
+\end{proof}
+
+\subsection*{An explicit check of Figure~\ref{fig:tails}}
+For \(a=1/4\) put \(c=(1+\sqrt{1-2a^2})/2\) and
+\(P(w)=c-aw+(1-c)w^2\). The vectors shown are
+\[
+  v(w)=\frac{P(w)}{(1-aw)^2},\qquad
+  u(w)=\frac{P(w)}{(1-aw)(1-a/w)} .
+\]
+Indeed \(2c(1-c)=a^2\) gives \(|P(w)|^2=\re\big((1-aw)^2\big)\) on the circle.
+Both squared moduli therefore equal \(\re\big((1-aw)^{-2}\big)\).
+Expanding the reciprocal of the first denominator gives coefficients \((n+1)a^n\)
+for \(n\ge0\). The reciprocal of the second denominator has coefficients
+\(a^{|n|}/(1-a^2)\) for all integers \(n\).
+Multiplying by \(P\) gives the two plots.
+
+\subsection*{Examples}
+With \(\lambda=8\) and \(a=1/4\), the phase maximum
+\(8\arcsin(1/4)\) is less than \(\pi\). This proves the three rows in Table~\ref{tab:pole}. For \(\lambda=4\), \(a=4/5\), the phase
+exceeds \(\pi\). At the limiting rate, two channels still suffice
+but rank four is necessary. For \(\lambda=9/2\), \(a=1/4\), the
+singularity is a branch point. The minima are four with both sides
+allowed and six with one-sided support.
+
+\clearpage
+% --------------------------------------------------------------------------
+\section{Examples and limits of the result}\label{sec:limits}
+% --------------------------------------------------------------------------
+
+\subsection{What controls the rate?}
+
+Here \(R>1\) is fixed. Each row describes the best possible result over
+finite ranks and finite channel counts.
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+Given \(D(z)\) & \(\beta_*(D)\) & Best behavior at the boundary\\
+\midrule
+\(1-z/R\) & \(\log R\) & Power \(3/2\) after the exponential\\
+\((1-z/R)^2\) & \(\infty\) & Finite support\\
+\((1-z/R)^3\) & \(\log R\) & Power \(5/2\) after the exponential\\
+\((1-z/R)^{-8}\) & \(\log R\) & Minimum of four channels\\
+\(1+z^2/R^2\) & \(\infty\) & Finite support\\
+\(\exp((1-z/R)^{-3}-1)\) & \(\log R\) & The supremum is not attained\\
+\bottomrule
+\end{tabular}\par\medskip
+\caption{Optimal rates and behavior at the boundary for \(R>1\).}
+\label{tab:cases}
+\end{table}
+
+The last row of Table~\ref{tab:cases} explains why Theorem~\ref{th:radius} uses a supremum.
+The determinant has Taylor radius \(R\) and no zeros in that disk.
+If a realization attained \(\log R\), \eqref{eq:conv} would bound each
+entry of \(M((1-t)R)\) by a constant times
+\(\sum_{m\ge0}(1+m)(1-t)^m=t^{-2}\).
+In dimension \(k\) the determinant would be \(O(t^{-2k})\).
+The prescribed value \(\exp(t^{-3}-1)\) grows faster than every such
+power.
+
+\subsection*{Why the trace convention matters}
+For \(q=R^{-1}\), the two-site construction in \eqref{eq:loop} gives
+\(c_m=q^m\) on one channel without the symmetry. Its conjugate pair
+has the symmetry and gives \(2q^m\). If one counted only half the
+complex trace, the pair would give \(q^m\) with finite support.
+The normalization in \eqref{eq:log} is essential.
+
+\subsection{Numerical checks}\label{sec:numeric}
+
+The accompanying script \texttt{check\_v3.py} builds the reflections
+on a grid of 4,096 points. For \(e^{\pi z}\) it removes
+\(|1+w^2|^2\) from the weight before taking the logarithm.
+It applies \eqref{eq:move} for the two-sided examples.
+Each truncated direction is normalized. A cyclic shift has more than
+24 spare sites beyond the active interval, so a path that wraps around
+cannot return to this interval in the first 24 steps.
+
+Table~\ref{tab:tests} shows seven of the eleven tests. We report the largest
+absolute errors for the first 24 traces and for the determinant ratio at \(0.18+0.31i\), \(-0.27+0.25i\) and
+\(0.35-0.11i\). We used initial lengths 48 and 72, tripled for
+the slowly decaying factor in the last row. Values are rounded.
+\begin{table}[ht]
+\centering
+{\small
+\begin{tabular}{@{}lccrr@{}}
+\toprule
+Construction & \(d\) & \(h\) & Trace error & Det.\ error\\
+\midrule
+Mixed example of Section~\ref{sec:rankex} & 2 & 2 & \(3.0\times10^{-16}\) & \(9.2\times10^{-16}\)\\
+\(e^{\pi z}\), phase at the limit & 2 & 2 & \(6.7\times10^{-16}\) & \(4.2\times10^{-15}\)\\
+\(e^{4z}\), two reflections per channel & 2 & 4 & \(7.4\times10^{-16}\) & \(9.1\times10^{-15}\)\\
+Odd zeros of orders three and five & 2 & 4 & \(6.4\times10^{-15}\) & \(8.4\times10^{-15}\)\\
+\((1-z/4)^{-8}\), both sides & 4 & 4 & \(8.9\times10^{-16}\) & \(1.7\times10^{-14}\)\\
+\((1-z/4)^{-8}\), one side & 8 & 8 & \(6.4\times10^{-16}\) & \(1.1\times10^{-14}\)\\
+\((1-4z/5)^{-4}\), both sides & 2 & 4 & \(1.8\times10^{-15}\) & \(3.8\times10^{-13}\)\\
+\bottomrule
+\end{tabular}}\par\medskip
+\caption{Maximum absolute errors in the trace and determinant checks. The two middle columns give the number of channels \(d\) and the rank \(h\).}
+\label{tab:tests}
+\end{table}
+
+These computations test signs, conjugation and normalization.
+They cannot certify a minimum rank or an asymptotic lower bound.
+\subsection{What can finitely many traces tell us?}\label{sec:finite}
+
+For any integer \(M\ge1\), one can match \(c_m=q^m\) \emph{exactly}
+for \(1\le m\le M\) with rank two, two channels, the same symmetry,
+and input sites \(0,\ldots,M\). This explains why a long list of exact
+traces is insufficient to detect the tail in Theorem~\ref{th:power}.
+
+Write \(\sqrt{1-qz}=1-\sum_{j\ge1}b_jz^j\). By \eqref{eq:binom},
+\(b_j>0\) and \(\sum_j b_j=1-\sqrt{1-q}<1\). Put
+\(G_M(z)=1-\sum_{j=1}^{M}b_jz^j\).
+The trigonometric polynomial \(\re G_M(e^{it})\) is strictly positive.
+The scalar Fej\'er--Riesz theorem \cite[Section 1]{Dritschel} gives
+a polynomial \(v_M\) of degree at most \(M\) with
+\[
+ |v_M(e^{it})|^2=\re G_M(e^{it}).
+\]
+Its coefficients form a unit vector. Use this vector for the reflection
+in \eqref{eq:reflect} and pair it with its conjugate. The determinant is
+\[
+ D_M(z)=G_M(z)^2=1-qz+2b_{M+1}z^{M+1}+O(z^{M+2}).
+\]
+Taking logarithms proves the claim. It also gives the first error,
+\(q^{M+1}-\Tr(A_M^{M+1}-B^{M+1})=2(M+1)b_{M+1}\).
+For example, at \(q=1/\sqrt2\) and \(M=100\), this is about
+\(3.54\times10^{-17}\), or \(5.63\%\) of the target at step 101.
+
+One can even control the total absolute error. Let
+\(G(z)=\sqrt{1-qz}\) and write \(\Delta_m=q^m-\Tr(A_M^m-B^{m})\).
+Every coefficient of \(2(\log G_M-\log G)=\sum_{m\ge1}\Delta_m z^m/m\)
+is nonnegative. Indeed, expand \(-\log(1-b)=\sum_{j\ge1}b^j/j\)
+with \(b=1-G\), then with its truncation. No coefficient increases
+under truncation. Both series converge on a disk of radius greater
+than one, so differentiation at \(1\) gives
+\[
+  \sum_{m>M}|\Delta_m|
+   =2\left(\frac{G_M'(1)}{G_M(1)}-\frac{G'(1)}{G(1)}\right)
+   \longrightarrow 0 \qquad(M\to\infty).
+\]
+
+There is a useful qualification. If the rank is known to be at most
+\(k\) and the input support lies in \(W+1\) consecutive sites,
+then \eqref{eq:M} gives \(\deg D\le kW\). In this smaller class,
+matching the first \(\max(1,kW)\) traces would force \(D=1-qz\)
+as a polynomial, contradicting Lemma~\ref{lem:sign} beyond \(1/q\).
+
+\subsection{What if the large powers are known only approximately?}
+
+Assume \(c_m/q^m\to c>0\). A decay rate strictly greater than
+\(-\log q\) forces \(c\) to be an even positive integer.
+In particular, \(c=1\) still rules out every faster exponential rate.
+
+Indeed, the exponential of the series in \eqref{eq:log} is analytic
+and nonzero for \(|z|<1/q\). If a faster rate were possible, this
+function would agree there with the determinant of a matrix analytic
+across \(1/q\). As \(r\) increases to \(1/q\) along the real axis,
+\[
+ \log D(r)=(c+o(1))\log(1-qr).
+\]
+To see this, remove any fixed initial segment of the series and bound
+the remaining error by \(\sup_{m>M}|c_m/q^m-c|\) times
+\(-\log(1-qr)\). Thus \(D\) vanishes at \(1/q\). A zero of order \(j\)
+would give \(j\log(1-qr)+O(1)\), so \(j=c\). Nonnegativity on both
+sides forces \(j\) to be even. This argument concerns the exponential
+rate alone. The sharp power theorem used a simple analytic zero.
+
+\clearpage
+% --------------------------------------------------------------------------
+\section{Scope, related work and open questions}\label{sec:context}
+% --------------------------------------------------------------------------
+
+\subsection*{What is localized?}
+The site index measures where the perturbation acts on input states.
+A bound on \(\norm{v_n}\) for \(v\in E\) is different from a bound on
+the distance a state can move in one step. It also differs from decay
+of eigenstates. The choice of site coordinates matters.
+
+For instance, multiply both Fourier channels of the optimal example
+by \(u(e^{it})=\operatorname{sgn}(\cos t)\), defining a unitary \(U\).
+This real even multiplier commutes with the shift and with the
+symmetry in \eqref{eq:doubling}. Replacing \(A\) by \(UAU^*\) leaves
+all the trace data unchanged. Yet \(uv\) has jumps because the original
+\(v\) is continuous and never zero on the circle. Its Fourier coefficients
+cannot decrease exponentially. Theorems~\ref{th:radius} and~\ref{th:power}
+describe the best achievable decay among realizations of the same data.
+
+\subsection*{Relation to operator theory}
+Krein's perturbation determinants \cite{Krein} encode traces of operator
+differences. Rank-one unitary perturbations and their functions with
+positive real part are classical \cite{Liaw,SimonRank}. Analytic
+continuation also controls decay in the Nevai--Totik theorem for
+orthogonal polynomials on the circle \cite[Theorem 3.1]{SimonDecay}.
+There the decaying quantities are recursion coefficients.
+Hansmann \cite{Hansmann} realizes arbitrary holomorphic functions
+as rank-one perturbation determinants by allowing the underlying
+closed operator to vary. Here the free shift is fixed up to multiplicity.
+
+\subsection*{What the phase controls}
+Poltoratski \cite[pp.~177--178]{Poltoratski} treats a bounded phase
+for a rank-one unitary pair and its realization by spectral measures.
+Our lower bound uses the same half-plane geometry, with the phase
+normalized by \(L(0)=0\). The construction in Theorem~\ref{th:rank}
+keeps the fixed shift, the common symmetry and the spatial bound
+while attaining the least rank. Lemma~\ref{lem:growth} explains why
+phase alone may miss a channel constraint at the Taylor radius.
+
+\subsection*{Relation to physics}
+The sign argument of Lemma~\ref{lem:sign} is familiar in fermionic
+determinants \cite{WuZhang}. A closely related argument excludes
+nondegenerate poles on the symmetry axis in class C scattering
+\cite[Section III]{Mi}. For a unitary time step, commutation with an
+antiunitary is the particle--hole condition in the convention of
+\cite{Cedzich}. The free shift has no gap at either \(1\) or \(-1\).
+We assume no gapped phase or physical spin degree of freedom.
+The link between a square root and a power \(3/2\) is classical
+\cite{Flajolet} and appears for some Wannier-type functions
+\cite{He}. Section~\ref{sec:power} explains why changing the realization
+cannot improve that power for the full perturbation space.
+
+\subsection*{The prime weights}
+Srednicki \cite{Srednicki} studied the signs of repeated orbits. Kuipers,
+Hummel and Richter \cite[Appendix C, Eqs.~(23)--(24)]{Kuipers} wrote
+the same numbers \(-p^{-m/2}\) as trace targets for quantum graphs.
+For this choice of data the optimal rate in our site coordinate is
+\((\log p)/2\). The proof uses only \(0<p^{-1/2}<1\).
+The sign is specified through the order of the two operators in the
+trace. Deriving it from a physical system would require a separate
+argument. The location of the zeta zeros plays no role here.
+
+\subsection*{Open questions}
+When no real odd zero comes first, which determinants
+with \(\rho<\infty\) admit a realization of rate \(\log\rho\)? Theorem~\ref{th:powers} treats a single inverse power.
+A natural next case is a product with several singularities on the
+same circle. For a polynomial admitting finite support, what is the
+minimum rank when finite support is required?
+
+\subsection*{AI assistance}
+OpenAI's ChatGPT assisted with developing the mathematical arguments,
+checking examples, searching the literature and drafting the manuscript.
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{Bornemann}
+F.~Bornemann,
+\emph{On the numerical evaluation of Fredholm determinants},
+Mathematics of Computation \textbf{79} (2010), 871--915.
+\href{https://arxiv.org/abs/0804.2543}{arXiv:0804.2543}.
+
+\bibitem{Cedzich}
+C.~Cedzich, T.~Geib, F.~A.~Gr\"unbaum, C.~Stahl, L.~Vel\'azquez,
+A.~H.~Werner and R.~F.~Werner,
+\emph{The topological classification of one-dimensional symmetric quantum walks},
+Annales Henri Poincar\'e \textbf{19} (2018), 325--383.
+\href{https://arxiv.org/abs/1611.04439}{arXiv:1611.04439}.
+
+\bibitem{Dritschel}
+M.~A.~Dritschel and J.~Rovnyak,
+\emph{The operator Fej\'er--Riesz theorem},
+In \emph{A Glimpse at Hilbert Space Operators}, Birkh\"auser, Basel, 2010,
+223--254.
+\href{https://arxiv.org/abs/0903.3639}{arXiv:0903.3639}.
+
+\bibitem{Flajolet}
+P.~Flajolet and A.~Odlyzko,
+\href{https://algo.inria.fr/flajolet/Publications/FlOd90b.pdf}{\emph{Singularity analysis of generating functions}},
+SIAM Journal on Discrete Mathematics \textbf{3} (1990), 216--240.
+
+\bibitem{Hansmann}
+M.~Hansmann,
+\emph{Prescribed spectral configurations under rank-one perturbations},
+Preprint, \href{https://arxiv.org/abs/2610.33630}{arXiv:2610.33630} (2026).
+
+\bibitem{He}
+L.~He and D.~Vanderbilt,
+\emph{Exponential decay properties of Wannier functions and related quantities},
+Physical Review Letters \textbf{86} (2001), 5341--5344.
+\href{https://arxiv.org/abs/cond-mat/0102016}{arXiv:cond-mat/0102016}.
+
+\bibitem{Krein}
+M.~G.~Krein,
+\href{https://www.mathnet.ru/eng/dan26483}{\emph{On perturbation determinants and a trace formula for unitary and self-adjoint operators}},
+Doklady Akademii Nauk SSSR \textbf{144} (1962), 268--271. In Russian.
+
+\bibitem{Kuipers}
+J.~Kuipers, Q.~Hummel and K.~Richter,
+\emph{Quantum graphs whose spectra mimic the zeros of the Riemann zeta function},
+Physical Review Letters \textbf{112} (2014), 070406.
+\href{https://arxiv.org/abs/1307.6055}{arXiv:1307.6055}. See Appendix~C of the linked version.
+
+\bibitem{Liaw}
+C.~Liaw and S.~Treil,
+\emph{General Clark model for finite-rank perturbations},
+Analysis \& PDE \textbf{12} (2019), 449--492.
+\href{https://arxiv.org/abs/1706.01993}{arXiv:1706.01993}.
+
+\bibitem{Mi}
+S.~Mi, D.~I.~Pikulin, M.~Marciani and C.~W.~J.~Beenakker,
+\emph{X-shaped and Y-shaped Andreev resonance profiles in a superconducting quantum dot},
+Journal of Experimental and Theoretical Physics \textbf{119} (2014), 1018--1027.
+\href{https://arxiv.org/abs/1405.6896}{arXiv:1405.6896}.
+
+\bibitem{Poltoratski}
+A.~G.~Poltoratski,
+\href{https://msp.org/pjm/2000/194-1/pjm-v194-n1-p11-p.pdf}{\emph{Equivalence up to a rank one perturbation}},
+Pacific Journal of Mathematics \textbf{194} (2000), 175--188.
+
+\bibitem{SimonRank}
+B.~Simon,
+\emph{Aizenman's theorem for orthogonal polynomials on the unit circle},
+Constructive Approximation \textbf{23} (2006), 229--240.
+\href{https://arxiv.org/abs/math/0411388}{arXiv:math/0411388}.
+
+\bibitem{SimonDecay}
+B.~Simon,
+\emph{Orthogonal polynomials with exponentially decaying recursion coefficients},
+In \emph{Probability and Mathematical Physics}, CRM Proceedings \& Lecture
+Notes \textbf{42} (2007), 453--463.
+\href{https://arxiv.org/abs/math/0603099}{arXiv:math/0603099}.
+
+\bibitem{Srednicki}
+M.~Srednicki,
+\emph{Nonclassical degrees of freedom in the Riemann Hamiltonian},
+Physical Review Letters \textbf{107} (2011), 100201.
+\href{https://arxiv.org/abs/1105.2342}{arXiv:1105.2342}.
+
+\bibitem{WuZhang}
+C.~Wu and S.-C.~Zhang,
+\emph{A sufficient condition for the absence of the sign problem in the fermionic quantum Monte-Carlo algorithm},
+Physical Review B \textbf{71} (2005), 155115.
+\href{https://arxiv.org/abs/cond-mat/0407272}{arXiv:cond-mat/0407272}.
+
+\end{thebibliography}
+
+\end{document}
+
+% Reproducibility note for Section 5.1. All lines below are TeX comments.
+% To run the numerical illustration from this directory on macOS or Linux:
+% sed -n '/^% BEGIN PYTHON$/,$p' sharp_localization_v3.tex | tail -n +2 | sed 's/^% //' | python3
+% BEGIN PYTHON
+% """Reproduce the one-sided example using only the Python 3 standard library."""
+% import cmath
+% from math import cos, exp, fsum, log, pi, sqrt
+% 
+% def compute(points, modes):
+%     q = 1 / sqrt(2)
+%     angles = [2 * pi * j / points for j in range(points)]
+%     values = [log(cmath.sqrt(1 - q * cmath.exp(1j * t)).real) for t in angles]
+%     ell = [fsum(y * cos(k * t) for t, y in zip(angles, values)) / points
+%            for k in range(modes + 1)]
+%     gamma = [exp(-ell[0] / 2)]
+%     for k in range(1, modes + 1):
+%         gamma.append(-fsum(j * ell[j] * gamma[k - j]
+%                            for j in range(1, k + 1)) / k)
+%     vq = exp(ell[0] / 2 + fsum(ell[j] * q**j for j in range(1, modes + 1)))
+%     # b[k] = -g[k] / q**k, with the exponential removed before summing.
+%     sites = (10, 100, 1000, 10000)
+%     b = [0.0, 0.5]
+%     for k in range(1, max(sites) + modes):
+%         b.append(b[k] * (2 * k - 1) / (2 * k + 2))
+%     ans = [n**1.5 * fsum(g * q**j * b[n + j]
+%                          for j, g in enumerate(gamma)) / 2 for n in sites]
+%     return ans + [1 / (4 * sqrt(pi) * vq)]
+% 
+% if __name__ == "__main__":
+%     for grid, terms in ((1024, 64), (4096, 128)):
+%         print(grid, terms, *(f"{value:.6f}" for value in compute(grid, terms)))

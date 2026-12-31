@@ -1,0 +1,1274 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[hmargin=1.15in,vmargin=1.11in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Shortest vectors of a random lattice and its dual in dimension three},
+ pdfauthor={Sergey Ivliev},pdfsubject={Version 3. Geometry of numbers and flat tori}}
+\setlength{\emergencystretch}{1.2em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\numberwithin{equation}{section}
+\numberwithin{table}{section}
+\numberwithin{figure}{section}
+
+\newcommand{\R}{\mathbf{R}}
+\newcommand{\Z}{\mathbf{Z}}
+\newcommand{\F}{\mathbf{F}}
+\newcommand{\Lv}{\Lambda^{\vee}}
+\newcommand{\Qs}{\mathcal{Q}}
+\newcommand{\X}{\mathcal{X}}
+\DeclareMathOperator{\covol}{covol}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Unif}{Unif}
+\DeclareMathOperator{\sys}{sys}
+
+\begin{document}
+
+\title{Shortest vectors of a random lattice and its dual in dimension three}
+
+\author{Sergey Ivliev}
+
+\date{Version 3, 30 December 2026}
+
+\subjclass[2020]{Primary 11H06; Secondary 11H50, 60D05}
+\keywords{Random lattice, dual lattice, successive minima, Berg{\'e}--Martinet constant, flat torus, systole, Siegel mean value theorem}
+
+\begin{abstract}
+On a flat three-dimensional torus, how often does the longest nonconstant
+plane wave complete a cycle along the shortest noncontractible loop?
+Let $r$ and $s$ be the shortest nonzero lengths in a lattice of covolume
+one and its dual. The loop has length $r$, the wavelength is $1/s$, and
+their ratio is $\rho=rs$. We give the full joint density of $(r,s)$
+under Haar probability. Below $\rho=1$ the two shortest vectors are
+orthogonal. In the coordinates $X=r^4/s^2$ and $Y=s^4/r^2$ the density
+is constant on the unit square, which has probability $1/\zeta(3)$.
+Above one, a scalar product of absolute value one becomes possible.
+This causes the density of $\rho$ to jump from about $0.301009$ to
+$0.343593$ at one. The distribution function is continuous there.
+We obtain elementary formulas on a region of probability $0.994434$
+to six decimal places and bounded integrals elsewhere. We also prove
+a cubic law for the onset of a long loop with a long wave. Numerical
+integration gives a probability of about $0.002675$ for one cycle.
+\end{abstract}
+
+\maketitle
+
+% ---------------------------------------------------------------------------
+\section{Introduction}
+% ---------------------------------------------------------------------------
+
+Trace the shortest loop of a periodic box while observing the phase of
+its longest plane wave. The phase changes by a whole number of cycles. If the loop is shorter than one
+wavelength, the phase stays constant along the loop. Just above one
+wavelength, it can also complete exactly one cycle. How common is each case?
+
+We describe the translations of the box by a lattice
+$\Lambda\subset\R^3$ of covolume one. In other words, the three
+generators span a parallelepiped of volume one. Its dual lattice is
+\[
+  \Lv=\{w\in\R^3 : w\cdot v\in\Z \text{ for every } v\in\Lambda\}.
+\]
+Write $r,s$ for the shortest nonzero lengths in $\Lambda,\Lv$ and
+put $\rho=rs$. We draw $\Lambda=g\Z^3$ from
+$\X_3=\SL_3(\R)/\SL_3(\Z)$ with its invariant probability measure $\mu$.
+This defines our random shape.
+
+\subsection*{A short loop and a long wave}
+The two lengths have a simple meaning on the flat torus $T=\R^3/\Lambda$.
+The shortest nonconstant closed geodesic on $T$ has length $r$.
+The plane waves $e^{2\pi i w\cdot x}$, $w\in\Lv$, form an orthonormal eigenbasis of the nonnegative Laplacian on $T$, with eigenvalues $4\pi^2|w|^2$.
+Hence the first positive eigenvalue is $4\pi^2 s^2$, and $1/s$ is the longest wavelength of a nonconstant plane wave.
+The ratio $\rho=r/(1/s)$ is unchanged by rescaling $T$.
+For a box with sides $1/2$, $1$ and $2$ one has $r=s=1/2$ and $\rho=1/4$. For the unit cube $\rho=1$.
+The largest value of $\rho$ over all lattices is the Berg{\'e}--Martinet constant $\gamma_3'=\sqrt{3/2}$, attained by the face-centred cubic lattice~\cite[Prop.~2.13]{BM}. See also \cite[Example~3.3]{BK} and \cite{Me}.
+
+Along a shortest vector $v$, the phase of a longest wave with frequency
+$w$ changes by $2\pi v\cdot w$. The integer $v\cdot w$ has absolute value
+at most $\rho$. Below one it must vanish, so the loop lies in a plane
+of constant phase. We count such lines inside planes (Lemma~\ref{lem:flag})
+and check minimality using two independent shifts (Lemmas~\ref{lem:direct}
+and~\ref{lem:dual}).
+
+\subsection*{The joint law below one}
+\begin{theorem}[Joint density below one]\label{thm:main}
+Define positive random variables and a function by
+\begin{equation}\label{eq:h}
+  X=\frac{r^4}{s^2},\qquad Y=\frac{s^4}{r^2},\qquad
+  h(t)=\begin{cases}
+    1, & 0<t\le 1,\\[2pt]
+    1-2\sqrt{1-1/t}, & 1<t<4/3,\\[2pt]
+    0, & t\ge 4/3.
+  \end{cases}
+\end{equation}
+For every Borel set $B\subset(0,\infty)^2$ with $xy<1$ for all $(x,y)\in B$,
+\begin{equation}\label{eq:main}
+  \Pr\bigl((X,Y)\in B\bigr)=\frac{1}{\zeta(3)}\int_B h(x)h(y)\,dx\,dy.
+\end{equation}
+Equivalently, on $\{rs<1\}$ the pair $(r,s)$ has density
+\begin{equation}\label{eq:main-rs}
+  p(r,s)=\frac{12\,rs}{\zeta(3)}\,h\!\left(\frac{r^4}{s^2}\right)h\!\left(\frac{s^4}{r^2}\right)
+\end{equation}
+with respect to $dr\,ds$.
+\end{theorem}
+
+These densities give the original probabilities of sets in the stated region. We have not conditioned on $rs<1$.
+Here $\zeta(3)=\sum_{n\ge1}n^{-3}=1.2020569\ldots$, and $XY=\rho^2$.
+Figure~\ref{fig:support} shows where this formula applies and what happens at its boundary.
+
+\begin{figure}[tb]
+\centering
+\begin{minipage}[c]{.48\linewidth}\centering
+\begin{tikzpicture}[scale=3.45]
+  \fill[teal!23] (0,0) rectangle (1,1);
+  \fill[orange!25] (1,0) -- (1,1) -- plot[domain=1:1.33333,samples=60] (\x,{1/\x}) -- (1.33333,0) -- cycle;
+  \fill[orange!25] (0,1) -- (1,1) -- plot[domain=1:0.75,samples=60] (\x,{1/\x}) -- (0,1.33333) -- cycle;
+  \fill[blue!16] (1,1) -- plot[domain=1:1.33333,samples=60] (\x,{1/\x}) -- (1.33333,1) -- cycle;
+  \fill[blue!16] (1,1) -- plot[domain=1:0.75,samples=60] (\x,{1/\x}) -- (1,1.33333) -- cycle;
+  \fill[black!14] (1,1) rectangle (1.33333,1.33333);
+  \draw[thin,black!55] (0,1) -- (1.33333,1) (1,0) -- (1,1.33333);
+  \draw[thick,orange!60!black] plot[domain=0.75:1.33333,samples=60] (\x,{1/\x});
+  \draw[densely dotted,thick] plot[domain=0.1875:1.33333,samples=80] (\x,{0.25/\x});
+  \draw[->] (0,0) -- (1.5,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,1.5) node[above] {$y$};
+  \foreach \t/\l in {1/1,1.33333/{4/3}} {
+    \draw (\t,0) -- (\t,-0.02) node[below] {\small $\l$};
+    \draw (0,\t) -- (-0.02,\t) node[left] {\small $\l$};
+  }
+  \node[below left] at (0,0) {$0$};
+  \node[teal!40!black,align=center,font=\small] at (0.696,0.735) {uniform\\$83.19\%$};
+  \node[font=\small] at (0.27,0.3) {$xy<1/4$};
+  \draw[thick,blue!55!black] (.8,1.1) -- (1,1.1);
+  \node[rotate=0,font=\small] at (1.165,1.165) {$*$};
+  \node[font=\small,anchor=west] at (1.32,.82) {$xy{=}1$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.50\linewidth}\centering
+\begin{tikzpicture}[x=4.75cm,y=3.65cm]
+  \node[anchor=south,font=\small] at (.5,1.09) {Joint density at $y=1.1$};
+  \foreach \y/\l in {.2/0.28,.45/0.32,.7/0.36,.95/0.40} {
+     \draw[black!15] (0,\y)--(1,\y);
+     \node[left,font=\footnotesize] at (0,\y) {\l};
+  }
+  \draw[->] (0,0)--(1.09,0) node[right] {$x$};
+  \draw[->] (0,0)--(0,1.06);
+  \draw[black!40,dashed] (.545455,0)--(.545455,.98);
+  \foreach \x/\l in {0/0.8,.545455/{10/11},1/1}
+    \draw (\x,0)--(\x,-.018) node[below,font=\small] {$\l$};
+  \draw[orange!65!black,very thick] (0,.51405)--(.545455,.51405);
+  \draw[blue!55!black,very thick] plot[domain=.545455:1,samples=65]
+   (\x,{6.25*(.378048209-.989222962*(1.1-1/(.8+.2*\x))-.248)});
+  \draw[draw=orange!65!black,fill=white,thick] (.545455,.51405) circle[radius=1.9pt];
+  \draw[draw=blue!55!black,fill=white,thick] (.545455,.81280) circle[radius=1.9pt];
+  \node[font=\footnotesize,anchor=south east,text=blue!55!black] at (.545455,.82) {$0.37805$};
+  \node[font=\footnotesize,anchor=north east,text=orange!65!black] at (.54,.436) {$0.33025$};
+\end{tikzpicture}
+\end{minipage}
+\caption{The left panel shows the uniform square. The orange regions also have $xy<1$.
+Above the solid curve the blue regions have elementary densities.
+The grey corner marked with a star is covered by the integral formula, with density zero where $xy>3/2$.
+The right panel follows the short horizontal segment across $xy=1$.
+The two open circles give the limits from either side. The joint density
+is measured per unit $dx\,dy$.}
+\label{fig:support}
+\end{figure}
+
+\begin{corollary}\label{cor:square}
+Let $\Qs=\{X\le1,\ Y\le1\}$.
+Then $\Pr(\Qs)=1/\zeta(3)=0.831907\ldots$, and conditionally on $\Qs$ the variables $X$ and $Y$ are independent and uniform on $(0,1)$.
+\end{corollary}
+
+For instance, the probability that the shortest loop is shorter than half the longest wavelength is
+\[
+  \Pr(\rho<1/2)=\frac{1}{2\zeta(3)}\left(\frac52-\log\frac{27}{8}\right)=0.533920\ldots,
+\]
+the weighted area below the dotted curve in Figure~\ref{fig:support} (Corollary~\ref{cor:product} with $c=1/2$).
+
+\subsection*{What changes at one}
+Let $F(c)=\Pr(\rho<c)$. The function is continuous, but its slope
+changes abruptly. We find
+\[
+        F'(1-)\approx0.301009,\qquad F'(1+)\approx0.343593 .
+\]
+The entire difference comes from the possibility of completing one
+wave cycle along the loop. We estimate that this happens in about
+$0.268\%$ of all cases and in about $15.2\%$ of cases with $\rho>1$
+(Table~\ref{tab:upper}). In Section~\ref{sec:upper} we give the
+joint density above one as the sum of two bounded integrals, one for
+each possible number of cycles. Section~\ref{sec:jump} reduces these
+integrals to elementary formulas whenever $X\le1$ or $Y\le1$ and
+proves the jump. This also explains the two limits in Figure~\ref{fig:support}.
+
+\subsection*{Further results}
+Section~\ref{sec:product} gives $F$ on $(0,1]$. It also shows how the two lengths share a small product. Given $\Qs$, the exponent $A=\log r/\log\rho$ is uniform on $[1/3,2/3]$ and independent of $\rho$.
+Section~\ref{sec:rect} gives $\Pr(r\le a,\ s\le b)$ for $ab\le1$.
+Section~\ref{sec:one} gives
+\[
+  \Pr(r\le a)=\Pr(s\le a)=\frac{1}{\zeta(3)}\left(\frac{2\pi}{3}a^3-\frac{11}{12}a^6\right),\qquad 0<a\le1,
+\]
+and the probability $0.0110366\ldots$ that both $r\ge1$ and $s\ge1$. This agrees with the mass ratio of semistable lattices computed by Weng~\cite{We2}.
+Section~\ref{sec:onset} shows that for fixed $0<a\le1$, $\Pr(r>a,\ s\le b)$ vanishes for $b\le(\sqrt3/2)a^2$ and grows like $(2\sqrt3/\zeta(3))\,\delta^3$ at distance $\delta$ above this threshold.
+Section~\ref{sec:numerics} compares the formulas with finite sets of lattices, a sample of $2\times10^7$ kernels, and direct integration of the upper tail.
+
+\subsection*{Related work}
+The extremal problem for $\rho$ goes back to Berg{\'e} and Martinet~\cite{BM}. Meyer~\cite[Section~4.3]{Me} explains its relation to a line inside a plane and to heights on flag varieties.
+Mean numbers of lattice vectors, sublattices and flags are given by Siegel's mean value theorem~\cite{Si} and its extensions, in particular Kim's formulas for flags~\cite{Ki}.
+A mean count may exceed one. For example, on average a lattice has more than two flags with both lengths at most one (Remark~\ref{rem:kim}).
+Str{\"o}mbergsson and S{\"o}dergren~\cite{SS} prove mean value formulas for sums over a lattice and its dual and an independence result as the dimension tends to infinity.
+In dimension three, Forrester~\cite[Section~4.4]{Fo} studied the law of $r$ numerically.
+We separate the two possible absolute scalar products and compute their contributions to the joint density. This gives the full law and identifies the geometric cause of the jump at one.
+
+% ---------------------------------------------------------------------------
+\section{Preliminaries}
+% ---------------------------------------------------------------------------
+
+\subsection*{Conventions}
+Matrices act on column vectors, so $\Lambda=g\Z^3$ has dual $\Lv=g^{-T}\Z^3$.
+Changing the integer basis does not change the lattice.
+The measure $\mu$ is invariant under left multiplication by any fixed element of $\SL_3(\R)$, in particular under rotations.
+The automorphism $g\mapsto g^{-T}$ preserves $\SL_3(\Z)$ and maps $\mu$ to itself, so $\Lv$ has the same law as $\Lambda$ and $s$ has the same law as $r$.
+We use Euclidean lengths throughout, write $I=[-1/2,1/2)$, and all logarithms are natural.
+
+\subsection*{Flags}
+A lattice vector is \emph{primitive} if it is not an integer multiple $kv'$ of a lattice vector $v'$ with $|k|\ge2$.
+A \emph{primitive line} is a subgroup $\Z v$ generated by a primitive vector. The vectors $v$ and $-v$ give the same line.
+A \emph{primitive plane} is the intersection of $\Lambda$ with a two-dimensional subspace spanned by lattice vectors.
+A \emph{flag} is a pair $(L,P)$ of a primitive line $L$ contained in a primitive plane $P$.
+For a flag we write $R=\covol(L)=|v|$ and $S=\covol(P)$, the area of a fundamental cell of $P$.
+We reserve $r,s$ for the actual minima. For $\mu$-almost every lattice at most one flag has $(R,S)=(r,s)$, by Lemma~\ref{lem:ties}.
+
+\begin{lemma}\label{lem:normal}
+Every primitive plane has the form $P=\Lambda\cap w^\perp$ with $w\in\Lv$ primitive and unique up to sign, and $\covol(P)=|w|$.
+Conversely $\Lambda\cap w^\perp$ is a primitive plane for every primitive $w\in\Lv$.
+\end{lemma}
+
+\begin{proof}
+Since $P$ is the intersection of $\Lambda$ with a subspace, the quotient $\Lambda/P$ is torsion free of rank one.
+An isomorphism $\Lambda/P\to\Z$ gives a surjective homomorphism $\Lambda\to\Z$ vanishing on $P$, which has the form $u\mapsto w\cdot u$ with $w\in\Lv$ orthogonal to $P$.
+Surjectivity makes $w$ primitive, and any other primitive vector of $\Lv$ orthogonal to $P$ is $\pm w$.
+The layers $\{u\in\Lambda:w\cdot u=k\}$, $k\in\Z$, are translates of $P$. The affine planes containing consecutive layers have perpendicular spacing $1/|w|$.
+Base area times height is the covolume, so $\covol(P)\cdot|w|^{-1}=1$.
+For the converse, $w^\perp$ is a rational subspace for $\Lambda$, so $\Lambda\cap w^\perp$ has rank two.
+\end{proof}
+
+\begin{lemma}[Orthogonality]\label{lem:orth}
+If $v\in\Lambda$ and $w\in\Lv$ are shortest nonzero vectors and $\rho=rs<1$, then $v\cdot w=0$.
+\end{lemma}
+
+\begin{proof}
+$v\cdot w\in\Z$ and $|v\cdot w|\le|v||w|=\rho<1$.
+\end{proof}
+
+\begin{example}\label{ex:box}
+For the box with sides $1/2,1,2$, take the horizontal plane, with cell area $1/2$ and primitive dual normal $(0,0,1/2)$.
+The lines along the first and the second axis give two flags with this plane.
+Both have $S=1/2$, but one has $R=1/2$ and the other $R=1$.
+Only the first gives the pair of minima.
+\end{example}
+
+\begin{lemma}[No ties]\label{lem:ties}
+For $\mu$-almost every $\Lambda$, distinct primitive lines in $\Lambda$ have different lengths, and the same holds in $\Lv$. In particular the shortest vectors in each lattice are unique up to sign.
+For every fixed $c>0$, $\Pr(\rho=c)=\Pr(r=c)=\Pr(s=c)=0$.
+\end{lemma}
+
+\begin{proof}
+Shortest vectors are primitive.
+For distinct primitive integer vectors $m\ne\pm n$, which are linearly independent, $g\mapsto|gm|^2-|gn|^2$ is a real-analytic function on $\SL_3(\R)$ that is not identically zero. Stretching along a direction not orthogonal to $m$ but orthogonal to $n$ separates the two lengths.
+The same holds for $g^{-T}$.
+For fixed nonzero integer vectors $m,n$, the function $|gm|^2|g^{-T}n|^2$ is not constant.
+To see this, choose a unit vector $e$ with $e\cdot m\ne0$ that is not parallel to $n$, and a unit vector $f\perp e$ with $f\cdot n\ne0$.
+Expanding along $e$ by $t$ and contracting along $f$ by $1/t$ sends the product to infinity as $t\to\infty$.
+The zero set of a real-analytic function on the connected group $\SL_3(\R)$ that is not identically zero has Haar measure zero.
+A countable union over integer vectors proves all claims.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\section{The flag measure}
+% ---------------------------------------------------------------------------
+
+\begin{lemma}[Siegel~\cite{Si}]\label{lem:siegel}
+Let $d\ge2$ and let $\Lambda$ be Haar-random in $\X_d=\SL_d(\R)/\SL_d(\Z)$.
+For every Borel $f\ge0$ on $\R^d$,
+\[
+  \mathbb{E}\sum_{v\in\Lambda\ \mathrm{primitive}}f(v)=\frac{1}{\zeta(d)}\int_{\R^d}f(x)\,dx.
+\]
+\end{lemma}
+
+The factor $1/\zeta(d)$ appears because summing the same formula over all positive multiples of primitive vectors contributes $\sum_{k\ge1}k^{-d}=\zeta(d)$.
+
+\begin{lemma}[One marked vector]\label{lem:marked}
+Let $d\in\{2,3\}$.
+Mark a signed primitive vector $v\in\Lambda$ and write $R=|v|$. Choose a rotation sending $v$ to $Re_1$ as a measurable function of $v$ alone.
+In this frame $\Lambda$ has a basis with matrix
+\begin{equation}\label{eq:block}
+  \begin{pmatrix} R & R\,u^T\\ 0 & R^{-1/(d-1)}A\end{pmatrix},\qquad A\in\SL_{d-1}(\R),\quad u\in I^{d-1}.
+\end{equation}
+The lattice $A\Z^{d-1}$ is the orthogonal projection of $\Lambda$ along $v$, rescaled to covolume one, and $u$ records the positions of the lifts along $v$ as fractions of $R$.
+Under the measure $\mathbb{E}\sum_v$, the vector $v$ has density $dx/\zeta(d)$ on $\R^d$.
+Conditionally on $v$, the lattice $A\Z^{d-1}$ is Haar-distributed on $\X_{d-1}$ (a point when $d=2$), and for every positively oriented basis of it chosen as a measurable function of $A\Z^{d-1}$, the vector $u$ is uniform on $I^{d-1}$ and independent of $A\Z^{d-1}$.
+\end{lemma}
+
+\begin{proof}
+Put $G=\SL_d(\R)$, $\Gamma=\SL_d(\Z)$, let $H\subset G$ be the stabiliser of $e_1$ and $\Gamma_1=H\cap\Gamma$.
+Since $\Gamma$ acts transitively on primitive integer vectors, summing over marked primitive vectors replaces $G/\Gamma$ by $G/\Gamma_1$.
+Choose $g_v\in G$ measurably with $g_ve_1=v$. The map $g\Gamma_1\mapsto ge_1$ has fibre $g_vH/\Gamma_1$ over each $v\ne0$.
+In $H$ the matrix~\eqref{eq:block} has $R=1$, and $u$ runs over all of $\R^{d-1}$.
+Haar measure on $H$ is the product of Lebesgue measure in $u$ and Haar measure in $A$, because $\det A=1$.
+The group $\Gamma_1$ acts by $A\mapsto AU$ and $u\mapsto U^Tu+k$ with $U\in\SL_{d-1}(\Z)$ and $k\in\Z^{d-1}$, and these changes preserve the uniform measure on the torus of lifts.
+So the fibre has finite volume, and after normalising it to one, $A\Z^{d-1}$ has Haar law on $\X_{d-1}$ and $u$ is uniform for each chosen basis.
+Lebesgue measure $dx$ times this fibre probability is $G$-invariant, since $gg_v=g_{gv}h$ with $h\in H$ and changing the fibre coordinates by $h$ preserves their measure.
+By uniqueness of the invariant measure on $G/\Gamma_1$ up to a constant, Lemma~\ref{lem:siegel} fixes the constant at $1/\zeta(d)$.
+\end{proof}
+
+We now mark a line and a plane through it.
+Given a flag $(L,P)$, orient a generator $v$ of $L$ and the primitive normal $w$ of $P$ from Lemma~\ref{lem:normal}, and rotate $v/|v|$ to $e_1$ and $w/|w|$ to $e_3$.
+In the resulting frame $\Lambda$ has a basis with columns
+\begin{equation}\label{eq:M}
+  B_0=\begin{pmatrix} R & Ru & Rz\\ 0 & S/R & qS/R\\ 0 & 0 & 1/S\end{pmatrix},\qquad u,q,z\in I.
+\end{equation}
+The first diagonal entry is the length of $v$, the first two multiply to the area $S$ of the plane, and all three multiply to the volume one.
+The first two columns are a basis of $P$. The shifts $u,q$ are unique, and $z$ is unique once $q$ is fixed.
+Changes of sign preserve $|u|$ and $|q|$ after reduction to $I$.
+
+\begin{lemma}[Flag measure]\label{lem:flag}
+For a flag $(L,P)$ let $\langle f\rangle_{L,P}$ denote the average of
+$f(R,S,u,q,z)$ over the four orientations of its generator and normal
+in~\eqref{eq:M}. For every nonnegative Borel function $f$ on
+$(0,\infty)^2\times I^3$,
+\begin{equation}\label{eq:flag}
+  \mathbb{E}\sum_{(L,P)}\langle f\rangle_{L,P}
+   =\frac{12}{\zeta(3)}
+    \int_0^\infty\!\int_0^\infty RS
+    \int_{I^3} f(R,S,u,q,z)\,du\,dq\,dz\,dR\,dS .
+\end{equation}
+For an orientation-independent test the average is its common value.
+\end{lemma}
+
+\begin{proof}
+Use signed generators in both applications of Lemma~\ref{lem:marked}. Each flag occurs four times. To average over the four orientations we divide each of the two radial measures by two.
+In dimension three this gives $2\pi R^2\,dR/\zeta(3)$ for one primitive line.
+Primitive planes $P\supset L$ correspond bijectively to primitive lines of the projected lattice $A\Z^2$.
+If the image of $P$ is generated by a primitive vector of length $B$ in $A\Z^2$, its length before rescaling is $B/\sqrt R$, so $S=R\cdot B/\sqrt R=\sqrt R\,B$ by Lemma~\ref{lem:normal}.
+In dimension two the radial measure after division by two is $\pi B\,dB/\zeta(2)$. With signs retained, the lift variable of a completing vector, namely $q$ in~\eqref{eq:M}, is uniform on $I$.
+At fixed $R$ we have $B\,dB=(S/R)\,dS$, so unoriented flags have intensity
+\[
+  \frac{2\pi R^2\,dR}{\zeta(3)}\cdot\frac{\pi B\,dB}{\zeta(2)}=\frac{2\pi^2}{\zeta(2)\zeta(3)}\,RS\,dR\,dS=\frac{12\,RS}{\zeta(3)}\,dR\,dS,
+\]
+using $\zeta(2)=\pi^2/6$.
+For each signed projected mark, choose the completing vector using only the marked projected lattice. Any such oriented basis change preserves the uniform law of the two original lifts on the torus, by Lemma~\ref{lem:marked}. Thus $(u,z)$ is uniform on $I^2$ even conditional on the marked projection. In particular $(u,q,z)$ has product law on $I^3$ at fixed $R,S$ when we average over signs. This proves the formula, including the orientation average.
+\end{proof}
+
+\begin{remark}\label{rem:kim}
+Integrating~\eqref{eq:flag} with $f=\mathbf 1\{R\le a,\ S\le b\}$ gives the mean number of flags $3a^2b^2/\zeta(3)$, in agreement with Kim~\cite[Theorem~5]{Ki}.
+At $a=b=1$ the mean count $3/\zeta(3)=2.49\ldots$ exceeds two.
+The tests below select a unique flag almost surely on $\{rs<1\}$.
+\end{remark}
+
+% ---------------------------------------------------------------------------
+\section{Minimality tests and the proof of Theorem~\ref{thm:main}}
+% ---------------------------------------------------------------------------
+
+Fix a flag $(L,P)$ with coordinates~\eqref{eq:M} and put $k=\sqrt{1-u^2}\in[\sqrt3/2,1]$.
+
+\begin{lemma}[Direct test]\label{lem:direct}
+\textup{(a)} Every nonzero vector of $P$ has length at least $R$ if and only if
+\begin{equation}\label{eq:test1}
+  \frac{R^4}{S^2}\le\frac{1}{1-u^2},\quad\text{that is,}\quad S\ge kR^2.
+\end{equation}
+\textup{(b)} If $RS<1$, every nonzero vector of $\Lambda$ has length at least $R$ if and only if~\eqref{eq:test1} holds.
+\end{lemma}
+
+\begin{proof}
+(a) Every vector of $P$ has the form $(R(m+nu),\,nS/R,\,0)$ with $m,n\in\Z$.
+For $n=0$ these are multiples of $v$.
+For $|n|=1$ the best choice of $m$ gives squared length $R^2u^2+S^2/R^2$, because $|u|\le1/2$. This is at least $R^2$ exactly when~\eqref{eq:test1} holds.
+If~\eqref{eq:test1} holds, then $S/R\ge kR\ge(\sqrt3/2)R$, so vectors with $|n|\ge2$ have length at least $2S/R\ge\sqrt3R>R$.
+(b) A vector outside $P$ has third coordinate a nonzero integer multiple of $1/S$, hence length at least $1/S>R$.
+\end{proof}
+
+\begin{lemma}[Dual test]\label{lem:dual}
+If $RS<1$, every nonzero vector of $\Lv$ has length at least $S$ if and only if
+\begin{equation}\label{eq:test2}
+  \frac{S^4}{R^2}\le\frac{1}{1-q^2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+A vector $y$ lies in $\Lv$ when its scalar products with the columns of $B_0$ are integers.
+The first column forces $y_1\in R^{-1}\Z$, and a nonzero $y_1$ gives length at least $1/R>S$.
+If $y_1=0$, the last two columns give exactly the vectors
+\[
+  y=\bigl(0,\ jR/S,\ (l-jq)S\bigr),\qquad j,l\in\Z.
+\]
+For $j=0$ these are multiples of $w=(0,0,S)$.
+For $|j|=1$ the best choice of $l$ gives squared length $R^2/S^2+S^2q^2$, which is at least $S^2$ exactly when~\eqref{eq:test2} holds.
+In that case vectors with $|j|\ge2$ have length at least $2R/S\ge\sqrt3S>S$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $B\subset\{xy<1\}$ be Borel.
+We claim that almost surely
+\begin{equation}\label{eq:count}
+  \sum_{(L,P)}\mathbf 1\Bigl\{\Bigl(\tfrac{R^4}{S^2},\tfrac{S^4}{R^2}\Bigr)\in B,\ \eqref{eq:test1},\ \eqref{eq:test2}\Bigr\}=\mathbf 1\bigl\{(X,Y)\in B\bigr\}.
+\end{equation}
+Suppose $(X,Y)\in B$, so that $\rho^2=XY<1$.
+Let $v,w$ be shortest vectors of $\Lambda$ and $\Lv$.
+By Lemma~\ref{lem:orth}, $L=\Z v$ lies in $P=\Lambda\cap w^\perp$, a primitive plane of area $s$ by Lemma~\ref{lem:normal}.
+This flag has $(R,S)=(r,s)$, and it passes both tests by Lemmas~\ref{lem:direct} and~\ref{lem:dual}.
+Conversely, a flag counted on the left has $R^2S^2<1$, since $B\subset\{xy<1\}$.
+By Lemmas~\ref{lem:direct}(b) and~\ref{lem:dual}, its generator $v$ and its normal $w$ are shortest vectors of $\Lambda$ and $\Lv$, so $(R,S)=(r,s)$ and $(X,Y)\in B$.
+By Lemma~\ref{lem:ties} the shortest vectors are unique up to sign, so at most one flag is counted.
+This proves~\eqref{eq:count}.
+
+Take expectations in~\eqref{eq:count} and apply Lemma~\ref{lem:flag}.
+The variable $z$ does not appear.
+For $U$ uniform on $I$, the probability that $t\le(1-U^2)^{-1}$ is $h(t)$. It is one for $t\le1$. For $1<t<4/3$ it is $\Pr(|U|\ge\sqrt{1-1/t})=1-2\sqrt{1-1/t}$. It is zero for $t\ge4/3$.
+Since the two tests involve the independent variables $u$ and $q$,
+\[
+  \Pr\bigl((X,Y)\in B\bigr)=\frac{12}{\zeta(3)}\iint\mathbf 1_B\Bigl(\tfrac{R^4}{S^2},\tfrac{S^4}{R^2}\Bigr)\,h\Bigl(\tfrac{R^4}{S^2}\Bigr)h\Bigl(\tfrac{S^4}{R^2}\Bigr)\,RS\,dR\,dS,
+\]
+which is~\eqref{eq:main-rs}.
+For $x=r^4/s^2$ and $y=s^4/r^2$,
+\[
+  \left|\frac{\partial(x,y)}{\partial(r,s)}\right|=\frac{(16-4)\,xy}{rs}=12\,rs,
+\]
+with inverse $r=x^{1/3}y^{1/6}$, $s=x^{1/6}y^{1/3}$.
+This proves~\eqref{eq:main}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:square}]
+The square lies in $\{xy<1\}$ except for the point $(1,1)$, which has probability zero by Lemma~\ref{lem:ties}. Apply~\eqref{eq:main} and use $h=1$ on $(0,1]$.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\section{The product and the split of its logarithm}\label{sec:product}
+% ---------------------------------------------------------------------------
+
+In Figure~\ref{fig:support} the event $\rho<c$ is the region below the hyperbola $xy=c^2$.
+Throughout this section $0<c\le1$.
+
+\begin{corollary}[Product law]\label{cor:product}
+With $C=2-\log(27/4)=0.090457\ldots$,
+\begin{equation}\label{eq:F}
+  F(c)=\Pr(\rho<c)=\frac{c^2}{\zeta(3)}\bigl(1-2\log c+2C\bigr)=\frac{2c^2}{\zeta(3)}\left(\frac52-\log\frac{27c}{4}\right).
+\end{equation}
+In particular $F(1)=0.9824118867\ldots$.
+\end{corollary}
+
+\begin{proof}
+In the unit square the area below the curve is $\int_0^1\min(1,c^2/x)\,dx=c^2(1-2\log c)$.
+On the side $x>1$ we have $0<y<c^2/x\le1$, so $h(y)=1$, and this side contributes $c^2\int_1^{4/3}h(x)\,dx/x$ before division by $\zeta(3)$.
+By the uniform variable in the proof of Theorem~\ref{thm:main} and an interchange of nonnegative integrals,
+\[
+  \int_1^{4/3}\frac{h(x)}{x}\,dx=\int_{-1/2}^{1/2}\int_1^{1/(1-u^2)}\frac{dx}{x}\,du=-\int_{-1/2}^{1/2}\log(1-u^2)\,du=2-\log\frac{27}{4}.
+\]
+The other side contributes the same amount.
+\end{proof}
+
+In particular the square carries $1/\zeta(3)\approx83.19\%$ of the probability and each side region $C/\zeta(3)\approx7.53\%$.
+
+When $\rho<1$ write $r=\rho^A$ and $s=\rho^{1-A}$.
+For example, $A=1/2$ means equal lengths.
+Outside the square $A$ can even fall outside $[0,1]$.
+
+\begin{corollary}[Logarithmic split]\label{cor:split}
+Conditionally on $\Qs$, the exponent $A$ is uniform on $[1/3,2/3]$ and independent of $\rho$.
+Conditionally only on $\rho<c$, the total variation distance from this uniform law is
+\begin{equation}\label{eq:tv}
+  \sup_D\bigl|\Pr(A\in D\mid\rho<c)-\Unif_{[1/3,2/3]}(D)\bigr|=\frac{C}{\log(1/c)+C+1/2},
+\end{equation}
+where $D$ runs over Borel subsets of $\R$.
+\end{corollary}
+
+\begin{proof}
+On $\Qs$, $U=-\log X$ and $V=-\log Y$ are independent exponential variables with mean one.
+In the variables $T=U+V$ and $W=U/T$ the density is $te^{-t}$ for $t>0$ and $0<w<1$, so $W$ is uniform and independent of $T$.
+Now $\rho=e^{-T/2}$ and $A=(1+W)/3$.
+For any $\rho<1$ we have $X=\rho^{6A-2}$ and $Y=\rho^{4-6A}$, so $\Qs$ holds exactly when $1/3\le A\le2/3$.
+The mass of the two side regions lies entirely outside this interval, so the distance equals their conditional probability $2Cc^2/(\zeta(3)F(c))$.
+\end{proof}
+
+Given $\rho<10^{-3}$, about $98.79\%$ of the probability lies in $1/3\le A\le2/3$, and within this interval all subintervals of equal length are equally likely.
+The product can be very small without either length consistently accounting for most of its logarithm.
+The convergence is slow, because the error in~\eqref{eq:tv} decays only like $1/\log(1/c)$.
+
+% ---------------------------------------------------------------------------
+\section{Two separate bounds}\label{sec:rect}
+% ---------------------------------------------------------------------------
+
+A bound on the product lets one length compensate for the other.
+Sometimes each length has its own limit, and the formula then depends on how far apart the two limits are.
+
+\begin{corollary}[Rectangles]\label{cor:rect}
+Let $a,b>0$ with $ab\le1$ and put $J(a,b)=\Pr(r\le a,\ s\le b)$.
+For $t>0$ set $d=\min\bigl\{1/2,\sqrt{\max(0,1-t^2)}\bigr\}$ and
+\begin{equation}\label{eq:D}
+  D(t)=2\left[d\,(1-3t^2)-\frac{d^3}{3}+2t^3\arcsin d\right].
+\end{equation}
+Then
+\begin{equation}\label{eq:J}
+  \zeta(3)\,J(a,b)=3a^2b^2-\frac{11}{12}\bigl(a^6+b^6\bigr)+a^6D(b/a^2)+b^6D(a/b^2).
+\end{equation}
+Here $D(t)=0$ for $t\ge1$, and at most one of the two terms involving $D$ is nonzero.
+\end{corollary}
+
+\begin{proof}
+On the event, $rs\le ab\le1$, and $rs=1$ has probability zero.
+By the proof of Theorem~\ref{thm:main}, $J(a,b)$ is the expected number of flags with $R\le a$, $S\le b$ and $RS<1$ passing both tests. Flags with $RS=1$ have zero mean count by Lemma~\ref{lem:flag}.
+Start from the mean count $3a^2b^2/\zeta(3)$ of Remark~\ref{rem:kim}.
+Failure of the direct test requires $R^4/S^2>1$, and failure of the dual test requires $S^4/R^2>1$.
+Both cannot happen, since the product of the two quantities is $(RS)^2\le1$.
+We may therefore subtract the two failures separately.
+
+The first failure means $S<kR^2$ with $k=\sqrt{1-u^2}$.
+For fixed $u$ the lost integral, multiplied by $\zeta(3)$, is
+\[
+  \int_0^a\!\int_0^{\min(b,kR^2)}12RS\,dS\,dR=a^6\int_0^1 6v\min\bigl(t^2,k^2v^4\bigr)\,dv,\qquad t=b/a^2.
+\]
+When $t\ge k$ the last integral equals $k^2$.
+When $t<k$, splitting at $v=\sqrt{t/k}$ gives $3t^2-2t^3/k$.
+The average of $k^2$ over $I$ is $11/12$, and the average loss falls short of $11/12$ by
+\[
+  \int_{\{u\in I:\,k>t\}}\frac{(k-t)^2(k+2t)}{k}\,du=2\int_0^d\left(1-u^2-3t^2+\frac{2t^3}{\sqrt{1-u^2}}\right)du=D(t).
+\]
+This gives the first loss $a^6\bigl(11/12-D(b/a^2)\bigr)$.
+Interchanging $a$ and $b$ gives the second.
+If both corrections were positive we would have $b<a^2$ and $a<b^2$, so $ab<a^2b^2$, contradicting $ab\le1$.
+\end{proof}
+
+\begin{lemma}\label{lem:hermite}
+Every plane lattice of covolume $S$ has a nonzero vector of squared length at most $2S/\sqrt3$, with equality for the triangular lattice.
+Consequently, if $b\le(\sqrt3/2)a^2$, then $s\le b$ implies $r\le a$, and $J(a,b)=\Pr(s\le b)$.
+\end{lemma}
+
+\begin{proof}
+Complete a shortest vector, of length $l$, to a basis and reduce the other basis vector along it.
+The parallel component then has size at most $l/2$, so the height is at least $\sqrt3\,l/2$ and $S\ge\sqrt3\,l^2/2$.
+For the consequence, apply this to the plane $\Lambda\cap w^\perp$ of area $s$, where $w$ is a shortest dual vector. This gives $r^2\le2s/\sqrt3\le2b/\sqrt3\le a^2$.
+\end{proof}
+
+This also explains the change of formula at $t=\sqrt3/2$ in~\eqref{eq:D}.
+
+% ---------------------------------------------------------------------------
+\section{One minimum and semistable lattices}\label{sec:one}
+% ---------------------------------------------------------------------------
+
+\begin{proposition}[One minimum]\label{prop:one}
+For $0<a\le1$,
+\begin{equation}\label{eq:M1}
+  M(a)=\Pr(r\le a)=\Pr(s\le a)=\frac{1}{\zeta(3)}\left(\frac{2\pi}{3}a^3-\frac{11}{12}a^6\right).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Since the shortest line is almost surely unique, $\Pr(r\le a)=\mathbb{E}N_1-\mathbb{E}N_2$, where $N_1$ counts primitive lines with $R\le a$ and $N_2$ counts those among them that contain no shortest vector of $\Lambda$.
+By Lemma~\ref{lem:siegel}, $\mathbb{E}N_1=2\pi a^3/(3\zeta(3))$.
+
+Fix a primitive line $L=\Z v$ with $R\le a\le1$, and suppose $x\in\Lambda\setminus\{0\}$ has $|x|<R$.
+Then $x\notin L$ and $x$ belongs to the primitive plane $\Lambda\cap\operatorname{span}_{\R}\{v,x\}$.
+Project $\Lambda$ along $v$ and rescale by $\sqrt R$, so that the image is a plane lattice of covolume one.
+The image of $x$ is nonzero and shorter than $R^{3/2}\le1$.
+In a plane lattice of covolume one, all nonzero vectors shorter than one lie on a single line, since two independent ones would span a parallelogram of area less than one.
+So at most one primitive plane through $L$ contains a nonzero vector shorter than $R$, and by Lemma~\ref{lem:direct}(a) the planes that do are exactly those with $S<kR^2$.
+Hence $N_2$ is the number of flags with $R\le a$ and $S<kR^2$, and Lemma~\ref{lem:flag} gives
+\[
+  \zeta(3)\,\mathbb{E}N_2=\int_I\int_0^a\int_0^{kR^2}12RS\,dS\,dR\,du=a^6\int_I(1-u^2)\,du=\frac{11}{12}\,a^6.
+\]
+The map $g\mapsto g^{-T}$ gives the same law for $s$.
+\end{proof}
+
+Differentiating~\eqref{eq:M1} gives the density of $r$ on $(0,1)$ explicitly,
+\[
+  p_r(a)=\frac{1}{\zeta(3)}\left(2\pi a^2-\frac{11}{2}a^5\right),
+\]
+including the correction to the leading small-length term.
+Forrester~\cite[Section~4.4]{Fo} studied this marginal numerically.
+
+\begin{remark}\label{rem:consistency}
+For $t\le\sqrt3/2$ we have $d=1/2$ in~\eqref{eq:D}, and $D(t)=11/12-3t^2+(2\pi/3)t^3$.
+Substituting into~\eqref{eq:J} for $a,b>0$, $ab\le1$ and $b\le(\sqrt3/2)a^2$, where also $D(a/b^2)=0$, gives exactly $\zeta(3)M(b)$, as Lemma~\ref{lem:hermite} requires.
+Since~\eqref{eq:J} and~\eqref{eq:M1} come from different counts, this is a check on both.
+\end{remark}
+
+Write $H(a,b)=\Pr(r\ge a,\ s\ge b)$.
+For $0<a,b\le1$, inclusion and exclusion give $H=1-M(a)-M(b)+J(a,b)$.
+
+\begin{corollary}[Both minima large]\label{cor:H}
+If $0<a,b\le1$, $a^2\le b$ and $b^2\le a$, then
+\begin{equation}\label{eq:H}
+  H(a,b)=1+\frac{3a^2b^2-(2\pi/3)(a^3+b^3)}{\zeta(3)}.
+\end{equation}
+In particular
+\[
+  H(1,1)=1+\frac{3-4\pi/3}{\zeta(3)}=0.01103666\ldots.
+\]
+\end{corollary}
+
+\begin{proof}
+Both corrections in~\eqref{eq:J} vanish, and~\eqref{eq:H} follows from~\eqref{eq:M1}.
+\end{proof}
+
+The event defining $H(1,1)$ says that each primitive sublattice of rank one or two has covolume at least one, since the least area of a primitive plane is $s$ by Lemma~\ref{lem:normal}.
+This is precisely semistability in rank three.
+Weng~\cite[Facts~2 and~5]{We2} gives $m_2=\pi/6$, $m_3=\zeta(3)/12$ and $m_3^{\mathrm{ss}}=m_3-2m_2/3+1/4$ for the total and semistable masses, so
+\[
+  \frac{m_3^{\mathrm{ss}}}{m_3}=1+\frac{3-4\pi/3}{\zeta(3)}=H(1,1),
+\]
+in agreement with Corollary~\ref{cor:H}.
+This is smaller than $1-F(1)\approx0.0176$. A product greater than one can have a factor below one.
+
+% ---------------------------------------------------------------------------
+\section{The onset of a long loop with a long wave}\label{sec:onset}
+% ---------------------------------------------------------------------------
+
+Suppose the shortest loop must be longer than $a$, and we also want a wavelength of at least $1/b$.
+A long wave requires a short dual vector.
+Its orthogonal plane then has small area, which forces some loop to be short.
+How fast does the probability rise from zero when the two requirements first become compatible?
+
+\begin{corollary}[Cubic onset]\label{cor:onset}
+Fix $0<a\le1$ and $0<b\le a^2$.
+Put $t=b/a^2$, $k_0=\sqrt3/2$ and $b_0=k_0a^2$.
+The probability $G(a,b)=\Pr(r>a,\ s\le b)$ is zero for $b\le b_0$.
+For $b_0<b\le a^2$,
+\begin{equation}\label{eq:G}
+  G(a,b)=M(b)-J(a,b)=\frac{2a^6}{\zeta(3)}\int_{k_0}^{t}(t-k)^2\,\frac{2t+k}{\sqrt{1-k^2}}\,dk.
+\end{equation}
+As $\delta=b-b_0$ decreases to zero,
+\begin{equation}\label{eq:cubic}
+  G(a,b)=\frac{2\sqrt3}{\zeta(3)}\,\delta^3+O\!\left(\frac{\delta^4}{a^2}\right).
+\end{equation}
+The leading coefficient is the same for every $a$ in this range.
+\end{corollary}
+
+\begin{proof}
+The vanishing for $b\le b_0$ is Lemma~\ref{lem:hermite}, and $G=M(b)-J(a,b)$ follows from the definitions.
+We give a direct count that avoids subtracting two nearly equal numbers.
+
+On $\{r>a\}$ at most one primitive dual line has length at most $b$.
+Indeed, for two independent dual vectors of length at most $b$ each, $g^{-T}m$ and $g^{-T}n$, the cross product $(g^{-T}m)\times(g^{-T}n)=g(m\times n)$ is a nonzero vector of $\Lambda$, since $\det g=1$, and its length is at most $b^2\le a$.
+For a primitive normal of length $S\le b$, a lattice vector outside its plane has length at least $1/S\ge1/a^2\ge a$.
+By Lemma~\ref{lem:ties} we can discard $r=a$ and ties between primitive lines, including ties in the plane. Thus $\{r>a,\ s\le b\}$ holds precisely when there is a primitive dual line of length at most $b$ whose perpendicular lattice has shortest nonzero length greater than $a$. That dual line is unique.
+The shortest line of that plane is selected by $S\ge kR^2$, by Lemma~\ref{lem:direct}(a). This planar test does not require $RS<1$.
+Lemma~\ref{lem:flag} gives
+\[
+  \zeta(3)\,G(a,b)=\int_{\{u\in I:\,k<t\}}\int_a^{\sqrt{b/k}}6R\bigl(b^2-k^2R^4\bigr)\,dR\,du=a^6\int_{\{u\in I:\,k<t\}}\frac{(t-k)^2(2t+k)}{k}\,du.
+\]
+Changing variables from $|u|$ to $k$ proves~\eqref{eq:G}.
+At $t=k=k_0$ the smooth factor $(2t+k)/\sqrt{1-k^2}$ equals $3\sqrt3$, and its variation is $O(t-k_0)$ across the shrinking interval.
+Integration of $(t-k)^2$ gives $(t-k_0)^3/3$, and substituting $t-k_0=\delta/a^2$ proves~\eqref{eq:cubic}.
+\end{proof}
+
+\begin{example}\label{ex:onset}
+Take $a=0.9$ and $b=0.75$.
+The individual probabilities are about $13.51\%$ for $r>0.9$ and $59.93\%$ for $1/s\ge4/3$.
+Only $0.03674\%$ of lattices meet both requirements.
+Table~\ref{tab:onset} shows the approach to the cubic law.
+\end{example}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrr}
+\toprule
+$\delta$ & $G(0.9,\,b_0+\delta)$ & $G(0.9,\,b_0+\delta)/\delta^3$\\
+\midrule
+$10^{-2}$ & $2.944711\times10^{-6}$ & $2.944711$\\
+$10^{-3}$ & $2.887986\times10^{-9}$ & $2.887986$\\
+$10^{-4}$ & $2.882428\times10^{-12}$ & $2.882428$\\
+\bottomrule
+\end{tabular}\par\medskip
+\caption{Reducing the distance to the threshold by a factor of ten reduces the probability by roughly a thousand.
+The last column approaches $2\sqrt3/\zeta(3)\approx2.881812$.}
+\label{tab:onset}
+\end{table}
+
+% ---------------------------------------------------------------------------
+\section{The joint density above one}\label{sec:upper}
+% ---------------------------------------------------------------------------
+
+A wave that completes one cycle along the shortest loop is now possible.
+This adds a second contribution to the density. The original contribution
+also changes, since the two planar tests no longer rule out all competitors.
+
+Write $\gamma=2/\sqrt3$ and $\beta=\sqrt{3/2}$. In this section and the next, set
+\[
+ t=rs,\qquad \eta=r^3,\qquad x=\eta^2/t^2,\qquad y=t^4/\eta^2,\qquad
+ d(z)=\min_{n\in\Z}|z-n|.
+\]
+The bounds $r^2\le\gamma s$ and $s^2\le\gamma r$ follow from
+Lemma~\ref{lem:hermite} and duality. Together with the Berg{\'e}--Martinet
+bound~\cite{BM,BK}, they restrict the upper part of the law to
+\begin{equation}\label{eq:range}
+              1<t\le\beta,\qquad t^2/\gamma\le \eta\le\gamma t.
+\end{equation}
+In particular $x,y\le4/3$.
+
+\begin{theorem}[Two contributions]\label{thm:full}
+On~\eqref{eq:range} the joint density with respect to $dr\,ds$ is
+\begin{equation}\label{eq:full}
+  p(r,s)=p_0(r,s)+p_1(r,s),\qquad
+  p_0=\frac{12t}{\zeta(3)}V_0,\qquad
+  p_1=\frac{4\pi^2t}{\zeta(3)}V_1 .
+\end{equation}
+The subscript is the absolute scalar product of the shortest vectors.
+The factors $V_0,V_1$ are the following probabilities.
+
+\smallskip
+\noindent\emph{Zero cycles.}
+Draw $u,q,z$ independently and uniformly on $I$. Let $V_0$ be the
+probability that $x(1-u^2)\le1$, $y(1-q^2)\le1$, and that for
+$m=-1,0,1$ both inequalities hold,
+\begin{equation}\label{eq:extra}
+ \begin{aligned}
+ d(z+mu)^2+(m+q)^2/x+t^{-2}&\ge1,\\
+ d\bigl(z+q(m-u)\bigr)^2+(m-u)^2/y+t^{-2}&\ge1.
+ \end{aligned}
+\end{equation}
+
+\noindent\emph{One cycle.}
+Draw a Haar lattice $M$ of area one in the plane and, independently,
+a vector $\xi$ in a uniform direction of length $\sqrt{(t^2-1)/\eta}$.
+Let $V_1$ be the probability of the three conditions
+\begin{equation}\label{eq:plane}
+\begin{aligned}
+ \lambda_1(M)^2 &\ge t^2/\eta,\\
+ |\xi+\ell| &\ge|\xi| &&(\ell\in M^\vee\setminus\{0\}),\\
+ |b|^2/\eta+d(\xi\cdot b)^2 &\ge1 &&(b\in M\setminus\{0\}).
+\end{aligned}
+\end{equation}
+Here $\lambda_1(M)$ is the shortest nonzero length.
+Lemma~\ref{lem:finite} below gives a finite list for both vector tests.
+For $t>1$ outside~\eqref{eq:range} set $p=0$.
+\end{theorem}
+
+\begin{proof}
+Except on a null set there is a unique shortest line in each lattice.
+Their generators have an integer scalar product with absolute value at
+most $\beta<2$. Thus the two cases are exhaustive and disjoint.
+
+\smallskip
+\noindent\emph{Orthogonal pairs.}
+Use the flag matrix~\eqref{eq:M} with $R=r$, $S=s$.
+The planar conditions are precisely the two tests from Section~4
+restricted to the marked plane and its dual analogue. For a direct
+vector outside the plane, a third coefficient of absolute value at least
+two forces length at least $2/s>r$. Switch the sign if necessary so that
+the third coefficient is one. With second coefficient $m$, minimise over
+the first coefficient. Dividing the squared length by $r^2$ gives the
+first expression in~\eqref{eq:extra}.
+
+The dual basis is given by the columns of $B_0^{-T}$ for the matrix $B_0$ in~\eqref{eq:M}. A first coefficient of absolute value at least
+two forces length at least $2/r>s$. With first coefficient one the vector is
+\[
+ \bigl(1/r,\ (m-u)r/s,\ (n-z-q(m-u))s\bigr), \qquad m,n\in\Z.
+\]
+Minimising over $n$ gives the second expression in~\eqref{eq:extra}.
+If $|m|\ge2$, then $|m+q|,|m-u|\ge3/2$, so both tests already pass.
+Lemma~\ref{lem:flag} now gives $p_0$. Here it is important to retain
+the third shift $z$.
+
+\smallskip
+\noindent\emph{Pairs with scalar product one.}
+Mark a signed primitive vector $v=r e_1$ as in Lemma~\ref{lem:marked}.
+Write $M$ for the rescaled projected lattice in the plane. For an
+additive homomorphism $\alpha:M\to\R/\Z$, the original lattice has the form
+\[
+ \bigl\{ (r(n+\alpha(b)),\,b/\sqrt r):
+                     b\in M,\ n\in\Z\bigr\}.
+\]
+Any representative of $\alpha(b)$ gives the same set. The lift variables
+give $\alpha$ the uniform law on this two-dimensional torus. Equivalently,
+write $\alpha(b)=-\xi_0\cdot b\bmod 1$, where $\xi_0$ is uniform modulo
+$M^\vee$. The dual vectors whose scalar product with $v$ is one are
+exactly
+\[
+        w=(1/r,\sqrt r\,\xi),\qquad \xi\in\xi_0+M^\vee .
+\]
+Summing over these $w$ and averaging over the lift replaces the coset by
+Lebesgue measure $d^2\xi$ on the whole plane. Indeed, translates of a
+fundamental cell of $M^\vee$ tile the plane and the cell has area one.
+For a given $\xi$ the original lift is recovered from
+$\alpha(b)=-\xi\cdot b\bmod 1$.
+
+There are exactly two signed pairs of shortest vectors with scalar
+product $+1$ on a qualifying lattice, related by simultaneous reversal.
+We therefore halve the signed vector intensity. Since
+$s^2=r^{-2}+r|\xi|^2$, polar coordinates at fixed $r$ give
+\begin{equation}\label{eq:pairintensity}
+ \frac{4\pi r^2\,dr}{2\zeta(3)}\,d^2\xi
+   = \frac{4\pi^2rs}{\zeta(3)}\,dr\,ds\,\frac{d\theta}{2\pi}.
+\end{equation}
+It remains to check when the marked pair is shortest.
+
+The dual vectors perpendicular to $v$ form $\sqrt r\,M^\vee$ in the
+plane. For a plane lattice of area one, rotation by $\pi/2$ gives its
+dual, as is seen by taking scalar products with an oriented basis.
+These perpendicular vectors give the first condition in~\eqref{eq:plane}.
+The second tests all other vectors with pairing one, and their negatives
+cover pairing minus one. Larger absolute pairings force length at least
+$2/r>s$. Finally the nearest lift of each $b\ne0$ has squared length
+$|b|^2/r+r^2d(\xi\cdot b)^2$. This gives the last condition.
+Together with~\eqref{eq:pairintensity} this proves the formula for $p_1$.
+\end{proof}
+
+\begin{lemma}[Finite planar test]\label{lem:finite}
+Up to rotation, take
+\[
+ M=\Z e+\Z f,\quad e=(\sqrt v,0),\quad f=(q\sqrt v,1/\sqrt v).
+\]
+Here $q\in I$, $0<v\le(1-q^2)^{-1/2}$, and the joint measure is
+$(3/\pi)\,dv\,dq$. Then $\lambda_1(M)^2=v$.
+After the first test in~\eqref{eq:plane}, it suffices to use
+\[
+ b=ie+jf,\qquad \ell=Jb,\qquad i,j\in\{-1,0,1\},\quad (i,j)\ne(0,0),
+\]
+where $J$ is rotation by $\pi/2$.
+\end{lemma}
+
+\begin{proof}
+First mark an arbitrary primitive unoriented line in dimension two.
+With length $B=\sqrt v$ its radial intensity is
+$\pi B\,dB/\zeta(2)=(3/\pi)\,dv$. Before imposing minimality the lift
+$q$ is uniform by Lemma~\ref{lem:marked}. Retain the mark exactly when
+$v^2(1-q^2)\le1$, the planar minimum test. This leaves one line almost
+surely. The direction of $\xi$ remains uniform in this rotated frame.
+
+After the first test, $1/\gamma\le t^2/\eta\le v\le\gamma$.
+A possible violation of either remaining test requires
+$|b|^2<\eta$ or $|b|^2<4|\xi|^2$. But
+\[
+ \eta\le\gamma\beta=\sqrt2,\qquad
+ 4|\xi|^2\le4\gamma(1-t^{-2})\le4\gamma/3 .
+\]
+If $|j|\ge2$ then $|b|^2\ge4/\gamma$.
+If $|j|\le1$ and $|i|\ge2$ then $|b|^2\ge9/(4\gamma)$.
+Both lower bounds exceed both cutoffs.
+\end{proof}
+
+Thus each part of the density is an integral over three bounded real
+variables. No search over an unbounded set of vectors is needed.
+
+% ---------------------------------------------------------------------------
+\section{Why the product density jumps at one}\label{sec:jump}
+% ---------------------------------------------------------------------------
+
+Above one the two contributions have a simple form whenever $x\le1$ or
+$y\le1$. This covers both sides of the point $(1,1)$ along the curve
+$xy=1$. The remaining corner is too small to affect the first derivative
+of the distribution function there.
+
+For $1\le y\le4/3$ define
+\begin{equation}\label{eq:kfun}
+ K(y)=\pi\int_{\sqrt y}^{\gamma}h(v^2)\,dv
+ =\pi\left[\frac{\pi}{3}-\sqrt y
+       +2\sqrt{y-1}-2\arccos(1/\sqrt y)\right].
+\end{equation}
+By Lemma~\ref{lem:finite}, $3K(y)/\pi^2$ is the probability that a
+random plane lattice of area one has shortest squared length at least
+$\sqrt y$. Indeed the allowed interval of $q$ at fixed $v$ has length
+$h(v^2)$. The last expression in~\eqref{eq:kfun} follows by integration.
+
+\begin{proposition}[The two side regions]\label{prop:side}
+Write $f_0,f_1$ for the contributions of $p_0,p_1$ in the coordinates
+$(x,y)$, so $f_i=p_i/(12rs)$. If $xy>1$, $x\le1$ and $y\le4/3$, then
+\begin{equation}\label{eq:side}
+ \zeta(3) f_0(x,y)=h(y)\left(1-\pi\frac{xy-1}{x\sqrt y}\right),
+ \qquad
+ \zeta(3) f_1(x,y)=K(y).
+\end{equation}
+Interchange $x$ and $y$ for the other side.
+\end{proposition}
+
+\begin{proof}
+Mark a primitive direct line of length $r$ and use the plane lattice
+$M$ in the proof of Theorem~\ref{thm:full}. The shortest perpendicular
+dual length is $S=\sqrt r\,\lambda_1(M)$. If $S\ge s$, then every direct
+vector outside the line has length at least
+$\lambda_1(M)/\sqrt r\ge s/r\ge r$, since $x\le1$.
+Thus the direct minimum requires no further test.
+
+A dual vector with pairing one beats the threshold $s$ precisely when
+its planar coordinate lies in the open disk of radius
+$D=\sqrt{(t^2-1)/\eta}$. This disk projects without overlap to
+$\R^2/M^\vee$, up to its boundary. In fact $t^2=xy\le4/3$ implies
+\[
+        4D^2\le t^2/\eta\le\lambda_1(M)^2 .
+\]
+Hence the probability of missing the disk is $1-\pi D^2$.
+For a perpendicular minimum $S=s$ the flag calculation already gives
+the density $h(y)/\zeta(3)$ in $(x,y)$ before this last test.
+The shift is uniform independently of the projected lattice.
+Multiplying by the missing probability, with $\eta=x\sqrt y$, gives $f_0$.
+
+For a marked vector on the disk boundary, the same inequality ensures
+that no other point of its coset is closer to the origin. In the
+one-cycle formula only $\lambda_1(M)^2\ge\sqrt y$ remains. Thus
+$f_1=\pi^2 V_1/(3\zeta(3))=K(y)/\zeta(3)$. Duality gives the other side.
+\end{proof}
+
+Together, Theorem~\ref{thm:main} and Proposition~\ref{prop:side} give
+elementary densities outside the corner $x>1,\ y>1$. Their total mass is
+\begin{equation}\label{eq:coverage}
+ F(1)+\frac{2}{\zeta(3)}\int_1^{4/3}
+ \left[\left(1-\frac1y\right)(h(y)+K(y))
+ -\frac{\pi h(y)}{\sqrt y}(y-1-\log y)\right]dy
+ \ \approx\ 0.994434 .
+\end{equation}
+This follows by integrating~\eqref{eq:side} over $1/y<x\le1$ at fixed
+$y$. Theorem~\ref{thm:full} covers the corner as well.
+
+\begin{theorem}[One-sided slopes]\label{thm:jump}
+For $F(c)=\Pr(\rho<c)$ and $C=2-\log(27/4)$,
+\begin{equation}\label{eq:jump}
+ F'(1-)=\frac{4C}{\zeta(3)},\qquad
+ F'(1+)-F'(1-)=\frac{4}{\zeta(3)}\int_1^{4/3}\frac{K(y)}{y}\,dy>0.
+\end{equation}
+The entire increase comes from pairs with $|v\cdot w|=1$.
+\end{theorem}
+
+\begin{proof}
+The left derivative follows from~\eqref{eq:F}.
+To compute the right derivative, consider $1<xy<1+\varepsilon$.
+In the corner $x,y>1$ this strip lies in a square of side $\varepsilon$.
+The density there is at most $(1+\pi^2/3)/\zeta(3)$ by~\eqref{eq:full},
+so the corner contributes $O(\varepsilon^2)$.
+
+On the side $x\le1$, fix $1<y<4/3$. The interval for $x$ starts at
+$1/y$ and has length $\min(\varepsilon,y-1)/y$.
+The limiting density from the right is $(h(y)+K(y))/\zeta(3)$.
+Divide by $\varepsilon$ and use dominated convergence, with the same
+uniform density bound. Adding the two sides gives
+\[
+ \lim_{\varepsilon\downarrow0}
+ \frac{\Pr(1<\rho^2<1+\varepsilon)}{\varepsilon}
+     =\frac{2}{\zeta(3)}\int_1^{4/3}\frac{h(y)+K(y)}{y}\,dy .
+\]
+Passing from $\rho^2$ to $\rho$ multiplies the limit by two.
+The integral of $h(y)/y$ is $C$ by Corollary~\ref{cor:product}.
+This term gives exactly the left slope. The remaining integrand is
+positive for $1<y<4/3$.
+
+The slopes are also limits of the density itself. Write $f$ for the
+density of $(X,Y)$ given by our formulas. The substitution $x=c^2/y$
+gives a density of $\rho$,
+\[
+       g(c)=2c\int_0^\infty f(c^2/y,y)\,\frac{dy}{y}.
+\]
+As $c\downarrow1$ the corner $1<y<c^2$ contributes $O(c^2-1)$.
+On the two sides the same bound and dominated convergence give
+$g(c)\to F'(1+)$. From below, differentiating~\eqref{eq:F} gives a
+continuous density with limit $F'(1-)$.
+\end{proof}
+
+Numerically, the slopes are about $0.301009$ and $0.343593$.
+There is no atom at one. For a very short interval just to the right of
+one the probability is about $14.15\%$ larger than for an interval of
+the same length just to its left, in the limit as the length tends to zero.
+
+% ---------------------------------------------------------------------------
+\section{Numerical checks}\label{sec:numerics}
+% ---------------------------------------------------------------------------
+
+For an independent check we build lattices directly from congruences, without marking a line or a plane.
+
+\subsection*{Hecke orbits}
+For a prime $p$, the sublattices of $\Z^3$ of index $p$ are the kernels modulo $p$ of nonzero rows $\alpha\in\F_p^3$, each unique up to a nonzero scalar. There are $p^2+p+1$ of them.
+Rescaling to covolume one gives
+\begin{align*}
+  \Lambda_\alpha&=p^{-1/3}\{v\in\Z^3:\alpha\cdot v\equiv0\pmod p\},\\
+  \Lambda_\alpha^\vee&=p^{-2/3}\{w\in\Z^3: w\bmod p\text{ is a multiple of }\alpha\bmod p\}.
+\end{align*}
+To obtain the second identity, pair with $p\Z^3$ before rescaling and take the orthogonal complement of the kernel modulo $p$.
+Each kernel receives equal weight, even if several have the same shape.
+These finite sets are Hecke orbits of the cubic lattice, and their uniform measures converge to $\mu$ as $p$ increases through the primes~\cite[Theorem~1.2]{EO}. One can work in the projective linear group, where the normalising scalar drops out and the degree $p^2+p+1$ tends to infinity.
+
+Let $D$ and $E$ be the least positive squared lengths in the two integer sets in braces.
+Then
+\[
+  \rho^2=\frac{DE}{p^2},\qquad X=\frac{D^2}{E},\qquad Y=\frac{E^2}{p^2D}.
+\]
+The code tests the events using integer comparisons. For example, $s\le3/4$ is equivalent to $4096E^3\le729p^4$. We precompute integer cutoffs to avoid rounding near an endpoint.
+
+\subsection*{Certifying the two minima}
+Let $v_1,v_2,v_3$ be an integer basis of the kernel, shortened by integer basis changes. The cofactor vectors $w_i=v_j\times v_k$ in cyclic order form a basis for the second integer lattice, since $v_i\cdot w_j=\pm p\,\delta_{ij}$. Here is a check that a finite search suffices. Put $m=\min_i |v_i|^2$. If $x=\sum c_iv_i$ and $|x|^2\le m$, then
+\[
+  p^2 c_i^2=(x\cdot w_i)^2\le m\,|w_i|^2 .
+\]
+Thus every possible shortest vector lies in the coefficient box $[-K,K]^3$ as soon as $m\max_i|w_i|^2<(K+1)^2p^2$. We repeat this test with $v$ and $w$ interchanged. The code checks both bounds for each lattice. In these runs $K=1$ sufficed throughout. The argument does not require any particular quality of basis reduction.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrrrr}
+\toprule
+$p$ & Kernels & $\rho<1/2$ & $\rho<1$ & $\Qs$ & $J(0.9,0.75)$ & $H(1,1)$\\
+\midrule
+17   & 307         & 0.530945 & 1.000000 & 0.752443 & 0.609121 & 0.000000\\
+53   & 2\,863      & 0.564094 & 0.991617 & 0.789032 & 0.614390 & 0.000000\\
+101  & 10\,303     & 0.524799 & 0.981365 & 0.801611 & 0.594681 & 0.009318\\
+211  & 44\,733     & 0.543424 & 0.983905 & 0.835826 & 0.600832 & 0.007511\\
+503  & 253\,513    & 0.532616 & 0.982013 & 0.827165 & 0.600021 & 0.011550\\
+1009 & 1\,019\,091 & 0.533514 & 0.982219 & 0.830107 & 0.599879 & 0.012317\\
+2003 & 4\,014\,013 & 0.535045 & 0.982200 & 0.831892 & 0.598794 & 0.011163\\
+\midrule
+\multicolumn{2}{l}{\textbf{Haar probability}} & 0.533920 & 0.982412 & 0.831907 & 0.598960 & 0.011037\\
+\bottomrule
+\end{tabular}\par\medskip
+\caption{Fraction of kernels satisfying each event.
+The rectangle has $0.75/0.9^2\in(\sqrt3/2,1)$, where the inverse sine term in~\eqref{eq:D} varies with the bounds.}
+\label{tab:hecke}
+\end{table}
+
+Table~\ref{tab:hecke} lists the fractions for all kernels.
+All displayed events have boundaries of measure zero, by Lemma~\ref{lem:ties} and Theorems~\ref{thm:main} and~\ref{thm:full}.
+For $p=2003$ exactly $3\,339\,225$ kernels fall in the square.
+The counts are deterministic, so ordinary sampling errors do not apply, and the fractions need not approach their limits monotonically.
+
+\subsection*{Random kernels for a large prime}
+For $p=10^9+7$ we sampled $2\times10^7$ kernels with replacement. We generated pseudorandom nonzero triples over $\F_p$ and identified scalar multiples. Each projective point has $p-1$ nonzero representatives. The code uses SplitMix64 with seed $12345$ and rejection before reduction modulo $p$.
+
+For a sample fraction $\hat q$ based on $n$ draws we report $\sqrt{\hat q(1-\hat q)/n}$. This describes sampling uncertainty on one finite orbit. It does not bound the difference between that orbit and Haar measure. For the eight events in Table~\ref{tab:sample} the largest absolute difference from the Haar value is $1.26$ such standard errors, rounded to two decimals. Across the $21$ diagnostics for the lower region and marginal laws the largest is $2.08$, for $13/12\le X<7/6$, $Y<3/4$. The diagnostics use the same draws and are correlated.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrr}
+\toprule
+Event & Haar probability & Sample, $p=10^9+7$\\
+\midrule
+$\rho<1/2$       & $0.533920$ & $0.533780\pm0.000112$\\
+$\rho<1$         & $0.982412$ & $0.982434\pm0.000029$\\
+$\Qs$            & $0.831907$ & $0.831928\pm0.000084$\\
+$J(0.9,0.75)$    & $0.598960$ & $0.598905\pm0.000110$\\
+$H(1,1)$         & $0.011037$ & $0.011037\pm0.000023$\\
+$G(0.9,0.75)$    & $0.000367$ & $0.000365\pm0.000004$\\
+$\Pr(r\le1)$     & $0.979761$ & $0.979758\pm0.000031$\\
+$\Pr(s\le1)$     & $0.979761$ & $0.979786\pm0.000031$\\
+\bottomrule
+\end{tabular}\par\medskip
+\caption{A random sample of $2\times10^7$ kernels for one large prime.
+Each entry is the sample fraction with one standard error.}
+\label{tab:sample}
+\end{table}
+
+\subsection*{The rare event}
+The event of Section~\ref{sec:onset} with $a=0.9$ and $b=0.75$ is a hard case for small orbits.
+Its fraction in the full orbits is $0.00161$, $0.00019$, $0.00024$ and $0.00063$ for $p=211$, $503$, $1009$ and $2003$. At $p=2003$ it occurs $2\,544$ times.
+In the large sample it occurs $7\,302$ times, a fraction $0.000365\pm0.000004$, against the Haar value $0.000367$.
+The small orbit is sensitive to the precise cutoff. At $p=2003$, $1\,536$ of the $2\,544$ cases have $D=129$, the first admissible integer, giving $r\approx0.90102$. Increasing $a$ from $0.900$ to $0.902$ removes just these cases. The fraction drops to $1\,008/4\,014\,013\approx0.000251$, below the new Haar value $0.000299$. This reverses the sign of the discrepancy.
+Direct quadrature of~\eqref{eq:G} agrees with $M(0.75)-J(0.9,0.75)$ to twelve decimal places.
+
+\subsection*{Direct integration of the upper tail}
+We also integrated Theorem~\ref{thm:full} directly, without using the
+lattice sample. Since $t=rs$ and $\eta=r^3$, we have
+$dr\,ds=\tfrac13\,dt\,d\log\eta$. We drew $t$ uniformly from $(1,\beta)$ and then $\log\eta$ uniformly on
+the interval in~\eqref{eq:range}. Set
+\[
+  W(t)=\frac{4t}{\zeta(3)}(\beta-1)\log(\gamma^2/t).
+\]
+For $p_0$ we drew the two planar shifts conditional on their planar tests,
+then drew $z$ uniformly. The weight is $W(t)h(x)h(y)$ if the other tests
+pass, and zero otherwise. For $p_1$ we drew $v$ uniformly on
+$[t^2/\eta,\gamma]$, then $q$ uniformly on its allowed set in
+Lemma~\ref{lem:finite}, and finally a uniform direction.
+The weight for a passing draw is
+$\pi W(t)(\gamma-t^2/\eta)h(v^2)$.
+Multiplying each weight by $\mathbf 1\{t>c\}$ and averaging estimates the
+two probabilities in Table~\ref{tab:upper}. We used $2^{24}$ draws
+and a separate seed. We computed the standard error of the sum from
+the paired weights, which share $t$ and $\eta$.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+ $c$ & Zero cycles & One cycle & Sum & Lattice sample & Hits \\
+\midrule
+ $1.00$ & $14910.6$ & $2675.2$ & $17585.8\pm7.7$ & $17566.0$ & $351\,320$ \\
+ $1.02$ & $9800.3$ & $1910.5$ & $11710.8\pm5.6$ & $11685.65$ & $233\,713$ \\
+ $1.05$ & $4838.4$ & $1061.5$ & $5899.9\pm3.3$ & $5883.1$ & $117\,662$ \\
+ $1.10$ & $1078.7$ & $282.2$ & $1360.9\pm1.1$ & $1343.2$ & $26\,864$ \\
+ $1.15$ & $100.67$ & $29.40$ & $130.07\pm0.23$ & $127.15$ & $2\,543$ \\
+ $1.20$ & $0.325$ & $0.089$ & $0.414\pm0.007$ & $0.300$ & $6$ \\
+\bottomrule
+\end{tabular}
+\caption{Estimates of $\Pr(\rho>c)$ in parts per million.
+The first three numerical columns come from integration, with one
+Monte Carlo standard error on the sum. The last two give the fraction
+in parts per million and the raw count for the $20$ million kernels.
+The last row has only six hits, so its sample fraction is imprecise.}
+\label{tab:upper}
+\end{table}
+
+At $c=1$ the exact formula~\eqref{eq:F} gives about $17588.1$
+parts per million. The integral of the one-cycle term alone is about
+$0.002675$ with standard error $0.000002$. In the lattice sample,
+$53\,534$ of the $351\,320$ cases above one had a unique pair of shortest
+lines with absolute pairing one, $297\,785$ had a unique orthogonal
+pair and one had a tie. The tie contributes to the total only.
+
+In the interval $1<\rho\le1.001$
+there were $831$ one-cycle cases, giving a mass divided by interval
+width of $0.04155$. The corresponding limiting value from
+Theorem~\ref{thm:jump} is $0.04258$. This comparison is approximate because the interval has finite width.
+
+% ---------------------------------------------------------------------------
+\section{Remarks}\label{sec:remarks}
+% ---------------------------------------------------------------------------
+
+\subsection*{Two shapes with the same stability polygon}
+One way to summarise a lattice is to record, at each rank, the largest value of $-\log\covol$ over its primitive sublattices of that rank.
+In rank three, join the points
+\[
+  (0,0),\quad(1,-\log r),\quad(2,-\log s),\quad(3,0)
+\]
+and take the smallest concave graph above them.
+This is the Harder--Narasimhan polygon in the degree convention $-\log\covol$.
+The relation between bounds on such polygons and analytic truncation is discussed by Weng~\cite[Section~8]{We1}.
+The piecewise linear graph through the heights $-\log a$ and $-\log b$ at ranks one and two is concave precisely when $a^2\le b$ and $b^2\le a$, which are the conditions of Corollary~\ref{cor:H}.
+
+Taking the concave majorant can erase one of the lengths.
+Start with a square or a triangular lattice of area $1/4$ in a horizontal plane, and add a vertical period of length $4$.
+Both lattices have volume one.
+Their shortest dual length is $s=1/4$, because the nonzero horizontal dual vectors have length at least $2$.
+Their shortest direct lengths differ (Figure~\ref{fig:shapes}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=2.4]
+  % square lattice, side 1/2
+  \begin{scope}
+    \foreach \i in {0,...,4} \foreach \j in {0,1,2}
+      \fill[black!65] (\i*0.5,\j*0.5) circle (0.022);
+    \draw[very thick,teal!60!black] (0.5,0.5) -- (1.0,0.5);
+    \node[below] at (1.0,-0.12) {Square, $r=1/2$};
+  \end{scope}
+  % triangular lattice, side l = 0.5373, row spacing 0.4653
+  \begin{scope}[shift={(2.9,0)}]
+    \foreach \i in {0,...,4} \fill[black!65] (\i*0.5373,0) circle (0.022);
+    \foreach \i in {0,...,3} \fill[black!65] (\i*0.5373+0.26865,0.4653) circle (0.022);
+    \foreach \i in {0,...,4} \fill[black!65] (\i*0.5373,0.9306) circle (0.022);
+    \draw[very thick,teal!60!black] (0.80595,0.4653) -- (1.34325,0.4653);
+    \node[below] at (1.0746,-0.12) {Triangular, $r=1/\sqrt{2\sqrt3}$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The two horizontal lattices at the same scale.
+The highlighted segments are shortest vectors.
+The vertical period of length $4$ points out of the page.}
+\label{fig:shapes}
+\end{figure}
+
+Both polygons join $(0,0)$ directly to $(2,\log4)$ and then to $(3,0)$.
+The rank-one point lies on the first segment for the square and below it for the triangle.
+Thus the pair $(r,s)$ distinguishes shapes with the same polygon.
+
+\subsection*{Flat tori}
+On the rescaled flat torus $T_L=\R^3/(L\Lambda)$, the shortest loop and the longest wavelength become $Lr$ and $L/s$, and their ratio stays $\rho$.
+There is also a constraint that holds for every shape.
+If $\ell$ is the systole, $\lambda=2\pi/\sqrt{\lambda_1(T_L)}$ the longest wavelength and $V$ the volume, Lemma~\ref{lem:hermite} applied to the plane orthogonal to a shortest dual vector gives
+\[
+  \ell^2\lambda\le\frac{2V}{\sqrt3}.
+\]
+A lower bound on the systole therefore gives an upper bound on the longest wavelength at fixed volume.
+The triangular example of Figure~\ref{fig:shapes} attains equality, so the constant cannot be improved.
+
+Theorems~\ref{thm:main} and~\ref{thm:full} give a purely geometric reference law for models in which space is a three-torus of random shape.
+For example, Godet~\cite[Eq.~(44)]{Go} considers a sum over dual modes in a model of the early universe.
+A prediction for such a model needs a physical measure on shapes and scales as well as weights for the modes. The probability law derived here assumes Haar measure and contains no cosmological dynamics.
+
+\subsection*{Open questions}
+The density is now specified on both sides of $rs=1$. A remaining
+question is whether the bounded integrals in the corner $x,y>1$ admit
+a simpler expression. Another is how fast the upper tail vanishes at
+the extremal value $\sqrt{3/2}$. The small number of cases near that
+endpoint in Table~\ref{tab:upper} makes a numerical extrapolation unreliable.
+
+The dimension matters in two ways. A projection along one line leaves
+a plane, and a plane lattice of area one is isometric to its dual.
+Neither simplification survives unchanged in higher dimension.
+For the limit of large dimension see~\cite{SS}.
+
+% ---------------------------------------------------------------------------
+\subsection*{Data and code}
+The ancillary files contain the integer counts and the source of \texttt{audit.c}, \texttt{integrate.c} and \texttt{verify.py}. They reproduce the lattice enumeration, the direct integration and the formula checks for Tables~\ref{tab:onset}--\ref{tab:upper}.
+The figures are drawn in the \LaTeX\ source.
+The calculations use no observational data.
+
+\subsection*{AI assistance}
+OpenAI's ChatGPT assisted with derivations, literature searches, drafting, revision and the numerical checks, including the upper-tail analysis in Version 3.
+Anthropic's Claude assisted with checking the proofs, earlier verification code and manuscript revision.
+The author is responsible for the content.
+
+% ---------------------------------------------------------------------------
+\begin{thebibliography}{99}
+
+\bibitem{BK}
+V.~Bangert and M.~Katz,
+\emph{An optimal Loewner-type systolic inequality and harmonic one-forms of constant norm},
+Comm. Anal. Geom. \textbf{12} (2004), 703--732.
+\href{https://arxiv.org/abs/math/0304494}{arXiv:math/0304494}.
+
+\bibitem{BM}
+A.-M.~Berg{\'e} and J.~Martinet,
+\emph{Sur un probl{\`e}me de dualit{\'e} li{\'e} aux sph{\`e}res en g{\'e}om{\'e}trie des nombres},
+J. Number Theory \textbf{32} (1989), 14--42.
+
+\bibitem{EO}
+A.~Eskin and H.~Oh,
+\emph{Ergodic theoretic proof of equidistribution of Hecke points},
+Ergodic Theory Dynam. Systems \textbf{26} (2006), 163--167.
+\href{https://arxiv.org/abs/math/0409507}{arXiv:math/0409507}.
+
+\bibitem{Fo}
+P.~J.~Forrester,
+\emph{Volumes for $\SL_N(\R)$, the Selberg integral and random lattices},
+Found. Comput. Math. \textbf{19} (2019), 55--82.
+\href{https://arxiv.org/abs/1604.07462}{arXiv:1604.07462}.
+
+\bibitem{Go}
+V.~Godet,
+\emph{Inflation and topology from the no-boundary state},
+\href{https://arxiv.org/abs/2605.05317v2}{arXiv:2605.05317v2}.
+
+\bibitem{Ki}
+S.~Kim,
+\emph{Mean value formulas on sublattices and flags of the random lattice},
+J. Number Theory \textbf{241} (2022), 330--351.
+\href{https://arxiv.org/abs/2005.10874}{arXiv:2005.10874}.
+
+\bibitem{Me}
+B.~Meyer,
+\emph{Generalised Hermite constants, Voronoi theory and heights on flag varieties},
+Bull. Soc. Math. France \textbf{137} (2009), 127--158.
+
+\bibitem{Si}
+C.~L.~Siegel,
+\emph{A mean value theorem in geometry of numbers},
+Ann. of Math. (2) \textbf{46} (1945), 340--347.
+
+\bibitem{SS}
+A.~Str{\"o}mbergsson and A.~S{\"o}dergren,
+\emph{On a mean value formula for multiple sums over a lattice and its dual},
+\href{https://arxiv.org/abs/2211.05454}{arXiv:2211.05454}.
+
+\bibitem{We1}
+L.~Weng,
+\emph{Stability and arithmetic: an extract of essence},
+RIMS K{\^o}ky{\^u}roku Bessatsu \textbf{B19} (2010), 187--220.
+
+\bibitem{We2}
+L.~Weng,
+\emph{Parabolic reduction, stability and the mass. I. Special linear groups},
+RIMS K{\^o}ky{\^u}roku \textbf{1826} (2013), 168--179.
+
+\end{thebibliography}
+
+\end{document}

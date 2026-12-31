@@ -1,0 +1,321 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=14pt,headsep=13pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tikz}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea]{hyperref}
+\hypersetup{pdftitle={Can a field remember which cycle closed?},pdfauthor={Sergey Ivliev}}
+\definecolor{sea}{HTML}{106F70}
+\definecolor{ink}{HTML}{152F47}
+\definecolor{brick}{HTML}{B54524}
+\definecolor{dim}{HTML}{465E71}
+\definecolor{lite}{HTML}{EAF5F2}
+\DeclareFontFamily{TU}{ruser}{}
+\DeclareFontShape{TU}{ruser}{m}{n}{<-> "Times\space New\space Roman"}{}
+\DeclareFontShape{TU}{ruser}{b}{n}{<-> "Times\space New\space Roman\space Bold"}{}
+\DeclareFontShape{TU}{ruser}{bx}{n}{<-> "Times\space New\space Roman\space Bold"}{}
+\DeclareFontShape{TU}{ruser}{m}{it}{<-> "Times\space New\space Roman\space Italic"}{}
+\DeclareFontFamily{TU}{rusan}{}
+\DeclareFontShape{TU}{rusan}{m}{n}{<-> "Arial"}{}
+\DeclareFontShape{TU}{rusan}{b}{n}{<-> "Arial\space Bold"}{}
+\DeclareFontShape{TU}{rusan}{bx}{n}{<-> "Arial\space Bold"}{}
+\renewcommand{\rmdefault}{ruser}
+\renewcommand{\sfdefault}{rusan}
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\baselinestretch}{1.2}
+\renewcommand{\arraystretch}{1.19}
+\setlength{\emergencystretch}{2em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\dd}{\,d}
+\newcommand{\Lv}{\Lambda^\vee}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\head}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{19}{23}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{2pt}{\sffamily\bfseries\color{sea}\fontsize{12}{15}\selectfont #1\par}\vspace{-2pt}}
+\newcommand{\key}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{lite}{\parbox{\dimexpr\linewidth-18pt\relax}{\raggedright\color{ink}#1}}\par\endgroup}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\sffamily\color{sea}RESEARCH NOTE\hfil\color{dim}Cycle memory on a flat three-torus}\let\@evenhead\@oddhead
+\def\@oddfoot{\small\sffamily\color{dim}Sergey Ivliev\hfil 30 December 2026\hspace{14pt}\textbf{\thepage}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\begin{document}
+
+\color{ink}
+\raggedbottom
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+{\sffamily\bfseries\fontsize{23}{26}\selectfont Can a field remember which cycle closed?\par}
+{\sffamily\large Conditional scalar fluctuations on a fixed three-torus\par}
+{\sffamily\color{sea} Sergey Ivliev\qquad 30 December 2026\qquad Working draft}
+
+\sub{Abstract}
+A flat three-torus admits many smooth fillings. A different primitive circle can shrink to a point in each one. We ask whether a late free field distinguishes the choices when the entire final torus is held fixed. For a massless spectator on a specified continuation of the four-dimensional AdS soliton, the answer depends on what is given. The exact field law determines the shrinking circle up to sign. One sample of the field cannot determine it with certainty, even with access to every mode. We prove both claims, derive a finite information bound, and compute a conditional sky example. The example uses a hypothetical linear conversion into curvature. It is not a detection or a calculation of the full no-boundary state.
+
+\sub{1. The question and the result}
+Let $\Lambda\subset\R^3$ have covolume one. In these units the spatial torus is $\R^3/\Lambda$. A primitive $v\in\Lambda$ labels a filling, $r=|v|$, and $w\in\Lv\setminus\{0\}$ labels the wave $e^{2\pi i w\cdot x}$. Define
+\[
+ m=w\cdot v\in\Z,\qquad z_v=\frac{3r}{4\pi},\qquad
+ K=2\pi z_v|w|=\tfrac32r|w|,\qquad A=\tfrac94 m^2\le K^2.
+\]
+We compare two individual fillings. No probability distribution on shapes, choice of relative phases or sum over geometries is needed for this comparison.
+
+\textbf{Theorem.} Use the regular solution and decaying Gaussian prescription in Section 2. Denote the mode precision by $G_v(w)$, with its common scale chosen so the short-wave leading term is $|w|^3$. Then the following statements hold.
+\begin{enumerate}
+\setlength\itemsep{2pt}
+\item At fixed $K$ and $r$, the precision decreases strictly as $|m|$ increases. All nonzero modes have positive precision. The sign of $m$ is lost.
+\item On a marked torus the exact variance function determines $v$ up to sign. Six directions suffice, using a high-frequency limit on each. If $r$ is given, six individual mode variances suffice.
+\item For any two fillings the centered Gaussian laws of all late field coefficients are equivalent and have finite relative entropy in either direction, assuming the same leading normalization. No procedure based on one realization can separate them without error. The information above wave number $W$ is $O(W^{-3})$.
+\end{enumerate}
+
+The physical question is motivated by Godet's torus sums [1,2]. A distinct example of early geometry affecting a probe scalar was studied for a Nariai initial state by Ramakrishnan and Freivogel [3]. Here we change the filling at one and the same final metric. Section 6 discusses projection to a sphere. Section 7 relates the directional response to a convergent sum over primitive cycles.
+\clearpage
+\head{2. Boundary value problem and sign}
+Use the positive Euclidean metric on the interior before analytic continuation,
+\[
+ ds_E^2=\frac{\ell_E^2}{z^2}\left(\frac{dz^2}{F}+F\,d\chi^2+d\vec y^{\,2}\right),
+ \quad F=1-(z/z_v)^3,\quad 0<z\le z_v .
+\]
+Here $\chi$ is the direction of $v$ and $\vec y$ is transverse. The period $4\pi z_v/3=r$ removes the conical defect. The two remaining identifications can include shifts of $\chi$. Their transverse parts span a lattice, so these screw identifications act freely. This is the toroidal AdS soliton [4]. The two-dimensional set at $z=z_v$ is smooth.
+
+For a real massless minimally coupled scalar put $x=z/z_v$. Separation of variables gives
+\[
+ \left(\frac{F}{x^2}u'\right)'=
+ \left(\frac{K^2}{x^2}+\frac{Ax}{F}\right)u,\qquad F=1-x^3 .
+ \tag{1}
+\]
+Primes denote $x$ derivatives. Regularity requires $u\sim c(1-x)^{|m|/2}$ at the tip. If $m=0$ we take the bounded solution without the logarithm. This condition follows from smoothness in polar coordinates. The solution with $u(0)=1$ has
+\[
+ u=1-\tfrac12K^2x^2+\tfrac13R_m(K)x^3+O(x^4),\qquad
+ G_v(w)=\frac{R_m(K)}{(3r/2)^3},\qquad P_v(w)=G_v(w)^{-1}.
+ \tag{2}
+\]
+The indicial powers at zero are $0,3$. Substitution gives zero obstruction at degree three. Existence of the normalized solution follows by starting with the positive regular branch at the tip. On any interval where $u>0$, integrating (1) back from the tip gives $u'<0$. This extends positivity to the whole interval and gives a nonzero constant term at zero. Normalization then gives uniqueness.
+
+\sub{Physical prescription}
+For a boundary mode of unit amplitude the Euclidean quadratic action, apart from the common spatial norm, is
+\[
+ \frac{\ell_E^2}{2z_v^3}\int_\delta^1
+ \left[\frac{F u'^2+K^2u^2}{x^2}+\frac{Ax}{F}u^2\right]dx
+ =\frac{\ell_E^2}{2z_v^3}\left(\frac{K^2}{\delta}-R_m+o(1)\right).
+\]
+We subtract the local term and continue $\ell_E^2\mapsto-H^{-2}$ in $e^{-I_E}$. This gives a decaying factor $\exp[-R_m|\phi|^2/(2H^2z_v^3)]$ for a real boundary coordinate. Equivalently, on the branch $z=-i\eta$, $\eta<0$, the finite imaginary cubic term in $u$ yields damping with $e^{iS_L}$. We assume continuation without extra monodromy and absorb the same positive constant into all variances. We work with amplitudes on the late slice. Canonical momenta and relative saddle phases are outside the experiment.
+
+Choosing a contour for gravity is a separate problem. A different continuation can reverse the Gaussian sign. The calculation does not establish that the specific saddles in [2] lie on the appropriate integration cycle. We set the slow-roll parameter to zero and do not identify the spectator with the inflaton.
+\clearpage
+\head{3. Exact comparison and uniform bounds}
+Let $u_a,u_b$ correspond to $|a|<|b|$ at fixed $K$ and set $A_j=9j^2/4$. Subtracting the equations after multiplication by the other solution and evaluating the Wronskian at both ends gives
+\[
+ R_a-R_b=(A_b-A_a)\int_0^1\frac{x\,u_a u_b}{1-x^3}\,dx>0 .
+ \tag{3}
+\]
+The integral converges even when $a=0$, since $b$ is nonzero. We next show
+\[
+ \boxed{\quad K^3-\tfrac34\le R_m(K)\le K^3+4e^{-2},\qquad R_0(K)\ge K^2.\quad}
+ \tag{4}
+\]
+In particular $R_m>0$ for every nonzero spatial mode. For $m\ne0$ this uses $K\ge3/2$.
+
+\sub{Lower bounds}
+Let $\mathcal E_\delta$ be the integral on page 2 without its prefactor. The solution divided by $u(\delta)$ minimizes it among finite-energy functions equal to one at $\delta$. Integration by parts gives
+\[
+ R_m=\lim_{\delta\downarrow0}\left(K^2/\delta-\min\mathcal E_\delta\right).
+\]
+The constant trial function works for $m=0$ and gives $R_0\ge K^2$. For the general bound set $s(x)=\int_0^x dt/(1-t^3)$. The energy in this coordinate has integrand $[u_s^2+(K^2F+Ax^3)u^2]/x^2$. Its potential coefficient in parentheses is at most $K^2$. Comparing derivatives gives
+\[
+ s\ge x(1-3x^3/4)^{-1/3},
+\]
+since $(1-x^3)^{3/4}\le1-3x^3/4$. Thus $g=x(s)^{-2}-s^{-2}$ has $g(0)=0$ by continuity and $g'=2(s^{-3}-x^{-3}+1)\le1/2$. Consequently $x^{-2}\le s^{-2}+s/2$.
+
+Take $h(s)=(1+Ks)e^{-Ks}$ divided by $h(s(\delta))$ as a trial function. The $s^{-2}$ term contributes $K^2/[s(\delta)(1+Ks(\delta))]=K^2/\delta-K^3+o(1)$. The extra term tends to
+\[
+ \tfrac12\int_0^\infty s(h'^2+K^2 h^2)\,ds=\tfrac34 .
+\]
+This proves the first inequality in (4).
+
+\sub{Upper bound}
+By (3) it suffices to bound $R_0$. Compare $u_0$ with $h(x)=(1+Kx)e^{-Kx}$, which solves (1) with $F=1$ and $A=0$. One more integration by parts gives
+\[
+ R_0-K^3=K^2e^{-K}u_0(1)+\int_0^1 x\,u_0'(x)h'(x)\,dx .
+\]
+Both terms are nonnegative. Since $x|h'|\le4e^{-2}$ and $\int_0^1|u_0'|dx=1-u_0(1)$, their sum is at most $4e^{-2}$. This proves (4).
+\clearpage
+\head{4. What the exact law remembers}
+Write $\nu=\hat w\cdot\hat v$, so $A=K^2\nu^2$. Uniformly for the allowed windings,
+\[
+ R_m(K)=K^3+\frac38(1-3\nu^2)+O(K^{-3}).
+ \tag{5}
+\]
+The coefficient agrees with the smooth $d=3$, $\Delta=3$ limit of Bajc and Lugo [5, Eqs.~(3.8)--(3.9)] for a thermal propagator. We include the massless argument since the boundary exponents differ by an integer.
+
+\sub{A variational proof}
+Multiply $h(x)=(1+Kx)e^{-Kx}$ by a fixed smooth cutoff equal to one below $1/3$ and zero above $1/2$. Call this trial function $p$. All cutoff derivative terms are exponentially small. Its finite energy after subtraction of $K^2/\delta$ is
+\[
+ -K^3+\int_0^{1/2}\left(-x h'^2+A x h^2/F\right)dx
+ +O(e^{-K/4})=-K^3-\tfrac38+\tfrac98\nu^2+O(K^{-3}).
+\]
+Indeed $1/F-1=O(x^3)$ on this interval, and both leading integrals follow by setting $t=Kx$. To control the error, set $e=p-u$. Integration by parts gives the difference between the trial and exact finite energies as $\mathcal E_0[e]$. The boundary terms vanish since $e=O(x^3)$ at zero and the regular solution has zero limiting flux against $e$ at one.
+
+Let $\mathcal L$ be the operator given by the right side minus the left side of (1). From $\mathcal E_0[e]=\int e\,\mathcal Lp\,dx$ and $\mathcal E_0[e]\ge K^2\int e^2/x^2\,dx$ we get
+\[
+ \mathcal E_0[e]\le K^{-2}\int_0^1 x^2|\mathcal Lp|^2\,dx=O(K^{-3}).
+\]
+Away from the cutoff the residual is $(x h')'+Axh/F$, bounded by $K$ times a fixed polynomial in $Kx$ times $e^{-Kx}$. This proves (5).
+
+\sub{Recovering the circle}
+If $r$ is known, (3) maps each variance back to $|w\cdot v|$. Choose a basis $b_1,b_2,b_3$ of $\Lv$ and also use $b_i+b_j$ for $i<j$. Squaring and subtracting gives all products $(b_i\cdot v)(b_j\cdot v)$. They determine $v$ up to sign.
+
+If $r$ is unknown, take the same six rays. From (5),
+\[
+ \lim_{j\to\infty}\big[G_v(jw)-|jw|^3\big]
+  =\frac{\hat w^T(I-3\hat v\hat v^T)\hat w}{9r^3}.
+ \tag{6}
+\]
+Multiply each limit by $|w|^2$ and polarize. The unique negative eigenvalue $-2/(9r^3)$ gives the length, and its eigenline gives the direction. On an unmarked torus one must also quotient by lattice isometries. These operations require exact ensemble variances.
+\clearpage
+\head{5. What one realization can tell us}
+Choose one $w$ from each pair $\pm w$. Its complex coefficient has density $e^{-|z|^2/P}/(\pi P)$, independently across pairs. The negative mode is the complex conjugate. These are probability measures on sequences of coefficients, with no spatial zero mode. We never require a pointwise realization of an unsmoothed field.
+
+For fillings $a,b$ let $q=P_a/P_b$ and $h=(q-1)/(q+1)$ for each mode. The relative entropy and squared Hellinger affinity of the two product laws are
+\[
+ D(a\Vert b)=\sum_{w/\pm}(q-1-\log q),\qquad
+ \mathcal A^2=\prod_{w/\pm}(1-h^2).
+ \tag{7}
+\]
+These expressions follow by direct Gaussian integration. By (4), $q=1+O(|w|^{-3})$. The tails of both $D$ and $-\log\mathcal A$ beyond $W$ are $O(W^{-3})$, since each summand is $O(|w|^{-6})$ and the lattice point count in a ball is $O(W^3)$. The same holds in reverse. The product measures are equivalent by Kakutani's theorem [6]. With equal priors,
+\[
+ p_{\rm best}=\tfrac12(1+d_{\rm TV})\le\tfrac12(1+\sqrt{1-\mathcal A^2})<1 .
+ \tag{8}
+\]
+The bound follows by factoring the density difference into a sum and difference of square roots and using Cauchy--Schwarz. This completes the theorem. A common observation map, including a common stochastic transfer, can only lower this success probability.
+
+\sub{An explicit pair of equal-length fillings}
+Take direct periods $a=(1,0,0)$, $b=(0,1,0)$, $c=(0,2/5,1)$. The two choices of shrinking cycle $a$ and $b$ are inequivalent. Every lattice vector has integer pairing with $a$, whereas $b\cdot c=2/5$. The reciprocal vectors are $w=(i,j,h-2j/5)$ with integer labels. At $w=(1,0,0)$ we have $K=3/2$ and
+\[
+ R_0=3.79412738942,\qquad R_1=2.75587174042,\qquad
+ P_a/P_b=R_0/R_1=1.37674309503 .
+\]
+For $w=(0,0,1)$ both windings vanish. The first-shell contrast therefore cannot be removed by an overall rescaling. With $\chi_{\rm rec}=0.48$ the shortest loop exceeds the last-scattering diameter, a useful regime in view of circle searches [7].
+
+Summing over 3,594 independent complex modes with $|w|\le12$ gives $D(a\Vert b)=0.105046$ nats and $p_{\rm best}\simeq0.58308$. Already the first 16 modes give $0.100291$ nats. Equation (8) gives a numerical ceiling of $0.6113$ including a bound on all higher modes. Indeed disjoint balls of radius $1/2$ give $\sum_{|w|>W,\pm}|w|^{-6}\le4(1+1/(2W))^6/(W-1/2)^3$. Multiply this by $[(3/4+4e^{-2})/(2(27/8-3/(4W^3)))]^2$ to bound the omitted sum of $h^2$. The finite part is numerical, not interval arithmetic.
+\clearpage
+\head{6. An illustrative projection onto one sky}
+Assume the scalar is converted linearly into curvature with a common constant factor. In the Sachs--Wolfe approximation let $\chi_{\rm rec}=0.48$. Keep real temperature harmonics $2\le l\le8$ and assume no noise. The 77 coordinates have covariance, up to a common factor,
+\[
+ \Sigma_{lm,jn}=\cos\!\left[\tfrac\pi2(l-j)\right]
+ \sum_{w/\pm}P_v(w) j_l(t_w)j_j(t_w)Y_{lm}(\hat w)Y_{jn}(\hat w),
+ \qquad t_w=2\pi\chi_{\rm rec}|w| .
+\]
+Here $j_l$ is a spherical Bessel function. The real harmonics have mean square one on the sphere. The parity factor follows by combining opposite waves. A translation of the observer cancels in the covariance. The form of this projection is standard [2,8,9]. We change the input power by solving (1).
+
+\begin{center}\small
+\begin{tabular}{lr}
+\toprule
+Experiment for the two specified histories & Correct choice\\
+\midrule
+Random guess with equal priors & $50.00\%$\\
+One rotation-invariant threshold on the quadrupole power & $50.13\%$\\
+Sky, unknown orientation with uniform prior & $\simeq51.08\%$\\
+Sky, known orientation & $55.35\%$\\
+Three-dimensional coefficients through $|w|=12$ & $58.31\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first sky rule selects $a$ if the measured quadrupole power exceeds the midpoint of the two predicted means. Its distribution is a weighted sum of five squared normal variables. The rule is only a benchmark. For the known orientation we whiten by $\Sigma_b$ and diagonalize $\Sigma_a$. Each resulting variance ratio $q$ contributes $[-\log q+(q-1)Z^2]/2$ to the log likelihood ratio under $a$, with $Z$ standard normal. Under $b$ replace $q-1$ by $1-1/q$. We invert the characteristic functions [10]. A Monte Carlo check with 500,000 paired draws gives $55.34\%$.
+
+\sub{Unknown axes}
+We rotate each covariance by the real harmonic representation and average the Gaussian \emph{densities} over a common uniform rotation prior. Averaging the covariance first would change the experiment. Write $p,q$ for these two mixture densities. Success is $1/2+\frac12\E |(p-q)/(p+q)|$, under the equal mixture. Because the integrand is invariant under rotations, one can simulate at the identity. We used 8,192 paired draws, Gauss--Legendre nodes in the cosine of the middle Euler angle and periodic grids in the other two. With 23,328 and 55,296 rotations we get $51.087\%$ and $51.083\%$. The paired standard error is $0.016$ percentage points, excluding quadrature and model error.
+
+This experiment omits late-time transfer, polarization, lensing, foregrounds, instrumental noise and parameter fitting. It is an information test within a model. It uses no observed sky.
+\clearpage
+\head{7. A link to sums over primitive cycles}
+For each primitive unoriented $v$ let $T_v=I-3\hat v\hat v^T$. Put $a_C(r)=r^{-3/2}e^{-C/r^3}$ for $C>0$, using the functional form of the seed in [1,2]. The unsubtracted sum of the $a_C$ diverges. In contrast, (4) makes the following response absolutely convergent at a fixed torus,
+\[
+ \mathcal D_C(w)=\sum_{v\ {\rm prim}/\pm} a_C(r)\,[G_v(w)-|w|^3].
+\]
+Indeed each term is $O(r^{-9/2})$ for large $r$. Dominated convergence and (6) give
+\[
+ \lim_{j\to\infty}\mathcal D_C(jw)=\tfrac19\hat w^T M_C\hat w,\qquad
+ M_C=\sum_{v\ {\rm prim}/\pm} r^{-9/2}e^{-C/r^3} T_v .
+ \tag{9}
+\]
+This is a weighted sum of precision differences. It is neither the covariance of a probability mixture nor the wavefunction of a coherent sum.
+
+\sub{Two derivatives of a single scalar}
+Define $\gamma(s,x)=\int_0^x t^{s-1}e^{-t}dt$ and
+\[
+ F_C(\Lambda)=C^{-3/2}\sum_{v\ {\rm prim}/\pm}\gamma(3/2,C/r^3).
+\]
+For a symmetric trace-free matrix $B$, differentiation of this basis-independent function gives
+\[
+ \left.\frac{d}{dt}F_C(e^{tB}\Lambda)\right|_{t=0}
+ =\operatorname{tr}(B M_C),\qquad
+ \sqrt C\,\partial_C(C^{3/2}F_C)=Q_C=\sum_{v\ {\rm prim}/\pm} C r^{-9/2} e^{-C/r^3}.
+ \tag{10}
+\]
+The right sides follow from $\partial_t\log r=\hat v^TB\hat v$ and the derivative of $\gamma$. The terms and derivatives converge locally uniformly by comparison with $\sum r^{-9/2}$. The scale derivative reproduces the scalar response of our preceding experiment. The shape derivative gives its directional counterpart. Cubic symmetry forces $M_C=0$ on the cube, although (3) still distinguishes individual windings in a fixed frame.
+
+\sub{An exact second moment}
+Take a Haar-random unimodular lattice, including its orientation. The angular mean of $T_v$ vanishes and $\operatorname{tr}(T_v^2)=6$. The primitive mean and second moment formulas [11] give, for $C,D>0$,
+\[
+ \E M_C=0,\qquad
+ \E\operatorname{tr}(M_C M_D)
+ =\frac{6\cdot4\pi}{2\zeta(3)}\int_0^\infty r^{-7}e^{-(C+D)/r^3}dr
+ =\frac{4\pi}{\zeta(3)(C+D)^2}.
+\]
+The factor $1/2$ accounts for opposite signs. The product of means vanishes. Compact truncations converge by the same formulas in $L^2$. Thus $\E\|M_C\|_F^2=\pi/(\zeta(3)C^2)$. The same calculation gives $\E\|M_C\|_F^2=6\,\mathrm{Var}(Q_C)/C^2$. Both are geometric averages under Haar measure.
+\clearpage
+\head{8. Physical scale and reproducibility}
+\sub{Why short cycles may be misleading}
+The conditional example fixes two short cycles. A weight $e^{-C/r^3}$ strongly suppresses either one for large $C$. For comparison, restrict attention to any two cycles with $r^3\ge B$ on the same skew torus, $B\ge1$. By (4), $|G_v(w)-|w|^3|\le(3/4)/[(27/8)B]$. Since $|w|\ge1$, the quantity in (7) satisfies
+\[
+ |h_w|\le \frac{3/4}{(27/8)B-3/4}|w|^{-3},\qquad
+ p_{\rm best}-\tfrac12\le\tfrac12\left(\sum_{w/\pm} h_w^2\right)^{1/2}.
+\]
+The squared sum of the factors $|w|^{-3}$ is at most $8.41/[2(\sqrt{1.04}-.2)^6]$. Here $\sqrt{1.04}-.2$ is the smallest singular value of the reciprocal basis. On the integer lattice the sum of $|n|^{-6}$ within $\|n\|_\infty\le10$ excluding zero is below $8.400$. The tail is bounded by $\sum_{j>10}(24j^2+2)j^{-6}\le0.008004$. For $B=10^{11}$ the advantage is less than $4.14\cdot10^{-12}$, even for the full three-dimensional field. This bound is conditional on the length restriction. It is not a bound for an unspecified superposition of fillings.
+
+\sub{A normalization issue}
+For the metric on page 2 and a unit boundary cell, the Euclidean Einstein action, outer Gibbons--Hawking term and flat boundary counterterm at $z=d$ give, in units of $\ell_E^2/(8\pi G)$,
+\[
+ (d^{-3}-z_v^{-3})+(-3d^{-3}+\tfrac32z_v^{-3})+
+ 2d^{-3}\sqrt{1-(d/z_v)^3}\ \longrightarrow\ -1/(2z_v^3).
+\]
+The tip is an interior locus. This agrees with Page [4, Eqs.~(15)--(18)]. Continuing $\ell_E^2$ as on page 2 gives the amplitude factor $\exp[-4\pi^2/(27GH^2r^3)]$. The exponent has half the magnitude of [2, Eq.~(3.5)] for the same $r$. Boundary prescriptions matter at a shrinking circle [12, Eq.~(6.10) and footnote 11]. We flag this comparison for independent review. It does not enter the equal-length likelihoods. The scale $B$ above is illustrative, motivated by the order of magnitude of [2, Section 5].
+
+\sub{Numerical checks}
+We match Frobenius series at $x=.50$ with 105 terms, then at $.39$ with 150 terms. The maximal relative change in the retained mode powers is below $3\cdot10^{-14}$. The sky sum uses exact model kernels evaluated numerically through $|w|=12$ and common $|w|^{-3}$ power up to 40. Changing the first cutoff from 9 to 12 changes the known-axis success by less than $3\cdot10^{-7}$. Changing the second from 32 to 40 changes it by less than $1.4\cdot10^{-5}$. These are convergence checks. On a cube the predicted sky covariance spectra for the two coordinate axes agree within $10^{-12}$.
+\clearpage
+\head{9. Interpretation and references}
+The result concerns the statistical memory of one discrete label. Its origin in (1) is the winding $m$ around the circle that shrinks. It survives the limit to a fixed late geometry. Its relative imprint on short waves falls as $|w|^{-3}$. Thus infinitely many modes can specify the exact law yet contribute only finite information to a one-sample decision.
+
+A classical Gaussian preparation with the same covariance reproduces every field-amplitude prediction here. A claim of quantum coherence would require additional observables. The next physical problem is to compute the coupled, gauge-invariant scalar and tensor kernels through a controlled slow-roll history, establish the allowed contour, and test the resulting covariances against non-topological anisotropies using common transfer functions.
+
+\sub{Sources}
+{\small\raggedright
+[1] V. Godet, \emph{M\"obius randomness in the Hartle-Hawking state}, \href{https://arxiv.org/abs/2505.03068}{arXiv:2505.03068}. See Section 3 on fillings and parabolic sums.
+
+[2] V. Godet, \emph{Inflation and topology from the no-boundary state}, \href{https://arxiv.org/abs/2605.05317v2}{arXiv:2605.05317v2}. Equations (3.4)--(3.9) and Section 5. The latter assumes a primordial power law.
+
+[3] S. Ramakrishnan and B. Freivogel, \emph{Observational effects of the $S^2\times S^2$ saddle}, \href{https://arxiv.org/abs/2612.03421}{arXiv:2612.03421}, Sections 9--11.
+
+[4] D. N. Page, \emph{Phase Transitions for Gauge Theories on Tori from the AdS/CFT Correspondence}, \href{https://arxiv.org/abs/hep-th/0205001}{hep-th/0205001}.
+
+[5] B. Bajc and A. R. Lugo, \emph{Holographic thermal propagator for arbitrary scale dimensions}, \href{https://arxiv.org/abs/2212.13639}{arXiv:2212.13639}.
+
+[6] S. Kakutani, \emph{On Equivalence of Infinite Product Measures}, Annals of Mathematics \textbf{49} (1948), 214--224. \href{https://doi.org/10.2307/1969123}{DOI 10.2307/1969123}.
+
+[7] COMPACT Collaboration, \emph{Cosmic topology. Part I. Limits on orientable Euclidean manifolds from circle searches}, \href{https://arxiv.org/abs/2211.02603}{arXiv:2211.02603}.
+
+[8] COMPACT Collaboration, \emph{Cosmic topology. Part IIa. Eigenmodes, correlation matrices, and detectability of orientable Euclidean manifolds}, \href{https://arxiv.org/abs/2306.17112}{arXiv:2306.17112}.
+
+[9] COMPACT Collaboration, \emph{Cosmic topology. Part IIc. Detectability with non-standard primordial power spectrum}, \href{https://arxiv.org/abs/2602.15527}{arXiv:2602.15527}.
+
+[10] J. Gil-Pelaez, \emph{Note on the inversion theorem}, Biometrika \textbf{38} (1951), 481--482. \href{https://doi.org/10.1093/biomet/38.3-4.481}{DOI 10.1093/biomet/38.3-4.481}.
+
+[11] S. Fairchild and J. Han, \emph{Mean value theorems for the $S$-arithmetic primitive Siegel transforms}, \href{https://arxiv.org/abs/2310.03459}{arXiv:2310.03459}, Proposition 1.1 and Theorem 1.2.
+
+[12] A. Daughton, J. Louko and R. D. Sorkin, \emph{Instantons and unitarity in quantum cosmology with fixed four-volume}, \href{https://arxiv.org/abs/gr-qc/9805101}{gr-qc/9805101}, Section VI.
+
+\medskip\textcolor{dim}{Working draft prepared with ChatGPT assistance in derivation, implementation and writing. No external peer review or priority determination. Reproducible code and tables accompany the draft.}}
+\end{document}
+
